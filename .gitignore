@@ -1,0 +1,28 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Firebase Admin credentials
+FirebaseSecrets/
+*firebase-adminsdk*.json
+serviceAccountKey.json
+
+# Private keys
+*.pem
+*.key
+
+# Python temporary files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Dependencies
+node_modules/
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
