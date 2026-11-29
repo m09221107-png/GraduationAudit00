@@ -1,8 +1,8 @@
-﻿import { auth, db } from "./firebase.js";
+import { auth, db } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
 
-// ط®ط¯ظ…ط© ط§ظ„طھط¯ظ‚ظٹظ‚ ط§ظ„ظ…ط­ظ„ظٹط©. ط¹ظ†ط¯ ط§ظ„ظ†ط´ط± ظ„ط§ط­ظ‚ظ‹ط§ ظ†ط؛ظٹظ‘ط± ظ‡ط°ط§ ط§ظ„ط¹ظ†ظˆط§ظ† ط¥ظ„ظ‰ ط¹ظ†ظˆط§ظ† ط§ظ„ط®ط§ط¯ظ… ط§ظ„ظ…ط³طھط¶ط§ظپ.
+// خدمة التدقيق المحلية. عند النشر لاحقًا نغيّر هذا العنوان إلى عنوان الخادم المستضاف.
 const API_BASE_URL = "https://graduation-audit-api.onrender.com";
 const fileInput = document.getElementById("project-file");
 const selectedFile = document.getElementById("selected-file");
@@ -23,9 +23,9 @@ function showMessage(message, isError = false) {
 }
 
 function formatFileSize(bytes) {
-    if (bytes < 1024) return `${bytes} ط¨ط§ظٹطھ`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} ظƒظٹظ„ظˆط¨ط§ظٹطھ`;
-    return `${(bytes / (1024 * 1024)).toFixed(2)} ظ…ظٹط¬ط§ط¨ط§ظٹطھ`;
+    if (bytes < 1024) return `${bytes} بايت`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} كيلوبايت`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} ميجابايت`;
 }
 
 function displaySelectedFile(file) {
@@ -36,13 +36,13 @@ function displaySelectedFile(file) {
         return;
     }
     if (!file.name.toLowerCase().endsWith(".docx")) {
-        showMessage("ظٹط±ط¬ظ‰ ط§ط®طھظٹط§ط± ظ…ظ„ظپ Word ط¨طµظٹط؛ط© DOCX ظپظ‚ط·.", true);
+        showMessage("يرجى اختيار ملف Word بصيغة DOCX فقط.", true);
         fileInput.value = "";
         selectedFile.classList.remove("visible");
         return;
     }
     if (file.size > 20 * 1024 * 1024) {
-        showMessage("ط­ط¬ظ… ط§ظ„ظ…ظ„ظپ ط£ظƒط¨ط± ظ…ظ† 20 ظ…ظٹط¬ط§ط¨ط§ظٹطھ.", true);
+        showMessage("حجم الملف أكبر من 20 ميجابايت.", true);
         fileInput.value = "";
         selectedFile.classList.remove("visible");
         return;
@@ -106,7 +106,7 @@ onAuthStateChanged(auth, async (user) => {
         }
     } catch (error) {
         console.error("Student access check failed:", error);
-        showMessage("طھط¹ط°ط± ط§ظ„طھط­ظ‚ظ‚ ظ…ظ† ط§ظ„ط­ط³ط§ط¨. طھط­ظ‚ظ‚ظٹ ظ…ظ† ط§طھطµط§ظ„ Firebase.", true);
+        showMessage("تعذر التحقق من الحساب. تحققي من اتصال Firebase.", true);
     }
 });
 
@@ -114,17 +114,17 @@ uploadForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const file = fileInput.files?.[0];
     if (!file) {
-        showMessage("ظٹط±ط¬ظ‰ ط§ط®طھظٹط§ط± ظ…ظ„ظپ ط§ظ„ظ…ط´ط±ظˆط¹ ط£ظˆظ„ظ‹ط§.", true);
+        showMessage("يرجى اختيار ملف المشروع أولًا.", true);
         return;
     }
     if (!currentUser) {
-        showMessage("ظٹط¬ط¨ طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„ ط¨ط­ط³ط§ط¨ ط·ط§ظ„ط¨ ظ‚ط¨ظ„ ط±ظپط¹ ط§ظ„ظ…ظ„ظپ.", true);
+        showMessage("يجب تسجيل الدخول بحساب طالب قبل رفع الملف.", true);
         return;
     }
 
     uploadButton.disabled = true;
-    uploadButton.querySelector("span:nth-child(2)").textContent = "ط¬ط§ط±ظچ طھظ†ظپظٹط° ط§ظ„طھط¯ظ‚ظٹظ‚...";
-    showMessage("طھظ… ط§ط³طھظ„ط§ظ… ط§ظ„ظ…ظ„ظپ. ظٹط¬ط±ظٹ ط§ظ„ط¢ظ† ظپط­طµ ط§ظ„طھظ†ط³ظٹظ‚ ظˆط¨ظ†ظٹط© ط§ظ„ظ…ط´ط±ظˆط¹ ظˆطھط­ظ„ظٹظ„ ط§ظ„ظ…ط­طھظˆظ‰ط› ظ‚ط¯ طھط³طھط؛ط±ظ‚ ط§ظ„ط¹ظ…ظ„ظٹط© ط¨ط¹ط¶ ط§ظ„ظˆظ‚طھ.");
+    uploadButton.querySelector("span:nth-child(2)").textContent = "جارٍ تنفيذ التدقيق...";
+    showMessage("تم استلام الملف. يجري الآن فحص التنسيق وبنية المشروع وتحليل المحتوى؛ قد تستغرق العملية بعض الوقت.");
 
     try {
         const idToken = await currentUser.getIdToken(true);
@@ -139,19 +139,18 @@ uploadForm.addEventListener("submit", async (event) => {
 
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-            throw new Error(data.detail || "طھط¹ط°ط± طھظ†ظپظٹط° ط§ظ„طھط¯ظ‚ظٹظ‚.");
+            throw new Error(data.detail || "تعذر تنفيذ التدقيق.");
         }
         if (!data.success || !data.auditId) {
-            throw new Error("ظ„ظ… طھظڈط±ط¬ط¹ ط®ط¯ظ…ط© ط§ظ„طھط¯ظ‚ظٹظ‚ ظ…ط¹ط±ظ‘ظپ ط§ظ„طھظ‚ط±ظٹط±.");
+            throw new Error("لم تُرجع خدمة التدقيق معرّف التقرير.");
         }
 
-        showMessage("ط§ظƒطھظ…ظ„ ط§ظ„طھط¯ظ‚ظٹظ‚ ظˆط­ظڈظپط¸ ط§ظ„طھظ‚ط±ظٹط±. ط¬ط§ط±ظچ ظپطھط­ ط§ظ„ظ†طھط§ط¦ط¬...");
+        showMessage("اكتمل التدقيق وحُفظ التقرير. جارٍ فتح النتائج...");
         window.location.href = `./results.html?audit_id=${encodeURIComponent(data.auditId)}`;
     } catch (error) {
         console.error("Upload/audit error:", error);
-        showMessage(error.message || "ط­ط¯ط« ط®ط·ط£ ط£ط«ظ†ط§ط، ط±ظپط¹ ط§ظ„ظ…ظ„ظپ ظˆطھط¯ظ‚ظٹظ‚ظ‡.", true);
+        showMessage(error.message || "حدث خطأ أثناء رفع الملف وتدقيقه.", true);
         uploadButton.disabled = false;
-        uploadButton.querySelector("span:nth-child(2)").textContent = "ط¨ط¯ط، طھط¯ظ‚ظٹظ‚ ط§ظ„ظ…ط´ط±ظˆط¹";
+        uploadButton.querySelector("span:nth-child(2)").textContent = "بدء تدقيق المشروع";
     }
 });
-
