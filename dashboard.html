@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم الطالب | مدقق مشاريع التخرج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/style.css">
+  <link rel="stylesheet" href="./static/css/chatbot.css">
+  <script src="./static/js/main.js" defer></script>
+  <script type="module" src="./static/js/dashboard.js"></script>
+  <script type="module" src="./static/js/chatbot-loader.js"></script>
+</head>
+<body class="student-dashboard-page">
+  <div id="header-container"></div>
+
+<script type="module">
+    import { loadHeader } from "./static/js/header.js";
+
+    loadHeader("student");
+</script>
+
+  <main class="container student-dashboard">
+    <div id="dashboard-message" class="profile-message" role="status" hidden></div>
+
+    <section class="student-welcome">
+      <div class="student-welcome-content">
+        <span class="student-welcome-label"><span class="material-symbols-outlined">waving_hand</span> مساحة الطالب</span>
+        <h1>مرحبًا بك في <span>لوحة تحكم الطالب</span></h1>
+        <p>من هنا يمكنك رفع ملف مشروع التخرج، ومراجعة نتائج التدقيق، والاطلاع على المتطلبات المعتمدة لإعداد المشروع.</p>
+        <a href="./upload.html" class="student-main-action">ابدئي تدقيق مشروعك <span class="material-symbols-outlined">arrow_back</span></a>
+      </div>
+      <div class="student-welcome-visual">
+        <div class="welcome-visual-circle"><span class="material-symbols-outlined">description</span></div>
+        <div class="welcome-floating-card"><span class="material-symbols-outlined">verified</span><div><strong>مراجعة منظمة</strong><small>خطوة نحو مشروع أفضل</small></div></div>
+        <span class="welcome-decoration decoration-one"></span>
+        <span class="welcome-decoration decoration-two"></span>
+      </div>
+    </section>
+
+    <section class="student-activity-section">
+      <div class="student-section-heading"><div><span class="student-section-eyebrow">نشاطك على المنصة</span><h2>ملخص نشاطك</h2><p>تابعي ملفاتك وعمليات التدقيق الخاصة بك.</p></div></div>
+      <div class="student-activity-cards">
+        <article class="student-activity-card"><div class="activity-icon activity-upload-icon"><span class="material-symbols-outlined">description</span></div><div><span class="activity-label">الملفات المرفوعة</span><strong id="uploaded-files-count">—</strong><small>ملف محفوظ ضمن عمليات التدقيق</small></div></article>
+        <article class="student-activity-card"><div class="activity-icon activity-audit-icon"><span class="material-symbols-outlined">fact_check</span></div><div><span class="activity-label">عمليات التدقيق</span><strong id="total-audits-count">—</strong><small>إجمالي عمليات التدقيق المحفوظة</small></div></article>
+        <article class="student-activity-card"><div class="activity-icon activity-pending-icon"><span class="material-symbols-outlined">pending_actions</span></div><div><span class="activity-label">عمليات قيد المعالجة</span><strong id="in-progress-count">—</strong><small>عمليات لم يكتمل تدقيقها بعد</small></div></article>
+      </div>
+    </section>
+
+    <section class="student-latest-audit-section">
+      <div class="student-section-heading"><div><span class="student-section-eyebrow">آخر تحديث</span><h2>آخر عملية تدقيق</h2><p>تفاصيل أحدث عملية تدقيق محفوظة في حسابك.</p></div></div>
+      <div id="latest-audit">
+        <div class="student-empty-state"><span class="material-symbols-outlined">folder_open</span><h3>جارٍ تحميل عمليات التدقيق...</h3><p>يرجى الانتظار قليلًا.</p></div>
+      </div>
+    </section>
+
+    <section class="student-history-section">
+      <div class="student-section-heading"><div><span class="student-section-eyebrow">ملفاتك السابقة</span><h2>سجل الملفات السابقة</h2><p>يمكنك الاطلاع على آخر الملفات التي أجريتِ عليها عملية تدقيق.</p></div></div>
+      <div id="audit-history">
+        <div class="student-empty-state history-empty-state"><span class="material-symbols-outlined">history</span><h3>جارٍ تحميل السجل...</h3></div>
+      </div>
+    </section>
+
+    <section class="student-guidelines-section">
+      <div class="student-section-heading"><div><span class="student-section-eyebrow">قبل البدء بالتدقيق</span><h2>إرشادات مهمة للطالب</h2><p>اتبعي هذه الإرشادات للحصول على نتائج تدقيق أفضل.</p></div></div>
+      <div class="student-guidelines-grid">
+        <article class="student-guideline-card"><span class="material-symbols-outlined">description</span><div><h3>استخدمي ملف Word</h3><p>تأكدي من أن الملف محفوظ بصيغة DOCX قبل رفعه إلى المنصة.</p></div></article>
+        <article class="student-guideline-card"><span class="material-symbols-outlined">rule</span><div><h3>راجعي دليل الكلية</h3><p>اطلعي على متطلبات التنسيق المعتمدة قبل البدء في إعداد المشروع.</p></div></article>
+        <article class="student-guideline-card"><span class="material-symbols-outlined">visibility</span><div><h3>راجعي نتائج التدقيق</h3><p>اقرئي الملاحظات التي تظهر في التقرير وحددي العناصر التي تحتاج إلى تعديل.</p></div></article>
+        <article class="student-guideline-card"><span class="material-symbols-outlined">task_alt</span><div><h3>تأكدي من التعديلات</h3><p>بعد تعديل الملف، يمكنك رفع النسخة الجديدة وإجراء عملية تدقيق أخرى.</p></div></article>
+      </div>
+    </section>
+
+    <section class="student-services-section">
+      <div class="student-section-heading"><div><span class="student-section-eyebrow">خدمات المنصة</span><h2>ماذا تريدين أن تفعلي اليوم؟</h2><p>اختاري الخدمة التي ترغبين في الوصول إليها.</p></div></div>
+      <div class="student-dashboard-cards">
+        <article class="student-service-card"><div class="student-service-top"><span class="student-service-icon upload-service-icon"><span class="material-symbols-outlined">cloud_upload</span></span><span class="student-service-number">01</span></div><div class="student-service-content"><h3>تدقيق ملف المشروع</h3><p>ارفعي ملف مشروع التخرج لبدء فحص التنسيق ومراجعة مدى توافقه مع المعايير المحددة.</p></div><a href="./upload.html" class="student-service-link">رفع ملف المشروع <span class="material-symbols-outlined">arrow_back</span></a></article>
+        <article class="student-service-card"><div class="student-service-top"><span class="student-service-icon results-service-icon"><span class="material-symbols-outlined">analytics</span></span><span class="student-service-number">02</span></div><div class="student-service-content"><h3>نتائج التدقيق</h3><p>اطلعي على نتائج فحص ملفاتك، وتعرّفي على الملاحظات والمعايير التي تحتاج إلى مراجعة.</p></div><a href="./results.html"id="view-latest-results" class="student-service-link">عرض النتائج <span class="material-symbols-outlined">arrow_back</span></a></article>
+        <article class="student-service-card"><div class="student-service-top"><span class="student-service-icon guide-service-icon"><span class="material-symbols-outlined">menu_book</span></span><span class="student-service-number">03</span></div><div class="student-service-content"><h3>دليل الكلية</h3><p>تعرّفي على التعليمات والمتطلبات المعتمدة لإعداد وتنسيق ملفات مشاريع التخرج.</p></div><a href="./guide.html" class="student-service-link">عرض المتطلبات <span class="material-symbols-outlined">arrow_back</span></a></article>
+      </div>
+    </section>
+
+    <section class="student-dashboard-notice"><div class="notice-icon"><span class="material-symbols-outlined">info</span></div><div class="notice-content"><h3>معلومة مهمة</h3><p>ستظهر نتائج التدقيق بعد رفع ملف المشروع واكتمال عملية الفحص. يمكنك العودة إلى صفحة النتائج للاطلاع على الملاحظات ومراجعتها.</p></div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="brand footer-brand"><span class="brand-mark"><span class="material-symbols-outlined">fact_check</span></span><span class="brand-copy"><strong>مدقق مشاريع التخرج</strong><small>كلية تقنية المعلومات - جامعة مصراتة</small></span></div>
+      <div class="footer-links"><a href="./index.html#home">الرئيسية</a><a href="./index.html#about">عن المنصة</a><a href="./index.html#services">الخدمات</a><a href="./index.html#steps">طريقة الاستخدام</a></div>
+      <div class="footer-actions"><a href="./login.html">تسجيل الدخول</a><a href="./register.html">إنشاء حساب</a></div>
+    </div>
+    <div class="container footer-bottom"><span>منصة مساندة لتدقيق ملفات مشاريع التخرج.</span><span>© 2026 جميع الحقوق محفوظة.</span></div>
+  </footer>
+</body>
+</html>

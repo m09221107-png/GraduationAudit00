@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>الإشعارات | مدقق مشاريع التخرج</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./static/css/style.css">
+<script type="module" src="./static/js/chatbot-loader.js"></script>
+    <script type="module" src="./static/js/notifications.js"></script>
+</head>
+
+<body class="notifications-page-body">
+
+    <!-- الشريط العلوي -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <div class="header-brand-group">
+
+                <button type="button"
+                        class="guide-header-back"
+                        onclick="history.back()"
+                        aria-label="رجوع"
+                        title="رجوع">
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+
+                <a class="brand" href="./index.html" aria-label="الرئيسية">
+
+                    <span class="brand-mark">
+                        <span class="material-symbols-outlined">fact_check</span>
+                    </span>
+
+                    <span class="brand-copy">
+                        <strong>مدقق مشاريع التخرج</strong>
+                        <small>كلية تقنية المعلومات | جامعة مصراتة</small>
+                    </span>
+
+                </a>
+
+            </div>
+
+            <nav class="main-nav" aria-label="القائمة الرئيسية">
+
+                <a href="./index.html">الرئيسية</a>
+                <a href="./dashboard.html">لوحة الطالب</a>
+                <a href="./profile.html">الملف الشخصي</a>
+                <a href="./index.html#about">عن المنصة</a>
+                <a href="./index.html#services">الخدمات</a>
+                <a href="./index.html#steps">طريقة الاستخدام</a>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <a href="./notifications.html"
+                   class="notification-bell"
+                   title="الإشعارات"
+                   aria-label="الإشعارات">
+
+                    <span class="material-symbols-outlined">
+                        notifications
+                    </span>
+
+                    <span class="notification-badge"
+                          id="headerUnreadCount"
+                          style="display:none;">
+                        0
+                    </span>
+
+                </a>
+
+                <button type="button"
+                        class="button button-outline button-small"
+                        id="notifications-logout">
+
+                    <span class="material-symbols-outlined">logout</span>
+                    تسجيل الخروج
+
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- محتوى الصفحة -->
+    <main class="container notifications-page">
+
+        <section class="notifications-hero">
+
+            <div class="notifications-hero-content">
+
+                <span class="notifications-eyebrow">
+                    <span class="material-symbols-outlined">
+                        notifications_active
+                    </span>
+                    مركز التنبيهات
+                </span>
+
+                <h1>الإشعارات</h1>
+
+                <p>
+                    تابعي آخر المستجدات المتعلقة بملفاتك ونتائج التدقيق
+                    والتحديثات الخاصة بمعايير المنصة.
+                </p>
+
+            </div>
+
+            <div class="notifications-hero-icon">
+                <span class="material-symbols-outlined">
+                    notifications
+                </span>
+
+                <span class="hero-decoration decoration-one"></span>
+                <span class="hero-decoration decoration-two"></span>
+            </div>
+
+        </section>
+
+
+        <!-- رسائل الصفحة -->
+        <div id="notifications-message"
+             class="notifications-message"
+             hidden>
+        </div>
+
+
+        <!-- قائمة الإشعارات -->
+        <section class="notifications-section">
+
+            <div class="notifications-section-heading">
+
+                <div>
+                    <span class="notifications-section-label">
+                        آخر المستجدات
+                    </span>
+
+                    <h2>جميع الإشعارات</h2>
+
+                    <p>
+                        يمكنك الاطلاع على تفاصيل الإشعارات وتحديدها كمقروءة.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="notifications-read-all"
+                        id="mark-all-read"
+                        hidden>
+
+                    <span class="material-symbols-outlined">
+                        done_all
+                    </span>
+
+                    تحديد الكل كمقروء
+
+                </button>
+
+            </div>
+
+
+            <!-- حالة التحميل -->
+            <div id="notifications-loading" class="notifications-empty">
+
+                <div class="notifications-empty-icon">
+                    <span class="material-symbols-outlined">
+                        notifications
+                    </span>
+                </div>
+
+                <h2>جارٍ تحميل الإشعارات...</h2>
+
+                <p>يرجى الانتظار قليلًا.</p>
+
+            </div>
+
+
+            <!-- هنا تظهر الإشعارات -->
+            <div class="notifications-list"
+                 id="notifications-list"
+                 hidden>
+            </div>
+
+
+            <!-- حالة عدم وجود إشعارات -->
+            <div id="notifications-empty" class="notifications-empty" hidden>
+
+                <div class="notifications-empty-icon">
+                    <span class="material-symbols-outlined">
+                        notifications_off
+                    </span>
+                </div>
+
+                <h2>لا توجد إشعارات حاليًا</h2>
+
+                <p>
+                    ستظهر هنا الإشعارات عند اكتمال التدقيق
+                    أو تحديث معايير التدقيق.
+                </p>
+
+                <a href="./dashboard.html"
+                   class="notifications-home-link">
+
+                    <span class="material-symbols-outlined">dashboard</span>
+                    العودة إلى لوحة الطالب
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- التذييل -->
+    <footer class="site-footer">
+
+        <div class="container footer-main">
+
+            <div class="brand footer-brand">
+
+                <span class="brand-mark">
+                    <span class="material-symbols-outlined">fact_check</span>
+                </span>
+
+                <span class="brand-copy">
+                    <strong>مدقق مشاريع التخرج</strong>
+                    <small>كلية تقنية المعلومات - جامعة مصراتة</small>
+                </span>
+
+            </div>
+
+
+            <div class="footer-links">
+                <a href="./index.html#home">الرئيسية</a>
+                <a href="./index.html#about">عن المنصة</a>
+                <a href="./index.html#services">الخدمات</a>
+                <a href="./index.html#steps">طريقة الاستخدام</a>
+            </div>
+
+
+            <div class="footer-actions">
+                <a href="./dashboard.html">لوحة الطالب</a>
+                <a href="./profile.html">الملف الشخصي</a>
+            </div>
+
+        </div>
+
+
+        <div class="container footer-bottom">
+
+            <span>
+                منصة مساندة لتدقيق ملفات مشاريع التخرج.
+            </span>
+
+            <span>
+                © 2026 جميع الحقوق محفوظة.
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

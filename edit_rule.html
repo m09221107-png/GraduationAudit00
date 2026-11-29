@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تعديل معيار التدقيق | مدقق مشاريع التخرج</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=block"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="static/js/main.js" defer></script>
+</head>
+
+<body class="edit-rule-page">
+
+    <!-- الشريط العلوي -->
+    <div id="header-container"></div>
+
+<script type="module">
+    import { loadHeader } from "./static/js/header.js";
+
+    loadHeader("admin");
+</script>
+
+
+    <main class="container edit-rule-main">
+
+        <!-- مقدمة الصفحة -->
+        <section class="edit-rule-hero">
+
+            <div class="edit-rule-hero-content">
+
+                <span class="edit-rule-eyebrow">
+
+                    <span class="material-symbols-outlined">tune</span>
+
+                    لوحة إدارة المعايير
+
+                </span>
+
+                <h1>
+                    تعديل <span>معيار التدقيق</span>
+                </h1>
+
+                <p>
+                    يمكنك تحديث بيانات المعيار وتعديل متطلباته
+                    بما يتوافق مع دليل مشاريع التخرج.
+                </p>
+
+                <div class="edit-rule-breadcrumb">
+
+                    <a href="admin_dashboard.html">لوحة المسؤول</a>
+
+                    <span class="material-symbols-outlined">
+                        chevron_left
+                    </span>
+
+                    <a href="manage_rules.html">إدارة المعايير</a>
+
+                    <span class="material-symbols-outlined">
+                        chevron_left
+                    </span>
+
+                    <span>تعديل معيار</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="edit-rule-hero-art">
+
+                <div class="edit-rule-art-circle"></div>
+
+                <div class="edit-rule-art-card">
+
+                    <span class="material-symbols-outlined">
+                        edit_document
+                    </span>
+
+                    <div class="edit-rule-art-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <span class="edit-rule-art-check material-symbols-outlined">
+                        check_circle
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- رسالة النظام -->
+        <div class="edit-rule-message"
+             id="ruleMessage"
+             role="status"
+             style="display:none;">
+
+            <span class="material-symbols-outlined">info</span>
+
+            <p id="ruleMessageText"></p>
+
+        </div>
+
+
+        <!-- نموذج تعديل المعيار -->
+        <section class="edit-rule-section">
+
+            <div class="edit-rule-section-heading">
+
+                <div class="edit-rule-heading-icon">
+
+                    <span class="material-symbols-outlined">
+                        edit_note
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <span class="edit-rule-section-kicker">
+                        تحديث البيانات
+                    </span>
+
+                    <h2>بيانات المعيار</h2>
+
+                    <p>
+                        عدّلي المعلومات المطلوبة ثم احفظي التغييرات.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="edit-rule-card">
+
+                <div class="edit-rule-card-top">
+
+                    <div>
+
+                        <span class="material-symbols-outlined">
+                            description
+                        </span>
+
+                        <div>
+
+                            <strong>معلومات المعيار</strong>
+
+                            <small>
+                                جميع الحقول المطلوبة موضحة أدناه
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <span class="edit-rule-card-badge">
+
+                        <span class="material-symbols-outlined">
+                            verified
+                        </span>
+
+                        تعديل معيار
+
+                    </span>
+
+                </div>
+
+
+                <form id="editRuleForm" class="edit-rule-form">
+
+                    <div class="edit-rule-fields">
+
+                        <!-- اسم المعيار -->
+                        <div class="edit-rule-field edit-rule-field-full">
+
+                            <label for="rule-name">
+                                اسم المعيار <span>*</span>
+                            </label>
+
+                            <div class="edit-rule-input-wrap">
+
+                                <span class="material-symbols-outlined">
+                                    label
+                                </span>
+
+                                <input id="rule-name"
+                                       name="name"
+                                       type="text"
+                                       maxlength="200"
+                                       required
+                                       placeholder="أدخلي اسم المعيار">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- نوع المستند -->
+                        <div class="edit-rule-field">
+
+                            <label for="document-type">
+                                نوع المستند <span>*</span>
+                            </label>
+
+                            <div class="edit-rule-input-wrap">
+
+                                <span class="material-symbols-outlined">
+                                    description
+                                </span>
+
+                                <select id="document-type"
+                                        name="documentType"
+                                        required>
+
+                                    <option value="final_report">
+                                        التقرير النهائي
+                                    </option>
+
+                                    <option value="proposal">
+                                        مقترح المشروع
+                                    </option>
+
+                                </select>
+
+                                <span class="material-symbols-outlined edit-rule-select-arrow">
+                                    expand_more
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- تصنيف المعيار -->
+                        <div class="edit-rule-field">
+
+                            <label for="rule-category">
+                                تصنيف المعيار <span>*</span>
+                            </label>
+
+                            <div class="edit-rule-input-wrap">
+
+                                <span class="material-symbols-outlined">
+                                    category
+                                </span>
+
+                                <select id="rule-category"
+                                        name="category"
+                                        required>
+
+                                    <option value="page">إعدادات الصفحة</option>
+                                    <option value="text">تنسيق النص</option>
+                                    <option value="headings">العناوين</option>
+                                    <option value="paragraphs">الفقرات</option>
+                                    <option value="content">الأقسام المطلوبة</option>
+                                    <option value="references">المراجع</option>
+                                    <option value="tables_figures">الجداول والأشكال</option>
+                                    <option value="other">أخرى</option>
+
+                                </select>
+
+                                <span class="material-symbols-outlined edit-rule-select-arrow">
+                                    expand_more
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- نوع الفحص -->
+                        <div class="edit-rule-field">
+
+                            <label for="check-type">
+                                نوع الفحص <span>*</span>
+                            </label>
+
+                            <div class="edit-rule-input-wrap">
+
+                                <span class="material-symbols-outlined">
+                                    fact_check
+                                </span>
+
+                                <select id="check-type"
+                                        name="checkType"
+                                        required>
+
+                                    <option value="font_size">حجم الخط</option>
+                                    <option value="font_name">نوع الخط</option>
+                                    <option value="font_color">لون الخط</option>
+                                    <option value="margins">هوامش الصفحة</option>
+                                    <option value="paper_size">حجم الورق</option>
+                                    <option value="orientation">اتجاه الصفحة</option>
+                                    <option value="line_spacing">تباعد الأسطر</option>
+                                    <option value="required_section">وجود قسم مطلوب</option>
+                                    <option value="title_word_count">عدد كلمات العنوان</option>
+                                    <option value="page_numbering">ترقيم الصفحات</option>
+                                    <option value="reference_format">تنسيق الإحالات المرجعية</option>
+
+                                </select>
+
+                                <span class="material-symbols-outlined edit-rule-select-arrow">
+                                    expand_more
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- القيمة المطلوبة -->
+                        <div class="edit-rule-field">
+
+                            <label for="expected-value">
+                                القيمة المطلوبة <span>*</span>
+                            </label>
+
+                            <div class="edit-rule-input-wrap">
+
+                                <span class="material-symbols-outlined">
+                                    rule
+                                </span>
+
+                                <input id="expected-value"
+                                       name="expectedValue"
+                                       type="text"
+                                       maxlength="500"
+                                       required
+                                       placeholder="مثال: 14 أو Times New Roman">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- صفحة الدليل -->
+                        <div class="edit-rule-field">
+
+                            <label for="source-page">
+                                صفحة الدليل
+                            </label>
+
+                            <div class="edit-rule-input-wrap">
+
+                                <span class="material-symbols-outlined">
+                                    menu_book
+                                </span>
+
+                                <input id="source-page"
+                                       name="sourcePage"
+                                       type="text"
+                                       maxlength="50"
+                                       placeholder="رقم الصفحة في الدليل">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- إمكانية التدقيق -->
+                        <div class="edit-rule-field">
+
+                            <label for="automation-status">
+                                إمكانية التدقيق <span>*</span>
+                            </label>
+
+                            <div class="edit-rule-input-wrap">
+
+                                <span class="material-symbols-outlined">
+                                    settings_suggest
+                                </span>
+
+                                <select id="automation-status"
+                                        name="automationStatus"
+                                        required>
+
+                                    <option value="automatic">آلي</option>
+                                    <option value="partial">آلي جزئيًا</option>
+
+                                </select>
+
+                                <span class="material-symbols-outlined edit-rule-select-arrow">
+                                    expand_more
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- أهمية المخالفة -->
+                        <div class="edit-rule-field">
+
+                            <label for="rule-severity">
+                                أهمية المخالفة <span>*</span>
+                            </label>
+
+                            <div class="edit-rule-input-wrap">
+
+                                <span class="material-symbols-outlined">
+                                    priority_high
+                                </span>
+
+                                <select id="rule-severity"
+                                        name="severity"
+                                        required>
+
+                                    <option value="warning">تنبيه</option>
+                                    <option value="error">خطأ</option>
+
+                                </select>
+
+                                <span class="material-symbols-outlined edit-rule-select-arrow">
+                                    expand_more
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- وصف المعيار -->
+                        <div class="edit-rule-field edit-rule-field-full">
+
+                            <label for="rule-description">
+                                وصف المعيار
+                            </label>
+
+                            <div class="edit-rule-input-wrap edit-rule-textarea-wrap">
+
+                                <span class="material-symbols-outlined">
+                                    notes
+                                </span>
+
+                                <textarea id="rule-description"
+                                          name="description"
+                                          rows="4"
+                                          maxlength="1000"
+                                          placeholder="أضيفي تفاصيل أو توضيحات حول هذا المعيار"></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- أزرار النموذج -->
+                    <div class="edit-rule-form-footer">
+
+                        <div class="edit-rule-form-note">
+
+                            <span class="material-symbols-outlined">
+                                info
+                            </span>
+
+                            <p>
+                                تأكدي من صحة البيانات قبل حفظ التعديلات.
+                            </p>
+
+                        </div>
+
+
+                        <div class="edit-rule-actions">
+
+                            <a href="manage_rules.html"
+                               class="edit-rule-cancel-button">
+
+                                <span class="material-symbols-outlined">
+                                    close
+                                </span>
+
+                                إلغاء
+
+                            </a>
+
+
+                            <button type="submit"
+                                    id="save-rule-button"
+                                    class="edit-rule-save-button"
+                                    disabled>
+
+                                <span class="material-symbols-outlined">
+                                    save
+                                </span>
+
+                                حفظ التعديلات
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- التذييل -->
+    <footer class="site-footer">
+
+        <div class="container footer-main">
+
+            <div class="brand footer-brand">
+
+                <span class="brand-mark">
+
+                    <span class="material-symbols-outlined">
+                        fact_check
+                    </span>
+
+                </span>
+
+                <span class="brand-copy">
+
+                    <strong>مدقق مشاريع التخرج</strong>
+
+                    <small>
+                        كلية تقنية المعلومات - جامعة مصراتة
+                    </small>
+
+                </span>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="index.html">الرئيسية</a>
+                <a href="index.html#about">عن المنصة</a>
+                <a href="index.html#services">الخدمات</a>
+                <a href="index.html#steps">طريقة الاستخدام</a>
+
+            </div>
+
+
+            <div class="footer-actions">
+
+                <a href="login.html">تسجيل الدخول</a>
+                <a href="register.html">إنشاء حساب</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="container footer-bottom">
+
+            <span>
+                منصة مساندة لتدقيق ملفات مشاريع التخرج.
+            </span>
+
+            <span>
+                © 2026 جميع الحقوق محفوظة.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ربط الصفحة بـ Firebase وFirestore -->
+    <script type="module">
+
+        import { auth, db } from "./static/js/firebase.js";
+
+        import {
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+
+        import {
+            doc,
+            getDoc,
+            updateDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+
+
+        // عناصر الصفحة
+        const form = document.getElementById("editRuleForm");
+
+        const saveButton = document.getElementById("save-rule-button");
+
+        const messageBox = document.getElementById("ruleMessage");
+
+        const messageText = document.getElementById("ruleMessageText");
+
+
+        // قراءة رقم المعيار من الرابط
+        const urlParams = new URLSearchParams(window.location.search);
+
+        const ruleId = urlParams.get("id");
+
+
+        // مرجع حساب المسؤول
+        let currentAdmin = null;
+
+        // منع الحفظ قبل تحميل بيانات المعيار
+        let ruleLoaded = false;
+
+
+        // حقول النموذج
+        const fields = {
+
+            name: document.getElementById("rule-name"),
+
+            documentType: document.getElementById("document-type"),
+
+            category: document.getElementById("rule-category"),
+
+            checkType: document.getElementById("check-type"),
+
+            expectedValue: document.getElementById("expected-value"),
+
+            sourcePage: document.getElementById("source-page"),
+
+            automationStatus: document.getElementById("automation-status"),
+
+            severity: document.getElementById("rule-severity"),
+
+            description: document.getElementById("rule-description")
+
+        };
+
+
+        // عرض رسالة للمستخدم
+        function showRuleMessage(message) {
+
+            messageText.textContent = message;
+
+            messageBox.style.display = "flex";
+
+            messageBox.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+
+        // تعيين قيمة القائمة المنسدلة
+        // مع الاحتفاظ بالقيم القديمة إن لم تكن ضمن الخيارات الحالية
+        function setSelectValue(selectElement, value) {
+
+            if (value === undefined || value === null || value === "") {
+                return;
+            }
+
+            const existingOption = Array.from(selectElement.options)
+                .find(option => option.value === String(value));
+
+            if (!existingOption) {
+
+                const option = document.createElement("option");
+
+                option.value = String(value);
+                option.textContent = String(value);
+
+                selectElement.appendChild(option);
+
+            }
+
+            selectElement.value = String(value);
+
+        }
+
+
+        // تعبئة الحقول ببيانات المعيار
+        function fillForm(rule) {
+
+            fields.name.value = rule.name ?? "";
+
+            setSelectValue(fields.documentType, rule.documentType);
+
+            setSelectValue(fields.category, rule.category);
+
+            setSelectValue(fields.checkType, rule.checkType);
+
+            fields.expectedValue.value = rule.expectedValue ?? "";
+
+            fields.sourcePage.value = rule.sourcePage ?? "";
+
+            setSelectValue(fields.automationStatus, rule.automationStatus);
+
+            setSelectValue(fields.severity, rule.severity);
+
+            fields.description.value = rule.description ?? "";
+
+        }
+
+
+        // تحميل المعيار من Firestore
+        async function loadRule() {
+
+            if (!ruleId) {
+
+                showRuleMessage(
+                    "لم يتم تحديد رقم المعيار في الرابط. ارجعي إلى قائمة المعايير وافتحي التعديل من هناك."
+                );
+
+                return;
+
+            }
+
+
+            try {
+
+                const ruleRef = doc(db, "rules", ruleId);
+
+                const ruleSnapshot = await getDoc(ruleRef);
+
+
+                if (!ruleSnapshot.exists()) {
+
+                    showRuleMessage(
+                        "المعيار المطلوب غير موجود في قاعدة البيانات."
+                    );
+
+                    return;
+
+                }
+
+
+                const ruleData = ruleSnapshot.data();
+                console.log("معرّف المعيار:", ruleId);
+                console.log("بيانات المعيار:", ruleData);
+                console.log("نوع الفحص المحفوظ:", ruleData.checkType);
+
+                fillForm(ruleData);
+
+                ruleLoaded = true;
+
+                saveButton.disabled = false;
+
+
+            } catch (error) {
+
+                console.error("خطأ تحميل المعيار:", error);
+
+                showRuleMessage(
+                    "تعذر تحميل بيانات المعيار. تحققي من الاتصال وقواعد صلاحيات Firestore."
+                );
+
+            }
+
+        }
+
+
+        // حفظ التعديلات في Firestore
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+
+            if (!form.reportValidity()) {
+                return;
+            }
+
+
+            if (!currentAdmin) {
+
+                showRuleMessage(
+                    "يجب تسجيل الدخول بحساب المسؤول قبل تعديل المعايير."
+                );
+
+                return;
+
+            }
+
+
+            if (!ruleId || !ruleLoaded) {
+
+                showRuleMessage(
+                    "لم يتم تحميل بيانات المعيار. لا يمكن حفظ التعديلات."
+                );
+
+                return;
+
+            }
+
+
+            saveButton.disabled = true;
+
+
+            try {
+
+                const updatedData = {
+
+                    name: fields.name.value.trim(),
+
+                    documentType: fields.documentType.value,
+
+                    category: fields.category.value,
+
+                    checkType: fields.checkType.value,
+
+                    expectedValue: fields.expectedValue.value.trim(),
+
+                    sourcePage: fields.sourcePage.value.trim(),
+
+                    automationStatus: fields.automationStatus.value,
+
+                    severity: fields.severity.value,
+
+                    description: fields.description.value.trim(),
+
+                    updatedAt: serverTimestamp(),
+
+                    updatedBy: currentAdmin.uid
+
+                };
+
+
+                // تحديث المستند نفسه دون إنشاء مستند جديد
+                const ruleRef = doc(db, "rules", ruleId);
+
+                await updateDoc(ruleRef, updatedData);
+
+
+                showRuleMessage(
+                    "تم تحديث بيانات المعيار وحفظ التغييرات في قاعدة البيانات بنجاح."
+                );
+
+
+                // العودة إلى قائمة المعايير بعد الحفظ
+                setTimeout(() => {
+
+                    window.location.href = "manage_rules.html";
+
+                }, 1600);
+
+
+            } catch (error) {
+
+                console.error("خطأ حفظ التعديلات:", error);
+
+                showRuleMessage(
+                    "تعذر حفظ التعديلات. تحققي من صلاحيات Firestore ثم حاولي مرة أخرى."
+                );
+
+                saveButton.disabled = false;
+
+            }
+
+        });
+
+
+        // تسجيل الخروج
+        // تسجيل الخروج
+const logoutButton = document.getElementById("logout-button");
+
+if (logoutButton) {
+
+    logoutButton.addEventListener("click", async () => {
+
+        try {
+
+            await signOut(auth);
+
+            window.location.href = "index.html";
+
+        } catch (error) {
+
+            console.error("خطأ تسجيل الخروج:", error);
+
+            showRuleMessage("تعذر تسجيل الخروج. حاولي مرة أخرى.");
+
+        }
+
+    });
+
+}
+
+
+        // التحقق من حساب المسؤول
+        onAuthStateChanged(auth, async user => {
+
+            if (!user) {
+
+                window.location.href = "login.html";
+
+                return;
+
+            }
+
+
+            try {
+
+                const profileRef = doc(db, "users", user.uid);
+
+                const profileSnapshot = await getDoc(profileRef);
+
+
+                if (!profileSnapshot.exists()) {
+
+                    await signOut(auth);
+
+                    window.location.href = "login.html";
+
+                    return;
+
+                }
+
+
+                const profile = profileSnapshot.data();
+
+
+                if (profile.role !== "admin" || profile.active !== true) {
+
+                    window.location.href = "dashboard.html";
+
+                    return;
+
+                }
+
+
+                currentAdmin = user;
+
+                await loadRule();
+
+
+            } catch (error) {
+
+                console.error("خطأ التحقق من حساب المسؤول:", error);
+
+                showRuleMessage(
+                    "تعذر التحقق من صلاحيات الحساب. تحققي من اتصال Firebase."
+                );
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

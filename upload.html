@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>رفع وتدقيق ملف مشروع التخرج</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="static/css/style.css">
+    <script type="module" src="./static/js/chatbot-loader.js"></script>
+
+    <script src="static/js/main.js" defer></script>
+  
+</head>
+
+<body class="upload-page-body">
+
+<div id="header-container"></div>
+
+<script type="module">
+    import { loadHeader } from "./static/js/header.js";
+
+    loadHeader("student");
+</script>
+
+<main class="upload-page">
+
+    <section class="upload-hero">
+        <div class="upload-hero-content">
+
+            <span class="upload-hero-label">
+                <span class="upload-label-dot"></span>
+                منصة تدقيق مشاريع التخرج
+            </span>
+
+            <h1>راجعي مشروع تخرجك وفق معايير الدليل</h1>
+
+            <p>
+                افحصي ملف مشروع التخرج للتحقق من معايير التنسيق المعتمدة،
+                وتحليل المحتوى الأكاديمي، والتعرّف على الملاحظات التي
+                تحتاج إلى مراجعة قبل التسليم.
+            </p>
+
+        </div>
+
+        <div class="upload-hero-visual" aria-hidden="true">
+            <div class="upload-hero-icon">
+                <span class="material-symbols-outlined">fact_check</span>
+            </div>
+            <span class="upload-hero-decoration decoration-one"></span>
+            <span class="upload-hero-decoration decoration-two"></span>
+        </div>
+    </section>
+
+    <section class="upload-card">
+
+        <div class="section-heading">
+            <div class="section-icon">
+                <span class="material-symbols-outlined">upload_file</span>
+            </div>
+
+            <div>
+                <h2>رفع ملف مشروع التخرج</h2>
+                <p>اختاري ملف المشروع من جهازك لبدء عملية التدقيق.</p>
+            </div>
+        </div>
+
+        <form id="upload-form">
+
+            <div class="file-drop-area" id="file-drop-area">
+
+                <div class="file-symbol">
+                    <span class="material-symbols-outlined">description</span>
+                </div>
+
+                <h3>أضيفي ملف مشروع التخرج هنا</h3>
+
+                <p>
+                    اختاري ملف Word من جهازك أو اسحبيه إلى هذه المساحة
+                </p>
+
+                <input type="file" id="project-file" name="project_file"
+                       class="file-input" accept=".docx"
+                       aria-label="اختيار ملف مشروع التخرج" required>
+
+                <label for="project-file" class="file-label">
+                    <span class="material-symbols-outlined">folder_open</span>
+                    اختيار ملف من الكمبيوتر
+                </label>
+
+                <div class="selected-file" id="selected-file"
+                     aria-live="polite">
+
+                    <span class="selected-file-icon material-symbols-outlined">
+                        description
+                    </span>
+
+                    <span class="selected-file-info">
+                        <span class="selected-file-name" id="selected-file-name"></span>
+                        <span class="selected-file-size" id="selected-file-size"></span>
+                    </span>
+                </div>
+
+                <div class="file-requirement">
+
+                    <span class="requirement-chip">
+                        <span class="material-symbols-outlined">description</span>
+                        DOCX فقط
+                    </span>
+
+                    <span class="requirement-chip">
+                        <span class="material-symbols-outlined">article</span>
+                        ملف Microsoft Word
+                    </span>
+
+                    <span class="requirement-chip">
+                        <span class="material-symbols-outlined">computer</span>
+                        اختيار مباشر من جهازك
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="upload-button" id="upload-button" disabled>
+                <span class="material-symbols-outlined">fact_check</span>
+                <span>بدء تدقيق المشروع</span>
+                <span class="material-symbols-outlined upload-button-arrow">
+                    arrow_back
+                </span>
+            </button>
+
+        </form>
+
+        <div id="upload-message" class="upload-notice"
+             role="status" hidden></div>
+
+        <a href="dashboard.html" class="back-link">
+            <span class="material-symbols-outlined">arrow_forward</span>
+            العودة إلى لوحة التحكم
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+
+    <div class="container footer-main">
+
+        <div class="brand footer-brand">
+            <span class="brand-mark">
+                <span class="material-symbols-outlined">fact_check</span>
+            </span>
+
+            <span class="brand-copy">
+                <strong>مدقق مشاريع التخرج</strong>
+                <small>كلية تقنية المعلومات - جامعة مصراتة</small>
+            </span>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html#home">الرئيسية</a>
+            <a href="index.html#about">عن المنصة</a>
+            <a href="index.html#services">الخدمات</a>
+            <a href="index.html#steps">طريقة الاستخدام</a>
+        </div>
+
+        <div class="footer-actions">
+            <a href="login.html">تسجيل الدخول</a>
+            <a href="register.html">إنشاء حساب</a>
+        </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+        <span>منصة مساندة لتدقيق ملفات مشاريع التخرج.</span>
+        <span>© 2026 جميع الحقوق محفوظة.</span>
+    </div>
+
+</footer>
+
+<script type="module" src="./static/js/upload.js"></script>
+
+</body>
+</html>

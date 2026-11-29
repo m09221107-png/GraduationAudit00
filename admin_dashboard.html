@@ -1,0 +1,955 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المسؤول | مدقق مشاريع التخرج</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="static/js/main.js" defer></script>
+</head>
+
+<body class="admin-dashboard-page">
+
+<div id="header-container"></div>
+
+<script type="module">
+    import { loadHeader } from "./static/js/header.js";
+
+    loadHeader("admin");
+</script>
+
+
+<main class="container admin-dashboard">
+
+    <div class="admin-error-message" id="statisticsNotice">
+        جارٍ تحميل بيانات لوحة التحكم...
+    </div>
+
+    <!-- الترحيب -->
+    <section class="admin-welcome">
+
+        <div class="admin-welcome-content">
+
+            <span class="admin-welcome-label">
+                <span class="material-symbols-outlined">admin_panel_settings</span>
+                مساحة المسؤول
+            </span>
+
+            <h1>
+                مرحبًا بك في
+                <span>لوحة تحكم المسؤول</span>
+            </h1>
+
+            <p>
+                من هنا يمكنك متابعة نشاط منصة تدقيق مشاريع التخرج،
+                والاطلاع على إحصائيات الاستخدام، وإدارة معايير التدقيق
+                ومتابعة عمليات الفحص.
+            </p>
+
+        </div>
+
+        <div class="admin-welcome-visual">
+            <div class="admin-welcome-circle">
+                <span class="material-symbols-outlined">dashboard</span>
+            </div>
+            <span class="admin-welcome-decoration one"></span>
+            <span class="admin-welcome-decoration two"></span>
+        </div>
+
+    </section>
+
+
+    <!-- إحصائيات المستخدمين -->
+    <section class="admin-section">
+
+        <div class="admin-section-heading">
+            <div>
+                <span class="admin-section-eyebrow">نظرة عامة</span>
+                <h2>إحصائيات المستخدمين</h2>
+                <p>ملخص حسابات الطلاب المسجلة في المنصة.</p>
+            </div>
+        </div>
+
+        <div class="admin-stats-grid">
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-icon stat-green">
+                    <span class="material-symbols-outlined">groups</span>
+                </div>
+                <div class="admin-stat-info">
+                    <span>إجمالي الطلاب</span>
+                    <strong id="totalStudents">—</strong>
+                    <small>جميع حسابات الطلاب</small>
+                </div>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-icon stat-blue">
+                    <span class="material-symbols-outlined">person_check</span>
+                </div>
+                <div class="admin-stat-info">
+                    <span>الحسابات النشطة</span>
+                    <strong id="activeStudents">—</strong>
+                    <small>حسابات مفعّلة</small>
+                </div>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-icon stat-orange">
+                    <span class="material-symbols-outlined">person_off</span>
+                </div>
+                <div class="admin-stat-info">
+                    <span>الحسابات غير النشطة</span>
+                    <strong id="inactiveStudents">—</strong>
+                    <small>حسابات غير مفعّلة</small>
+                </div>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-icon stat-yellow">
+                    <span class="material-symbols-outlined">verified_user</span>
+                </div>
+                <div class="admin-stat-info">
+                    <span>متوسط نسبة المطابقة</span>
+                    <strong id="averageCompliance">—</strong>
+                    <small>للتقارير ذات النسب المتاحة</small>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- إحصائيات التدقيق -->
+    <section class="admin-section">
+
+        <div class="admin-section-heading">
+            <div>
+                <span class="admin-section-eyebrow">أداء المنصة</span>
+                <h2>إحصائيات عمليات التدقيق</h2>
+                <p>متابعة عدد عمليات التدقيق وحالاتها.</p>
+            </div>
+        </div>
+
+        <div class="admin-stats-grid">
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-icon stat-green">
+                    <span class="material-symbols-outlined">fact_check</span>
+                </div>
+                <div class="admin-stat-info">
+                    <span>إجمالي عمليات التدقيق</span>
+                    <strong id="totalAudits">—</strong>
+                    <small>منذ بدء استخدام المنصة</small>
+                </div>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-icon stat-blue">
+                    <span class="material-symbols-outlined">task_alt</span>
+                </div>
+                <div class="admin-stat-info">
+                    <span>عمليات مكتملة</span>
+                    <strong id="completedAudits">—</strong>
+                    <small>عمليات انتهى تدقيقها</small>
+                </div>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-icon stat-yellow">
+                    <span class="material-symbols-outlined">pending_actions</span>
+                </div>
+                <div class="admin-stat-info">
+                    <span>عمليات قيد المعالجة</span>
+                    <strong id="pendingAudits">—</strong>
+                    <small>عمليات غير مكتملة</small>
+                </div>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-icon stat-orange">
+                    <span class="material-symbols-outlined">today</span>
+                </div>
+                <div class="admin-stat-info">
+                    <span>عمليات اليوم</span>
+                    <strong id="todayAudits">—</strong>
+                    <small>عمليات التدقيق خلال اليوم</small>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- ملخص إضافي -->
+    <section class="admin-section">
+
+        <div class="admin-secondary-grid">
+
+            <article class="admin-secondary-card">
+                <div class="secondary-card-top">
+                    <h3>نشاط آخر 7 أيام</h3>
+                    <span class="material-symbols-outlined">date_range</span>
+                </div>
+                <strong class="secondary-main-number" id="weeklyAudits">—</strong>
+                <div class="secondary-details">
+                    <span>إجمالي عمليات التدقيق خلال الأسبوع</span>
+                </div>
+            </article>
+
+            <article class="admin-secondary-card">
+                <div class="secondary-card-top">
+                    <h3>معايير التدقيق</h3>
+                    <span class="material-symbols-outlined">rule</span>
+                </div>
+                <strong class="secondary-main-number" id="totalRules">—</strong>
+                <div class="secondary-details">
+                    <span>مفعّلة: <strong id="activeRules">—</strong></span>
+                    <span>غير مفعّلة: <strong id="inactiveRules">—</strong></span>
+                </div>
+            </article>
+
+            <article class="admin-secondary-card">
+                <div class="secondary-card-top">
+                    <h3>متوسط المطابقة</h3>
+                    <span class="material-symbols-outlined">analytics</span>
+                </div>
+                <strong class="secondary-main-number" id="averageComplianceSecondary">—</strong>
+                <div class="secondary-details">
+                    <span>متوسط التقارير ذات النتائج الرقمية</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- نشاط الموقع -->
+    <section class="admin-section">
+
+        <div class="admin-section-heading">
+            <div>
+                <span class="admin-section-eyebrow">متابعة الاستخدام</span>
+                <h2>نشاط المنصة خلال آخر 7 أيام</h2>
+                <p>عدد عمليات التدقيق المسجلة في كل يوم.</p>
+            </div>
+        </div>
+
+        <div class="admin-activity-card" id="activityChart">
+            <div class="admin-empty-state">
+                جارٍ تحميل بيانات النشاط...
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- آخر عمليات التدقيق -->
+    <section class="admin-section">
+
+        <div class="admin-section-heading">
+            <div>
+                <span class="admin-section-eyebrow">أحدث العمليات</span>
+                <h2>آخر عمليات التدقيق</h2>
+                <p>أحدث الملفات التي تم رفعها إلى المنصة.</p>
+            </div>
+        </div>
+
+        <div class="admin-table-card" id="recentAudits">
+            <div class="admin-empty-state">
+                جارٍ تحميل عمليات التدقيق...
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- الخدمات الإدارية -->
+    <section class="admin-section">
+
+        <div class="admin-section-heading">
+            <div>
+                <span class="admin-section-eyebrow">إدارة المنصة</span>
+                <h2>الخدمات الإدارية</h2>
+                <p>الوصول السريع إلى الوظائف الأساسية للمسؤول.</p>
+            </div>
+        </div>
+
+        <div class="admin-actions-grid">
+
+            <a href="manage_rules.html" class="admin-action-card">
+                <span class="admin-action-icon">
+                    <span class="material-symbols-outlined">rule</span>
+                </span>
+                <span class="admin-action-text">
+                    <h3>إدارة معايير التدقيق</h3>
+                    <p>إضافة المعايير وتعديلها وتفعيلها أو تعطيلها.</p>
+                </span>
+                <span class="material-symbols-outlined admin-action-arrow">arrow_back</span>
+            </a>
+
+            <a href="index.html" class="admin-action-card">
+                <span class="admin-action-icon">
+                    <span class="material-symbols-outlined">public</span>
+                </span>
+                <span class="admin-action-text">
+                    <h3>الصفحة الرئيسية</h3>
+                    <p>الانتقال إلى الصفحة الرئيسية للمنصة.</p>
+                </span>
+                <span class="material-symbols-outlined admin-action-arrow">arrow_back</span>
+            </a>
+
+        </div>
+    </section>
+
+
+    <section class="admin-notice">
+        <span class="material-symbols-outlined">info</span>
+        <div>
+            <h3>ملاحظة إدارية</h3>
+            <p>
+                تعتمد الإحصائيات على البيانات المسجلة في قاعدة بيانات المنصة،
+                وتتحدث عند إعادة تحميل الصفحة.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <div class="container footer-main">
+
+        <div class="brand footer-brand">
+            <span class="brand-mark">
+                <span class="material-symbols-outlined">fact_check</span>
+            </span>
+            <span class="brand-copy">
+                <strong>مدقق مشاريع التخرج</strong>
+                <small>كلية تقنية المعلومات - جامعة مصراتة</small>
+            </span>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">الرئيسية</a>
+            <a href="index.html#about">عن المنصة</a>
+            <a href="index.html#services">الخدمات</a>
+            <a href="index.html#steps">طريقة الاستخدام</a>
+        </div>
+
+        <div class="footer-actions">
+            <a href="login.html">تسجيل الدخول</a>
+            <a href="register.html">إنشاء حساب</a>
+        </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+        <span>منصة مساندة لتدقيق ملفات مشاريع التخرج.</span>
+        <span>© 2026 جميع الحقوق محفوظة.</span>
+    </div>
+
+</footer>
+
+
+<script>
+    function goBack() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = "dashboard.html";
+        }
+    }
+</script>
+
+
+<script type="module">
+
+import { auth, db } from "./static/js/firebase.js";
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+
+import {
+    collection,
+    doc,
+    getDoc,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+
+
+const notice = document.getElementById("statisticsNotice");
+
+
+// عرض رسالة للمسؤول
+function showNotice(message, isError = false) {
+    notice.textContent = message;
+    notice.style.display = "block";
+
+    if (isError) {
+        notice.style.color = "#a33";
+    } else {
+        notice.style.color = "";
+    }
+}
+
+
+// منع ظهور نصوص البيانات كأكواد HTML
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+
+// قراءة التاريخ من Firestore
+function getDate(value) {
+
+    if (!value) return null;
+
+    if (typeof value.toDate === "function") {
+        return value.toDate();
+    }
+
+    if (value instanceof Date) {
+        return value;
+    }
+
+    if (typeof value === "number") {
+        return new Date(value);
+    }
+
+    if (typeof value === "string") {
+        const date = new Date(value);
+        return isNaN(date.getTime()) ? null : date;
+    }
+
+    return null;
+}
+
+
+// البحث عن تاريخ إنشاء السجل
+function getRecordDate(data) {
+    return getDate(
+        data.createdAt ||
+        data.uploadedAt ||
+        data.timestamp ||
+        data.date ||
+        data.created_at
+    );
+}
+
+
+// استخراج نسبة المطابقة من السجل
+
+function getCompliance(data) {
+
+    const value =
+        data.compliance?.percentage ??
+        data.compliance?.percentageRate ??
+        data.compliancePercentage ??
+        data.complianceRate ??
+        data.matchPercentage ??
+        data.percentage;
+
+    if (value === undefined || value === null || value === "") {
+        return null;
+    }
+
+    const number = Number(
+        String(value).replace("%", "").trim()
+    );
+
+    if (Number.isFinite(number) && number >= 0 && number <= 100) {
+        return number;
+    }
+
+    return null;
+}
+
+
+
+// تحديد حالة عملية التدقيق
+function getAuditStatus(data) {
+
+    const status = String(
+        data.status || data.state || data.auditStatus || ""
+    ).toLowerCase();
+
+    const completedStatuses = [
+        "completed",
+        "complete",
+        "done",
+        "success",
+        "finished",
+        "مكتمل",
+        "مكتملة",
+        "منتهي",
+        "منتهية"
+    ];
+
+    const pendingStatuses = [
+        "pending",
+        "processing",
+        "in_progress",
+        "in progress",
+        "قيد المعالجة",
+        "قيد التنفيذ",
+        "جاري",
+        "جاري التدقيق"
+    ];
+
+    if (completedStatuses.includes(status)) {
+        return "completed";
+    }
+
+    if (pendingStatuses.includes(status)) {
+        return "pending";
+    }
+
+    if (getCompliance(data) !== null) {
+        return "completed";
+    }
+
+    return "pending";
+}
+
+
+// تنسيق التاريخ
+function formatDate(date) {
+
+    if (!date) return "غير محدد";
+
+    return date.toLocaleDateString("ar-LY", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    });
+}
+
+
+// تحديث قيمة إحصائية
+function setValue(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = value;
+    }
+}
+
+
+// قراءة مجموعة من Firestore
+async function readCollection(name) {
+
+    const snapshot = await getDocs(collection(db, name));
+
+    return snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+    }));
+}
+
+
+// تحميل بيانات لوحة التحكم
+async function loadDashboard(user) {
+
+    try {
+
+        showNotice("جارٍ تحميل بيانات لوحة التحكم...");
+
+        // التحقق من صلاحية المسؤول
+        const profileRef = doc(db, "users", user.uid);
+        const profileSnapshot = await getDoc(profileRef);
+
+        if (!profileSnapshot.exists()) {
+            showNotice("لم يتم العثور على بيانات حساب المسؤول.", true);
+            return;
+        }
+
+        const profile = profileSnapshot.data();
+
+        if (profile.role !== "admin" || profile.active !== true) {
+            showNotice("ليس لديك صلاحية الوصول إلى لوحة المسؤول.", true);
+            await signOut(auth);
+            window.location.href = "login.html";
+            return;
+        }
+
+
+        // قراءة بيانات المستخدمين والمعايير
+        const [users, rules] = await Promise.all([
+            readCollection("users"),
+            readCollection("rules")
+        ]);
+
+
+        // قراءة عمليات التدقيق
+        // عند عدم وجود سجلات في audits نستخدم projectFiles
+        let audits = await readCollection("audits");
+
+        if (audits.length === 0) {
+            audits = await readCollection("projectFiles");
+        }
+
+
+        // إحصائيات الطلاب
+        const students = users.filter(
+            item => item.role === "student"
+        );
+
+        const activeStudents = students.filter(
+            item => item.active === true
+        );
+
+        const inactiveStudents = students.filter(
+            item => item.active !== true
+        );
+
+
+        setValue("totalStudents", students.length);
+        setValue("activeStudents", activeStudents.length);
+        setValue("inactiveStudents", inactiveStudents.length);
+
+
+        // إحصائيات المعايير
+        const activeRules = rules.filter(
+            item => item.isActive === true
+        );
+
+        const inactiveRules = rules.filter(
+            item => item.isActive !== true
+        );
+
+        setValue("totalRules", rules.length);
+        setValue("activeRules", activeRules.length);
+        setValue("inactiveRules", inactiveRules.length);
+
+
+        // إحصائيات عمليات التدقيق
+        const completedAudits = audits.filter(
+            item => getAuditStatus(item) === "completed"
+        );
+
+        const pendingAudits = audits.filter(
+            item => getAuditStatus(item) === "pending"
+        );
+
+        const now = new Date();
+
+        const todayAudits = audits.filter(item => {
+            const date = getRecordDate(item);
+
+            return date &&
+                date.getFullYear() === now.getFullYear() &&
+                date.getMonth() === now.getMonth() &&
+                date.getDate() === now.getDate();
+        });
+
+
+        // آخر سبعة أيام
+        const sevenDaysAgo = new Date();
+        sevenDaysAgo.setHours(0, 0, 0, 0);
+        sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
+
+        const weeklyAudits = audits.filter(item => {
+            const date = getRecordDate(item);
+            return date && date >= sevenDaysAgo && date <= now;
+        });
+
+
+        setValue("totalAudits", audits.length);
+        setValue("completedAudits", completedAudits.length);
+        setValue("pendingAudits", pendingAudits.length);
+        setValue("todayAudits", todayAudits.length);
+        setValue("weeklyAudits", weeklyAudits.length);
+
+
+        // متوسط نسب المطابقة
+        const complianceValues = audits
+            .map(item => getCompliance(item))
+            .filter(value => value !== null);
+
+        let average = null;
+
+        if (complianceValues.length > 0) {
+            average = complianceValues.reduce(
+                (sum, value) => sum + value, 0
+            ) / complianceValues.length;
+        }
+
+        const averageText = average === null
+            ? "—"
+            : `${average.toFixed(1)}%`;
+
+        setValue("averageCompliance", averageText);
+        setValue("averageComplianceSecondary", averageText);
+
+
+        // رسم نشاط آخر سبعة أيام
+        renderActivityChart(audits);
+
+
+        // أحدث عمليات التدقيق
+        renderRecentAudits(audits);
+
+
+        showNotice("تم تحميل بيانات لوحة التحكم بنجاح.");
+        notice.style.display = "none";
+
+    } catch (error) {
+
+        console.error("Dashboard error:", error);
+
+        showNotice(
+            "تعذر تحميل بعض البيانات. تحققي من اتصال Firebase وصلاحيات قراءة البيانات.",
+            true
+        );
+    }
+}
+
+
+// إنشاء مخطط نشاط الأيام السبعة
+function renderActivityChart(audits) {
+
+    const container = document.getElementById("activityChart");
+
+    const days = [];
+
+    for (let i = 6; i >= 0; i--) {
+
+        const date = new Date();
+        date.setHours(0, 0, 0, 0);
+        date.setDate(date.getDate() - i);
+
+        const count = audits.filter(item => {
+
+            const auditDate = getRecordDate(item);
+
+            return auditDate &&
+                auditDate.getFullYear() === date.getFullYear() &&
+                auditDate.getMonth() === date.getMonth() &&
+                auditDate.getDate() === date.getDate();
+
+        }).length;
+
+        days.push({
+            label: date.toLocaleDateString("ar-LY", {
+                weekday: "short"
+            }),
+            count
+        });
+    }
+
+
+    const maxCount = Math.max(
+        ...days.map(day => day.count),
+        1
+    );
+
+
+    container.innerHTML = `
+        <div style="
+            display:flex;
+            align-items:flex-end;
+            justify-content:space-around;
+            gap:14px;
+            min-height:190px;
+            padding:20px 10px;
+        ">
+            ${days.map(day => {
+
+                const height = Math.max(
+                    (day.count / maxCount) * 125,
+                    day.count > 0 ? 8 : 3
+                );
+
+                return `
+                    <div style="
+                        flex:1;
+                        min-width:25px;
+                        display:flex;
+                        flex-direction:column;
+                        align-items:center;
+                        justify-content:flex-end;
+                        gap:8px;
+                        height:170px;
+                    ">
+                        <strong style="font-size:13px;">
+                            ${day.count}
+                        </strong>
+
+                        <div style="
+                            width:70%;
+                            max-width:38px;
+                            height:${height}px;
+                            min-height:3px;
+                            border-radius:7px 7px 2px 2px;
+                            background:var(--primary-color, #34745e);
+                        "></div>
+
+                        <small>${escapeHTML(day.label)}</small>
+                    </div>
+                `;
+
+            }).join("")}
+        </div>
+    `;
+}
+
+
+// عرض أحدث عمليات التدقيق
+function renderRecentAudits(audits) {
+
+    const container = document.getElementById("recentAudits");
+
+    if (audits.length === 0) {
+
+        container.innerHTML = `
+            <div class="admin-empty-state">
+                <span class="material-symbols-outlined">folder_open</span>
+                لا توجد عمليات تدقيق مسجلة حتى الآن.
+            </div>
+        `;
+
+        return;
+    }
+
+
+    const sortedAudits = [...audits].sort((a, b) => {
+
+        const dateA = getRecordDate(a);
+        const dateB = getRecordDate(b);
+
+        return (dateB?.getTime() || 0) -
+               (dateA?.getTime() || 0);
+
+    }).slice(0, 7);
+
+
+    container.innerHTML = `
+        <div style="overflow-x:auto;">
+            <table style="
+                width:100%;
+                border-collapse:collapse;
+                text-align:right;
+            ">
+                <thead>
+                    <tr>
+                        <th style="padding:13px;">اسم الملف</th>
+                        <th style="padding:13px;">الطالب</th>
+                        <th style="padding:13px;">التاريخ</th>
+                        <th style="padding:13px;">الحالة</th>
+                        <th style="padding:13px;">نسبة المطابقة</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${sortedAudits.map(item => {
+
+                        const filename =
+                            item.filename ||
+                            item.fileName ||
+                            item.name ||
+                            "ملف دون اسم";
+
+                        const student =
+                            item.studentName ||
+                            item.userName ||
+                            item.email ||
+                            "غير محدد";
+
+                        const date = getRecordDate(item);
+
+                        const status = getAuditStatus(item);
+
+                        const statusText = status === "completed"
+                            ? "مكتملة"
+                            : "قيد المعالجة";
+
+                        const compliance = getCompliance(item);
+
+                        const complianceText = compliance === null
+                            ? "—"
+                            : `${compliance.toFixed(1)}%`;
+
+                        return `
+                            <tr style="border-top:1px solid #eee;">
+                                <td style="padding:13px;">
+                                    ${escapeHTML(filename)}
+                                </td>
+
+                                <td style="padding:13px;">
+                                    ${escapeHTML(student)}
+                                </td>
+
+                                <td style="padding:13px;">
+                                    ${formatDate(date)}
+                                </td>
+
+                                <td style="padding:13px;">
+                                    ${statusText}
+                                </td>
+
+                                <td style="padding:13px;">
+                                    ${complianceText}
+                                </td>
+                            </tr>
+                        `;
+
+                    }).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+
+// تسجيل الخروج
+// تسجيل الخروج
+const logoutButton = document.getElementById("logoutButton");
+
+if (logoutButton) {
+    logoutButton.addEventListener("click", async () => {
+
+        try {
+            await signOut(auth);
+            window.location.href = "login.html";
+
+        } catch (error) {
+            console.error("Logout error:", error);
+            alert("تعذر تسجيل الخروج. حاولي مرة أخرى.");
+        }
+
+    });
+}
+
+
+// التحقق من حالة تسجيل الدخول
+onAuthStateChanged(auth, async user => {
+
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    await loadDashboard(user);
+});
+
+</script>
+
+</body>
+</html>

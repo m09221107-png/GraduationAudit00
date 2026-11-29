@@ -1,0 +1,1230 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تقرير نتائج التدقيق | مدقق مشاريع التخرج</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/chatbot.css">
+<script type="module" src="./static/js/chatbot-loader.js"></script>
+    <script src="static/js/main.js" defer></script>
+    <script src="static/js/chatbot.js" defer></script>
+
+    <style>
+        .results-page {
+            padding-top: 35px;
+            padding-bottom: 60px;
+        }
+
+        .results-hero {
+            position: relative;
+            overflow: hidden;
+            background: #183C35;
+            color: white;
+            border-radius: 20px;
+            padding: 45px;
+            margin-bottom: 35px;
+        }
+
+        .results-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 680px;
+        }
+
+        .results-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            color: #DCE7C4;
+        }
+
+        .results-eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            background: #C4D36A;
+            border-radius: 50%;
+        }
+
+        .results-hero h1 {
+            font-size: clamp(25px, 4vw, 36px);
+            margin: 0 0 15px;
+        }
+
+        .results-hero p {
+            line-height: 2;
+            color: #E1E9E3;
+            margin: 0;
+        }
+
+        .results-completed {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 22px;
+            padding: 9px 15px;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 30px;
+            color: #E8F2C9;
+        }
+
+        .results-hero-art {
+            position: absolute;
+            left: 7%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 210px;
+            height: 210px;
+            display: grid;
+            place-items: center;
+        }
+
+        .results-art-ring {
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50%;
+        }
+
+        .results-ring-one {
+            width: 190px;
+            height: 190px;
+        }
+
+        .results-ring-two {
+            width: 145px;
+            height: 145px;
+        }
+
+        .results-art-icon {
+            width: 100px;
+            height: 100px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 28px;
+        }
+
+        .results-art-icon .material-symbols-outlined {
+            font-size: 55px;
+            color: #D9E7A2;
+        }
+
+        .results-hero-bottom {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 35px;
+            color: #DCE7C4;
+            font-size: 13px;
+        }
+
+        .hero-bottom-line {
+            height: 1px;
+            width: 45px;
+            background: #C4D36A;
+        }
+
+        .results-overview,
+        .report-section,
+        .compliance-card {
+            background: white;
+            border: 1px solid #E6EAE3;
+            border-radius: 17px;
+            padding: 27px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(24,60,53,.045);
+        }
+
+        .overview-heading,
+        .report-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .results-section-kicker {
+            color: #87965C;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .overview-heading h2,
+        .report-section-heading h2 {
+            color: #183C35;
+            margin: 5px 0;
+            font-size: 22px;
+        }
+
+        .overview-heading p {
+            color: #78847C;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .overview-heading-icon {
+            font-size: 35px;
+            color: #87965C;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .summary-card {
+            padding: 21px;
+            border: 1px solid #E9ECE7;
+            border-radius: 13px;
+            background: #FAFBF8;
+        }
+
+        .summary-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-card-icon {
+            font-size: 25px;
+        }
+
+        .summary-error .summary-card-icon,
+        .number-error {
+            color: #C65B56;
+        }
+
+        .summary-warning .summary-card-icon,
+        .number-warning {
+            color: #B58A36;
+        }
+
+        .summary-total .summary-card-icon,
+        .number-total {
+            color: #315D50;
+        }
+
+        .summary-card-caption {
+            font-size: 13px;
+            color: #69766E;
+        }
+
+        .summary-number {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 13px 0 5px;
+        }
+
+        .summary-card-description {
+            font-size: 12px;
+            color: #849087;
+        }
+
+        .compliance-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .compliance-intro {
+            flex: 1;
+        }
+
+        .compliance-intro h2 {
+            color: #183C35;
+            margin: 7px 0;
+        }
+
+        .compliance-intro p {
+            color: #78847C;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        .compliance-score {
+            width: 155px;
+            height: 155px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: conic-gradient(#315D50 var(--score, 0%), #E9EDE5 0);
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+
+        .compliance-score::before {
+            content: "";
+            position: absolute;
+            width: 123px;
+            height: 123px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .compliance-score-inner {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .compliance-percentage {
+            color: #183C35;
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .compliance-score-label {
+            color: #829087;
+            font-size: 11px;
+        }
+
+        .compliance-progress-area {
+            margin-top: 27px;
+        }
+
+        .compliance-progress-heading {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #5E6E63;
+            font-size: 13px;
+        }
+
+        .compliance-bar {
+            width: 100%;
+            height: 10px;
+            background: #E9EDE5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .compliance-fill {
+            width: 0;
+            height: 100%;
+            background: #315D50;
+            border-radius: 20px;
+            transition: width 1s ease;
+        }
+
+        .compliance-details {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .compliance-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            background: #F8FAF6;
+            border: 1px solid #E9ECE6;
+            padding: 15px 8px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .compliance-item-icon {
+            font-size: 23px;
+        }
+
+        .matched-icon { color: #4C8A64; }
+        .unmatched-icon { color: #C65B56; }
+        .uncheckable-icon { color: #B58A36; }
+        .checked-icon { color: #477E75; }
+        .total-icon { color: #69766E; }
+
+        .compliance-item-label {
+            color: #78847C;
+            font-size: 11px;
+        }
+
+        .compliance-item strong {
+            color: #263B32;
+            font-size: 19px;
+        }
+
+        .compliance-note,
+        .report-note {
+            color: #78847C;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-top: 20px;
+        }
+
+        .report-section-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            background: #EDF2E8;
+            color: #315D50;
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .ai-section-icon {
+            background: #F0F0E2;
+            color: #758348;
+        }
+
+        .file-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .info-item {
+            background: #F8FAF6;
+            border: 1px solid #E9ECE6;
+            padding: 17px;
+            border-radius: 10px;
+            min-width: 0;
+        }
+
+        .info-item span {
+            display: block;
+            color: #829087;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .info-item strong {
+            color: #263B32;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .file-status-completed {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #4C8A64 !important;
+        }
+
+        .findings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .finding-card {
+            border: 1px solid #E8EBE5;
+            border-right: 4px solid #B58A36;
+            background: #FCFCFA;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .finding-card.error {
+            border-right-color: #C65B56;
+        }
+
+        .finding-card.warning {
+            border-right-color: #B58A36;
+        }
+
+        .finding-card.other {
+            border-right-color: #547C70;
+        }
+
+        .finding-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .finding-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .finding-number {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            background: #EDF2E8;
+            color: #315D50;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .finding-title {
+            margin: 0;
+            color: #263B32;
+            font-size: 16px;
+        }
+
+        .status-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px;
+            border-radius: 30px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .status-label .material-symbols-outlined {
+            font-size: 16px;
+        }
+
+        .status-error {
+            color: #B94F4A;
+            background: #FCEDEC;
+        }
+
+        .status-warning {
+            color: #99732B;
+            background: #F8F1DF;
+        }
+
+        .status-other {
+            color: #426B60;
+            background: #EAF2EE;
+        }
+
+        .finding-detail {
+            color: #65736A;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .finding-text-wrap {
+            margin-top: 15px;
+            padding: 14px;
+            background: #F3F5EF;
+            border-radius: 9px;
+        }
+
+        .finding-text-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #64765D;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .finding-text {
+            color: #435248;
+            font-size: 13px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        .finding-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .finding-value-item {
+            background: #F1F4EC;
+            border-radius: 8px;
+            padding: 10px 13px;
+            min-width: 130px;
+        }
+
+        .finding-value-item span {
+            display: block;
+            font-size: 11px;
+            color: #849087;
+            margin-bottom: 5px;
+        }
+
+        .finding-value-item strong {
+            color: #315D50;
+            font-size: 13px;
+        }
+
+        .finding-suggestion {
+            margin-top: 13px;
+            padding: 12px;
+            background: #F1F5EA;
+            border-radius: 8px;
+        }
+
+        .finding-suggestion strong {
+            color: #526B43;
+            font-size: 12px;
+        }
+
+        .finding-suggestion p {
+            color: #65736A;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        .location-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 14px;
+            color: #879087;
+            font-size: 11px;
+        }
+
+        .location-info span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .location-info .material-symbols-outlined {
+            font-size: 16px;
+        }
+
+        .empty-results {
+            text-align: center;
+            padding: 35px 15px;
+            background: #F8FAF6;
+            border-radius: 12px;
+        }
+
+        .empty-results > .material-symbols-outlined {
+            font-size: 45px;
+            color: #5B876D;
+        }
+
+        .empty-results h3 {
+            color: #315D50;
+        }
+
+        .empty-results p {
+            color: #829087;
+            font-size: 14px;
+        }
+
+        .ai-card {
+            padding: 20px;
+            border: 1px solid #E9ECE6;
+            background: #FAFBF8;
+            border-radius: 12px;
+            margin-bottom: 13px;
+        }
+
+        .ai-card-heading {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #687C49;
+        }
+
+        .ai-card-heading h3 {
+            font-size: 16px;
+        }
+
+        .ai-result-text {
+            white-space: pre-wrap;
+            line-height: 2;
+            color: #4E5F53;
+            font-size: 14px;
+        }
+
+        .ai-issues-heading {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #526B43;
+            margin: 22px 0 12px;
+        }
+
+        .ai-issues-heading h3 {
+            font-size: 16px;
+        }
+
+        .ai-issue-card {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .ai-issue-marker {
+            width: 8px;
+            height: 8px;
+            margin-top: 8px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #A5B66B;
+        }
+
+        .ai-issue-card p {
+            margin: 0;
+            line-height: 1.9;
+            color: #58685D;
+            font-size: 14px;
+        }
+
+        .ai-error {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: #FCF1EF;
+            color: #A84F48;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .ai-error p {
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        .report-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .report-action-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 18px;
+            border: 1px solid #315D50;
+            border-radius: 9px;
+            background: #315D50;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .upload-again-action {
+            background: white;
+            color: #315D50;
+        }
+
+        .dashboard-action {
+            background: #F1F4EC;
+            border-color: #E1E7DB;
+            color: #315D50;
+        }
+
+        .report-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #F1F4EC;
+            border-right: 4px solid #A5B66B;
+            border-radius: 9px;
+            padding: 15px;
+        }
+
+        .report-note .material-symbols-outlined {
+            color: #71824C;
+            flex-shrink: 0;
+        }
+
+        .report-note p {
+            margin: 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 800px) {
+            .results-hero-art {
+                opacity: .18;
+                left: -25px;
+            }
+
+            .compliance-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .results-hero {
+                padding: 27px 20px;
+            }
+
+            .results-hero-art {
+                display: none;
+            }
+
+            .compliance-main {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .compliance-score {
+                align-self: center;
+            }
+
+            .file-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .finding-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .report-actions {
+                flex-direction: column;
+            }
+
+            .report-action-button {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+
+        @media print {
+            .site-header,
+            .site-footer,
+            .report-actions,
+            .guide-header-back {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+            }
+
+            .results-page {
+                width: 100%;
+                padding: 0;
+            }
+
+            .results-hero,
+            .results-overview,
+            .report-section,
+            .compliance-card {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .finding-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body class="results-page-body">
+
+<div id="header-container"></div>
+
+<script type="module">
+    import { loadHeader } from "./static/js/header.js";
+
+    loadHeader("student");
+</script>
+
+<main class="container results-page">
+
+    <!-- مقدمة التقرير -->
+
+    <section class="results-hero">
+
+        <div class="results-hero-content">
+
+            <span class="results-eyebrow">
+                <span class="results-eyebrow-dot"></span>
+                تقرير الفحص والتحليل
+            </span>
+
+            <h1>نتائج تدقيق مشروع التخرج</h1>
+
+            <p>
+                اكتملت عملية فحص الملف. يمكنكِ الاطلاع على ملخص النتائج،
+                ومراجعة تفاصيل الملاحظات، ومعرفة مدى مطابقة الملف
+                لمعايير التنسيق المتاحة.
+            </p>
+
+            <div class="results-completed">
+                <span class="material-symbols-outlined">check_circle</span>
+                تقرير نتائج التدقيق
+            </div>
+
+        </div>
+
+        <div class="results-hero-art" aria-hidden="true">
+
+            <div class="results-art-ring results-ring-one"></div>
+            <div class="results-art-ring results-ring-two"></div>
+
+            <div class="results-art-icon">
+                <span class="material-symbols-outlined">fact_check</span>
+            </div>
+
+        </div>
+
+        <div class="results-hero-bottom">
+            <span>كلية تقنية المعلومات</span>
+            <span class="hero-bottom-line"></span>
+            <span>جامعة مصراتة</span>
+        </div>
+
+    </section>
+
+
+    <!-- ملخص النتائج -->
+
+    <section class="results-overview">
+
+        <div class="overview-heading">
+
+            <div>
+                <span class="results-section-kicker">نظرة عامة</span>
+                <h2>ملخص نتائج الفحص</h2>
+                <p>ملخص سريع لأبرز الملاحظات التي سجلها النظام.</p>
+            </div>
+
+            <span class="overview-heading-icon material-symbols-outlined">
+                monitoring
+            </span>
+
+        </div>
+
+        <div class="summary-grid">
+
+            <div class="summary-card summary-error">
+                <div class="summary-card-top">
+                    <span class="summary-card-icon material-symbols-outlined">error</span>
+                    <span class="summary-card-caption">أخطاء</span>
+                </div>
+                <p class="summary-number number-error" id="error-count">0</p>
+                <span class="summary-card-description">أخطاء مسجلة في نتائج الفحص</span>
+            </div>
+
+            <div class="summary-card summary-warning">
+                <div class="summary-card-top">
+                    <span class="summary-card-icon material-symbols-outlined">warning</span>
+                    <span class="summary-card-caption">ملاحظات وتحذيرات</span>
+                </div>
+                <p class="summary-number number-warning" id="warning-count">0</p>
+                <span class="summary-card-description">نقاط تحتاج إلى مراجعة</span>
+            </div>
+
+            <div class="summary-card summary-total">
+                <div class="summary-card-top">
+                    <span class="summary-card-icon material-symbols-outlined">fact_check</span>
+                    <span class="summary-card-caption">إجمالي النتائج</span>
+                </div>
+                <p class="summary-number number-total" id="total-count">0</p>
+                <span class="summary-card-description">مجموع النتائج المسجلة</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- نسبة المطابقة -->
+
+    <section class="compliance-card">
+
+        <div class="compliance-main">
+
+            <div class="compliance-intro">
+
+                <span class="results-section-kicker">مؤشر الالتزام</span>
+
+                <h2>نسبة المطابقة لمعايير التنسيق</h2>
+
+                <p>
+                    توضح النسبة مدى توافق الملف مع معايير التنسيق
+                    التي تمكن النظام من فحصها آليًا.
+                </p>
+
+            </div>
+
+            <div class="compliance-score" id="compliance-circle"
+                 style="--score:0%">
+
+                <div class="compliance-score-inner">
+                    <span class="compliance-percentage" id="compliance-percentage">—%</span>
+                    <span class="compliance-score-label">نسبة المطابقة</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="compliance-progress-area">
+
+            <div class="compliance-progress-heading">
+                <span>مستوى المطابقة</span>
+                <strong id="compliance-progress-label">—%</strong>
+            </div>
+
+            <div class="compliance-bar">
+                <div class="compliance-fill" id="compliance-fill"></div>
+            </div>
+
+        </div>
+
+        <div class="compliance-details">
+
+            <div class="compliance-item">
+                <span class="compliance-item-icon matched-icon material-symbols-outlined">check_circle</span>
+                <span class="compliance-item-label">المعايير المطابقة</span>
+                <strong id="matched-count">—</strong>
+            </div>
+
+            <div class="compliance-item">
+                <span class="compliance-item-icon unmatched-icon material-symbols-outlined">cancel</span>
+                <span class="compliance-item-label">المعايير غير المطابقة</span>
+                <strong id="unmatched-count">—</strong>
+            </div>
+
+            <div class="compliance-item">
+                <span class="compliance-item-icon uncheckable-icon material-symbols-outlined">help</span>
+                <span class="compliance-item-label">تعذّر فحصها</span>
+                <strong id="uncheckable-count">—</strong>
+            </div>
+
+            <div class="compliance-item">
+                <span class="compliance-item-icon checked-icon material-symbols-outlined">task_alt</span>
+                <span class="compliance-item-label">المعايير المحتسبة</span>
+                <strong id="checked-total">—</strong>
+            </div>
+
+            <div class="compliance-item">
+                <span class="compliance-item-icon total-icon material-symbols-outlined">rule</span>
+                <span class="compliance-item-label">إجمالي القواعد</span>
+                <strong id="rules-total">—</strong>
+            </div>
+
+        </div>
+
+        <p class="compliance-note">
+            تُحسب هذه النسبة بناءً على معايير التنسيق التي أمكن فحصها آليًا فقط.
+            ولا تشمل التدقيق الإملائي أو تحليل المحتوى الأكاديمي.
+        </p>
+
+    </section>
+
+
+    <!-- معلومات الملف -->
+
+    <section class="report-section">
+
+        <div class="report-section-heading">
+
+            <div class="report-section-icon">
+                <span class="material-symbols-outlined">description</span>
+            </div>
+
+            <div>
+                <span class="results-section-kicker">بيانات المستند</span>
+                <h2>معلومات الملف</h2>
+            </div>
+
+        </div>
+
+        <div class="file-info-grid">
+
+            <div class="info-item">
+                <span>اسم الملف</span>
+                <strong id="filename">لم يتم تحميل بيانات الملف</strong>
+            </div>
+
+            <div class="info-item">
+                <span>عدد فقرات المستند</span>
+                <strong id="paragraph-count">—</strong>
+            </div>
+
+            <div class="info-item">
+                <span>إجمالي نتائج الفحص</span>
+                <strong id="file-results-count">0</strong>
+            </div>
+
+            <div class="info-item">
+                <span>حالة التدقيق</span>
+                <strong class="file-status-completed">
+                    <span class="material-symbols-outlined">info</span>
+                    بانتظار بيانات التدقيق
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- تفاصيل نتائج الفحص -->
+
+    <section class="report-section">
+
+        <div class="report-section-heading">
+
+            <div class="report-section-icon">
+                <span class="material-symbols-outlined">manage_search</span>
+            </div>
+
+            <div>
+                <span class="results-section-kicker">تفاصيل الفحص</span>
+                <h2>نتائج التدقيق والملاحظات</h2>
+            </div>
+
+        </div>
+
+        <div id="findings-list" class="findings-list">
+
+            <div class="empty-results">
+                <span class="material-symbols-outlined">pending_actions</span>
+                <h3>لا توجد بيانات تدقيق لعرضها</h3>
+                <p>سيتم عرض نتائج الفحص هنا بعد ربط صفحة الرفع بمحرك التدقيق.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- تحليل المحتوى الأكاديمي -->
+
+    <section class="report-section ai-report-section">
+
+        <div class="report-section-heading">
+
+            <div class="report-section-icon ai-section-icon">
+                <span class="material-symbols-outlined">auto_awesome</span>
+            </div>
+
+            <div>
+                <span class="results-section-kicker">التحليل الذكي</span>
+                <h2>تحليل المحتوى الأكاديمي</h2>
+            </div>
+
+        </div>
+
+        <div id="ai-analysis-content">
+
+            <div class="empty-results">
+                <span class="material-symbols-outlined">psychology</span>
+                <h3>لا تتوفر نتيجة للتحليل حاليًا</h3>
+                <p>سيظهر تحليل المحتوى الأكاديمي بعد ربط الخدمة.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- أزرار التقرير -->
+
+    <div class="report-actions">
+
+        <button type="button" class="report-action-button print-action"
+                onclick="window.print()">
+
+            <span class="material-symbols-outlined">print</span>
+            طباعة التقرير أو حفظه PDF
+
+        </button>
+
+        <a href="upload.html" class="report-action-button upload-again-action">
+            <span class="material-symbols-outlined">upload_file</span>
+            رفع ملف آخر
+        </a>
+
+        <a href="dashboard.html" class="report-action-button dashboard-action">
+            <span class="material-symbols-outlined">dashboard</span>
+            العودة إلى لوحة التحكم
+        </a>
+
+    </div>
+
+
+    <!-- ملاحظة التقرير -->
+
+    <div class="report-note">
+
+        <span class="material-symbols-outlined">info</span>
+
+        <p>
+            <strong>تنبيه:</strong>
+            يعرض هذا التقرير نتائج الفحوصات التي نُفذت بالفعل.
+            عدم ظهور ملاحظة لا يثبت مطابقة الملف لجميع متطلبات الدليل،
+            خاصة المعايير التي لم تتم برمجتها أو التي لا يمكن التحقق منها آليًا.
+            كما أن تحليل الذكاء الاصطناعي يقدم ملاحظات مساعدة،
+            ولا يُعد إثباتًا لصحة المعلومات العلمية الواردة في المشروع.
+        </p>
+
+    </div>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <div class="container footer-main">
+
+        <div class="brand footer-brand">
+
+            <span class="brand-mark">
+                <span class="material-symbols-outlined">fact_check</span>
+            </span>
+
+            <span class="brand-copy">
+                <strong>مدقق مشاريع التخرج</strong>
+                <small>كلية تقنية المعلومات - جامعة مصراتة</small>
+            </span>
+
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html#home">الرئيسية</a>
+            <a href="index.html#about">عن المنصة</a>
+            <a href="index.html#services">الخدمات</a>
+            <a href="index.html#steps">طريقة الاستخدام</a>
+        </div>
+
+        <div class="footer-actions">
+            <a href="login.html">تسجيل الدخول</a>
+            <a href="register.html">إنشاء حساب</a>
+        </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+        <span>منصة مساندة لتدقيق ملفات مشاريع التخرج.</span>
+        <span>© 2026 جميع الحقوق محفوظة.</span>
+    </div>
+
+</footer>
+
+
+<script type="module" src="./static/js/results.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <!-- زر الرجوع والشعار -->
+        <div class="header-brand-group">
+
+            <button type="button"
+                    class="guide-header-back"
+                    onclick="goBack()"
+                    aria-label="رجوع"
+                    title="رجوع">
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+
+            <a class="brand"
+               href="./index.html"
+               aria-label="العودة إلى الرئيسية">
+
+                <span class="brand-mark">
+                    <span class="material-symbols-outlined">fact_check</span>
+                </span>
+
+                <span class="brand-copy">
+                    <strong>مدقق مشاريع التخرج</strong>
+                    <small>كلية تقنية المعلومات | جامعة مصراتة</small>
+                </span>
+
+            </a>
+
+        </div>
+
+        <!-- روابط التنقل -->
+        <nav class="main-nav" aria-label="القائمة الرئيسية">
+            <a href="./index.html#home">الرئيسية</a>
+            <a class="active" href="./dashboard.html">لوحة التحكم</a>
+            <a href="./profile.html">الملف الشخصي</a>
+            <a href="./index.html#about">عن المنصة</a>
+            <a href="./index.html#services">الخدمات</a>
+            <a href="./index.html#steps">طريقة الاستخدام</a>
+        </nav>
+
+        <!-- أزرار الحساب والإشعارات -->
+        <div class="header-actions">
+
+            <!-- الإشعارات للطالب فقط -->
+            <a href="./notifications.html"
+               class="notification-bell"
+               title="الإشعارات"
+               aria-label="الإشعارات">
+
+                <span class="material-symbols-outlined">
+                    notifications
+                </span>
+
+                <span class="notification-badge"
+                      id="headerUnreadCount"
+                      style="display:none;">
+                    0
+                </span>
+
+            </a>
+
+            <!-- أزرار الزائر -->
+            <div class="guest-auth-actions" id="guestAuthActions" hidden>
+
+                <a href="./register.html"
+                   class="button button-outline button-small">
+                    إنشاء حساب
+                </a>
+
+                <a href="./login.html"
+                   class="button button-outline button-small">
+                    تسجيل الدخول
+                </a>
+
+            </div>
+
+            <!-- زر تسجيل الخروج -->
+            <button id="dashboard-logout"
+                    type="button"
+                    class="button button-outline button-small"
+                    hidden>
+                تسجيل الخروج
+            </button>
+
+        </div>
+
+    </div>
+</header>

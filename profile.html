@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>الملف الشخصي | مدقق مشاريع التخرج</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="static/css/style.css">
+    <script type="module" src="./static/js/profile-header.js"></script>
+    <script type="module" src="./static/js/notification_badge.js"></script>
+<script type="module" src="./static/js/chatbot-loader.js"></script>
+    <style>
+        .student-profile-main {
+            padding-top: 45px;
+            padding-bottom: 65px;
+            min-height: 70vh;
+        }
+
+        .profile-page-heading {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .profile-heading-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 18px;
+            background: #e8f1ed;
+            color: #245b48;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-heading-icon span {
+            font-size: 35px;
+        }
+
+        .student-section-eyebrow {
+            color: #648477;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .profile-page-heading h1 {
+            margin: 5px 0;
+            font-size: 27px;
+            color: #243c33;
+        }
+
+        .profile-page-heading p {
+            margin: 0;
+            color: #718078;
+            font-size: 14px;
+        }
+
+        .profile-main-card {
+            background: #fff;
+            border: 1px solid #e5ebe7;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(25, 55, 42, .05);
+        }
+
+        .profile-card-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .profile-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #e8f1ed;
+            color: #245b48;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-avatar span {
+            font-size: 36px;
+        }
+
+        .profile-user-heading {
+            flex: 1;
+        }
+
+        .profile-user-heading h2 {
+            margin: 0 0 6px;
+            color: #243c33;
+            font-size: 20px;
+        }
+
+        .profile-user-heading > span {
+            color: #78877f;
+            font-size: 13px;
+        }
+
+        .profile-role-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #edf4ef;
+            color: #32634f;
+            border-radius: 20px;
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        .profile-role-badge span {
+            font-size: 18px;
+        }
+
+        .profile-divider {
+            height: 1px;
+            background: #edf0ee;
+            margin: 28px 0;
+        }
+
+        .profile-section-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 22px;
+        }
+
+        .profile-section-title span {
+            color: #39765b;
+            font-size: 23px;
+        }
+
+        .profile-section-title h3 {
+            margin: 0;
+            font-size: 17px;
+            color: #2b4338;
+        }
+
+        .profile-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 23px;
+        }
+
+        .profile-field label {
+            display: block;
+            margin-bottom: 9px;
+            color: #40564b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .profile-input-wrapper,
+        .profile-info-box {
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #e0e8e3;
+            border-radius: 10px;
+            padding: 0 13px;
+            background: #fff;
+        }
+
+        .profile-input-wrapper > span,
+        .profile-info-box > span:first-child {
+            color: #719181;
+            font-size: 20px;
+        }
+
+        .profile-input-wrapper input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #34483e;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .profile-readonly {
+            background: #f6f8f6;
+        }
+
+        .profile-readonly input {
+            color: #78847d;
+            cursor: not-allowed;
+        }
+
+        .profile-field-note {
+            display: block;
+            margin-top: 7px;
+            color: #87938c;
+            font-size: 12px;
+        }
+
+        .profile-info-box {
+            color: #52665b;
+            font-size: 14px;
+            background: #f8faf8;
+        }
+
+        .profile-active-icon {
+            color: #32845c !important;
+        }
+
+        .profile-inactive-icon {
+            color: #bd5555 !important;
+        }
+
+        .profile-form-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .profile-save-button,
+        .profile-cancel-button {
+            min-height: 44px;
+            padding: 0 20px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .profile-save-button {
+            border: none;
+            background: #28664d;
+            color: white;
+        }
+
+        .profile-save-button:hover {
+            background: #1f513d;
+        }
+
+        .profile-cancel-button {
+            border: 1px solid #dce5df;
+            color: #53665b;
+            background: #fff;
+        }
+
+        .profile-message {
+            display: none;
+            margin-bottom: 20px;
+            padding: 13px 16px;
+            border-radius: 10px;
+            background: #edf6ef;
+            color: #326548;
+            font-size: 14px;
+        }
+
+        .profile-security-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-top: 25px;
+            padding: 22px;
+            border: 1px solid #e3ebe5;
+            border-radius: 14px;
+            background: #f7faf7;
+        }
+
+        .profile-security-icon {
+            color: #39765b;
+        }
+
+        .profile-security-icon span {
+            font-size: 27px;
+        }
+
+        .profile-security-note h3 {
+            margin: 0 0 7px;
+            color: #30483b;
+            font-size: 15px;
+        }
+
+        .profile-security-note p {
+            margin: 0;
+            color: #718078;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        @media (max-width: 700px) {
+            .profile-main-card {
+                padding: 20px;
+            }
+
+            .profile-fields-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card-heading {
+                flex-wrap: wrap;
+            }
+
+            .profile-role-badge {
+                margin-right: 80px;
+            }
+
+            .profile-page-heading h1 {
+                font-size: 22px;
+            }
+
+            .profile-form-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+
+    <script src="static/js/main.js" defer></script>
+</head>
+
+<body class="student-profile-page">
+
+    <!-- الشريط العلوي -->
+   <header class="site-header">
+    <div class="container header-inner">
+
+        <!-- زر الرجوع والشعار -->
+        <div class="header-brand-group">
+
+            <button type="button"
+                    class="guide-header-back"
+                    onclick="history.back()"
+                    aria-label="رجوع"
+                    title="رجوع">
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+
+            <a class="brand" href="./index.html" aria-label="الرئيسية">
+                <span class="brand-mark">
+                    <span class="material-symbols-outlined">fact_check</span>
+                </span>
+
+                <span class="brand-copy">
+                    <strong>مدقق مشاريع التخرج</strong>
+                    <small>كلية تقنية المعلومات | جامعة مصراتة</small>
+                </span>
+            </a>
+
+        </div>
+
+        <!-- روابط التنقل -->
+        <nav class="main-nav" aria-label="القائمة الرئيسية">
+
+            <a href="./index.html">الرئيسية</a>
+
+            <a href="./dashboard.html"
+               id="profile-dashboard-link">
+                لوحة الطالب
+            </a>
+
+            <a class="active" href="./profile.html">
+                الملف الشخصي
+            </a>
+
+            <a href="./index.html#about">عن المنصة</a>
+            <a href="./index.html#services">الخدمات</a>
+            <a href="./index.html#steps">طريقة الاستخدام</a>
+
+        </nav>
+
+        <!-- الإجراءات -->
+        <div class="header-actions">
+
+            <a href="./notifications.html"
+               class="notification-bell"
+               id="profile-notifications"
+               title="الإشعارات"
+               aria-label="الإشعارات">
+
+                <span class="material-symbols-outlined">
+                    notifications
+                </span>
+
+                <span class="notification-badge"
+                      id="headerUnreadCount"
+                      style="display:none;">
+                    0
+                </span>
+            </a>
+
+            <button type="button"
+                    class="button button-outline button-small"
+                    id="profile-logout">
+                <span class="material-symbols-outlined">logout</span>
+                تسجيل الخروج
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+    <main class="container student-profile-main">
+
+        <!-- عنوان الصفحة -->
+        <section class="profile-page-heading">
+
+            <div class="profile-heading-icon">
+                <span class="material-symbols-outlined">account_circle</span>
+            </div>
+
+            <div>
+                <span class="student-section-eyebrow">حسابك الشخصي</span>
+                <h1>الملف الشخصي</h1>
+                <p>
+                    يمكنك الاطلاع على بيانات حسابك وتعديل اسمك الشخصي.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- رسالة النظام -->
+        <div class="profile-message" id="profileMessage" role="status">
+            <span class="material-symbols-outlined">check_circle</span>
+            <span id="profileMessageText">تم حفظ التعديلات.</span>
+        </div>
+
+        <!-- بطاقة الملف الشخصي -->
+        <section class="profile-main-card">
+
+            <div class="profile-card-heading">
+
+                <div class="profile-avatar">
+                    <span class="material-symbols-outlined">person</span>
+                </div>
+
+                <div class="profile-user-heading">
+                    <h2 id="displayName">المستخدم</h2>
+                    <span id="displayRole">حساب طالب</span>
+                </div>
+
+                <span class="profile-role-badge" id="roleBadge">
+                    <span class="material-symbols-outlined">school</span>
+                    طالب
+                </span>
+
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <!-- المعلومات الشخصية -->
+            <div class="profile-section-title">
+                <span class="material-symbols-outlined">person_outline</span>
+                <h3>المعلومات الشخصية</h3>
+            </div>
+
+            <form id="profileForm">
+
+                <div class="profile-fields-grid">
+
+                    <!-- الاسم الكامل -->
+                    <div class="profile-field">
+                        <label for="fullname">الاسم الكامل</label>
+
+                        <div class="profile-input-wrapper">
+                            <span class="material-symbols-outlined">badge</span>
+
+                            <input
+                                type="text"
+                                id="fullname"
+                                name="fullname"
+                                maxlength="150"
+                                placeholder="أدخلي الاسم الكامل"
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- البريد الإلكتروني -->
+                    <div class="profile-field">
+                        <label for="email">البريد الإلكتروني</label>
+
+                        <div class="profile-input-wrapper profile-readonly">
+                            <span class="material-symbols-outlined">mail</span>
+
+                            <input
+                                type="email"
+                                id="email"
+                                readonly
+                                placeholder="لم يتم تحديد البريد الإلكتروني">
+                        </div>
+
+                        <small class="profile-field-note">
+                            البريد الإلكتروني المرتبط بحسابك.
+                        </small>
+                    </div>
+
+                    <!-- نوع الحساب -->
+                    <div class="profile-field">
+                        <label>نوع الحساب</label>
+
+                        <div class="profile-info-box" id="accountType">
+                            <span class="material-symbols-outlined">school</span>
+                            <span>طالب</span>
+                        </div>
+                    </div>
+
+                    <!-- حالة الحساب -->
+                    <div class="profile-field">
+                        <label>حالة الحساب</label>
+
+                        <div class="profile-info-box" id="accountStatus">
+                            <span class="material-symbols-outlined profile-active-icon">check_circle</span>
+                            <span>نشط</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- أزرار الصفحة -->
+                <div class="profile-form-actions">
+
+                    <button type="submit" class="profile-save-button">
+                        <span class="material-symbols-outlined">save</span>
+                        حفظ التعديلات
+                    </button>
+
+                    <a href="dashboard.html" class="profile-cancel-button">
+                        إلغاء
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- معلومات الحساب -->
+        <section class="profile-security-note">
+
+            <div class="profile-security-icon">
+                <span class="material-symbols-outlined">shield</span>
+            </div>
+
+            <div>
+                <h3>حماية بيانات حسابك</h3>
+                <p>
+                    يتم عرض بيانات حسابك الشخصية فقط، ولا يمكن من خلال هذه الصفحة
+                    الوصول إلى بيانات حسابات الطلاب الآخرين.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="site-footer">
+
+        <div class="container footer-main">
+
+            <div class="brand footer-brand">
+                <span class="brand-mark">
+                    <span class="material-symbols-outlined">fact_check</span>
+                </span>
+
+                <span class="brand-copy">
+                    <strong>مدقق مشاريع التخرج</strong>
+                    <small>كلية تقنية المعلومات - جامعة مصراتة</small>
+                </span>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html#home">الرئيسية</a>
+                <a href="index.html#about">عن المنصة</a>
+                <a href="index.html#services">الخدمات</a>
+                <a href="index.html#steps">طريقة الاستخدام</a>
+            </div>
+
+            <div class="footer-actions">
+                <a href="login.html">تسجيل الدخول</a>
+                <a href="register.html">إنشاء حساب</a>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <span>منصة مساندة لتدقيق ملفات مشاريع التخرج.</span>
+            <span>© 2026 جميع الحقوق محفوظة.</span>
+        </div>
+
+    </footer>
+
+    <script type="module">
+      
+import { auth, db } from "./static/js/firebase.js";
+
+import {
+    onAuthStateChanged,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+
+import {
+    doc,
+    getDoc,
+    updateDoc
+} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+
+const profileForm = document.getElementById("profileForm");
+const fullnameInput = document.getElementById("fullname");
+const emailInput = document.getElementById("email");
+
+const displayName = document.getElementById("displayName");
+const displayRole = document.getElementById("displayRole");
+const roleBadge = document.getElementById("roleBadge");
+const accountType = document.getElementById("accountType");
+const accountStatus = document.getElementById("accountStatus");
+
+const profileMessage = document.getElementById("profileMessage");
+const profileMessageText = document.getElementById("profileMessageText");
+
+let currentUser = null;
+let userDocumentRef = null;
+
+// عرض رسالة للمستخدم
+function showProfileMessage(message, success = true) {
+    profileMessageText.textContent = message;
+    profileMessage.style.display = "flex";
+
+    profileMessage.style.background = success ? "#edf6ef" : "#fff0f0";
+    profileMessage.style.color = success ? "#326548" : "#a33b3b";
+}
+
+// عرض نوع الحساب
+function displayUserRole(role) {
+    const isAdmin = role === "admin";
+
+    displayRole.textContent = isAdmin ? "حساب مسؤول" : "حساب طالب";
+
+    roleBadge.innerHTML = isAdmin
+        ? '<span class="material-symbols-outlined">admin_panel_settings</span> مسؤول'
+        : '<span class="material-symbols-outlined">school</span> طالب';
+
+    accountType.innerHTML = isAdmin
+        ? '<span class="material-symbols-outlined">admin_panel_settings</span><span>مسؤول الموقع</span>'
+        : '<span class="material-symbols-outlined">school</span><span>طالب</span>';
+}
+
+// عرض حالة الحساب
+function displayAccountStatus(active) {
+    accountStatus.innerHTML = active
+        ? '<span class="material-symbols-outlined profile-active-icon">check_circle</span><span>نشط</span>'
+        : '<span class="material-symbols-outlined profile-inactive-icon">cancel</span><span>غير نشط</span>';
+}
+
+// تحميل بيانات الحساب من Firebase
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    currentUser = user;
+    userDocumentRef = doc(db, "users", user.uid);
+
+    try {
+        const userSnapshot = await getDoc(userDocumentRef);
+
+        if (!userSnapshot.exists()) {
+            showProfileMessage("لم يتم العثور على بيانات الحساب في قاعدة البيانات.", false);
+            return;
+        }
+
+        const userData = userSnapshot.data();
+
+        const fullname =
+            userData.fullname ||
+            user.displayName ||
+            "";
+
+        const email =
+            user.email ||
+            userData.email ||
+            "";
+
+        const role = userData.role || "student";
+        const active = userData.active === true;
+
+        fullnameInput.value = fullname;
+        emailInput.value = email;
+
+        displayName.textContent = fullname || "المستخدم";
+
+        displayUserRole(role);
+        displayAccountStatus(active);
+
+    } catch (error) {
+        console.error("خطأ تحميل الملف الشخصي:", error);
+
+        showProfileMessage(
+            "تعذر تحميل بيانات الحساب. تحققي من اتصال Firebase.",
+            false
+        );
+    }
+});
+
+// حفظ الاسم الجديد
+profileForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    if (!currentUser || !userDocumentRef) {
+        showProfileMessage("يرجى الانتظار حتى تحميل بيانات الحساب.", false);
+        return;
+    }
+
+    const fullname = fullnameInput.value.trim();
+
+    if (!fullname || fullname.length > 150) {
+        showProfileMessage("يرجى إدخال اسم صحيح لا يتجاوز 150 حرفًا.", false);
+        return;
+    }
+
+    const saveButton = profileForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    saveButton.disabled = true;
+
+    try {
+        await updateDoc(userDocumentRef, {
+            fullname: fullname
+        });
+
+        await updateProfile(currentUser, {
+            displayName: fullname
+        });
+
+        displayName.textContent = fullname;
+
+        showProfileMessage("تم تحديث الاسم وحفظ التغييرات بنجاح.");
+
+    } catch (error) {
+        console.error("خطأ تحديث الملف الشخصي:", error);
+
+        showProfileMessage(
+            "تعذر حفظ التعديلات. تحققي من صلاحيات Firestore.",
+            false
+        );
+
+    } finally {
+        saveButton.disabled = false;
+    }
+});
+
+    </script>
+
+</body>
+</html>
