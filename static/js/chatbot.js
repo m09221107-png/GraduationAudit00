@@ -1,4 +1,4 @@
-
+﻿
 import { auth } from "./firebase.js";
 
 import {
@@ -6,11 +6,11 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
 
-// عنوان خدمة FastAPI المحلية
-const API_BASE_URL = "http://127.0.0.1:8000";
+// ط¹ظ†ظˆط§ظ† ط®ط¯ظ…ط© FastAPI ط§ظ„ظ…ط­ظ„ظٹط©
+const API_BASE_URL = "https://graduation-audit-api.onrender.com";
 
 
-// عناصر واجهة المساعد
+// ط¹ظ†ط§طµط± ظˆط§ط¬ظ‡ط© ط§ظ„ظ…ط³ط§ط¹ط¯
 const chatbotWidget = document.getElementById("chatbotWidget");
 const chatbotToggle = document.getElementById("chatbotToggle");
 const chatbotWindow = document.getElementById("chatbotWindow");
@@ -25,7 +25,7 @@ const typingIndicator = document.getElementById("typingIndicator");
 const chatbotSuggestions = document.getElementById("chatbotSuggestions");
 
 
-// التأكد من وجود واجهة المساعد
+// ط§ظ„طھط£ظƒط¯ ظ…ظ† ظˆط¬ظˆط¯ ظˆط§ط¬ظ‡ط© ط§ظ„ظ…ط³ط§ط¹ط¯
 if (
     !chatbotWidget ||
     !chatbotToggle ||
@@ -37,7 +37,7 @@ if (
     !chatbotSend ||
     !chatbotSuggestions
 ) {
-    console.warn("لم يتم العثور على جميع عناصر المساعد الذكي.");
+    console.warn("ظ„ظ… ظٹطھظ… ط§ظ„ط¹ط«ظˆط± ط¹ظ„ظ‰ ط¬ظ…ظٹط¹ ط¹ظ†ط§طµط± ط§ظ„ظ…ط³ط§ط¹ط¯ ط§ظ„ط°ظƒظٹ.");
 } else if (chatbotWidget.dataset.initialized !== "true") {
 
     chatbotWidget.dataset.initialized = "true";
@@ -46,19 +46,19 @@ if (
     let isSending = false;
 
 
-    // متابعة حالة تسجيل الدخول
+    // ظ…طھط§ط¨ط¹ط© ط­ط§ظ„ط© طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„
     onAuthStateChanged(auth, (user) => {
         currentUser = user;
 
         if (!user) {
-            chatbotInput.placeholder = "سجّلي الدخول لاستخدام المساعد";
+            chatbotInput.placeholder = "ط³ط¬ظ‘ظ„ظٹ ط§ظ„ط¯ط®ظˆظ„ ظ„ط§ط³طھط®ط¯ط§ظ… ط§ظ„ظ…ط³ط§ط¹ط¯";
         } else {
-            chatbotInput.placeholder = "اكتبي سؤالك هنا...";
+            chatbotInput.placeholder = "ط§ظƒطھط¨ظٹ ط³ط¤ط§ظ„ظƒ ظ‡ظ†ط§...";
         }
     });
 
 
-    // فتح وإغلاق نافذة المساعد
+    // ظپطھط­ ظˆط¥ط؛ظ„ط§ظ‚ ظ†ط§ظپط°ط© ط§ظ„ظ…ط³ط§ط¹ط¯
    
 function toggleChatbot(open) {
 
@@ -99,7 +99,7 @@ function toggleChatbot(open) {
     });
 
 
-    // إضافة رسالة إلى المحادثة
+    // ط¥ط¶ط§ظپط© ط±ط³ط§ظ„ط© ط¥ظ„ظ‰ ط§ظ„ظ…ط­ط§ط¯ط«ط©
     function addMessage(text, sender) {
 
         const message = document.createElement("div");
@@ -128,7 +128,7 @@ function toggleChatbot(open) {
         const bubble = document.createElement("div");
         bubble.className = "message-bubble";
 
-        // استخدام textContent لمنع تفسير الإجابة كـ HTML
+        // ط§ط³طھط®ط¯ط§ظ… textContent ظ„ظ…ظ†ط¹ طھظپط³ظٹط± ط§ظ„ط¥ط¬ط§ط¨ط© ظƒظ€ HTML
         bubble.textContent = text;
 
 
@@ -136,7 +136,7 @@ function toggleChatbot(open) {
         time.className = "message-time";
 
         time.textContent =
-            sender === "bot" ? "المساعد الذكي" : "أنتِ";
+            sender === "bot" ? "ط§ظ„ظ…ط³ط§ط¹ط¯ ط§ظ„ط°ظƒظٹ" : "ط£ظ†طھظگ";
 
 
         content.appendChild(bubble);
@@ -152,7 +152,7 @@ function toggleChatbot(open) {
     }
 
 
-    // إظهار مؤشر الانتظار
+    // ط¥ط¸ظ‡ط§ط± ظ…ط¤ط´ط± ط§ظ„ط§ظ†طھط¸ط§ط±
    function showTyping(show) {
 
     if (typingIndicator) {
@@ -163,24 +163,24 @@ function toggleChatbot(open) {
         chatbotMessages.scrollHeight;
 }
 
-    // إرسال السؤال إلى خدمة FastAPI
+    // ط¥ط±ط³ط§ظ„ ط§ظ„ط³ط¤ط§ظ„ ط¥ظ„ظ‰ ط®ط¯ظ…ط© FastAPI
     async function getBotResponse(question) {
 
-        // التأكد من وجود مستخدم مسجل
+        // ط§ظ„طھط£ظƒط¯ ظ…ظ† ظˆط¬ظˆط¯ ظ…ط³طھط®ط¯ظ… ظ…ط³ط¬ظ„
         const user = currentUser || auth.currentUser;
 
         if (!user) {
             throw new Error(
-                "يجب تسجيل الدخول بحساب طالب لاستخدام المساعد الذكي."
+                "ظٹط¬ط¨ طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„ ط¨ط­ط³ط§ط¨ ط·ط§ظ„ط¨ ظ„ط§ط³طھط®ط¯ط§ظ… ط§ظ„ظ…ط³ط§ط¹ط¯ ط§ظ„ط°ظƒظٹ."
             );
         }
 
 
-        // الحصول على رمز Firebase
+        // ط§ظ„ط­طµظˆظ„ ط¹ظ„ظ‰ ط±ظ…ط² Firebase
         const idToken = await user.getIdToken(true);
 
 
-        // إرسال السؤال إلى الخادم
+        // ط¥ط±ط³ط§ظ„ ط§ظ„ط³ط¤ط§ظ„ ط¥ظ„ظ‰ ط§ظ„ط®ط§ط¯ظ…
         const response = await fetch(
             `${API_BASE_URL}/api/chatbot`,
             {
@@ -198,7 +198,7 @@ function toggleChatbot(open) {
         );
 
 
-        // قراءة الإجابة
+        // ظ‚ط±ط§ط،ط© ط§ظ„ط¥ط¬ط§ط¨ط©
         const data = await response.json().catch(() => ({}));
 
 
@@ -206,25 +206,25 @@ function toggleChatbot(open) {
 
             if (response.status === 401) {
                 throw new Error(
-                    "انتهت جلسة الدخول. يرجى تسجيل الدخول مرة أخرى."
+                    "ط§ظ†طھظ‡طھ ط¬ظ„ط³ط© ط§ظ„ط¯ط®ظˆظ„. ظٹط±ط¬ظ‰ طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„ ظ…ط±ط© ط£ط®ط±ظ‰."
                 );
             }
 
             if (response.status === 403) {
                 throw new Error(
-                    data.detail || "هذا الحساب غير مسموح له باستخدام المساعد."
+                    data.detail || "ظ‡ط°ط§ ط§ظ„ط­ط³ط§ط¨ ط؛ظٹط± ظ…ط³ظ…ظˆط­ ظ„ظ‡ ط¨ط§ط³طھط®ط¯ط§ظ… ط§ظ„ظ…ط³ط§ط¹ط¯."
                 );
             }
 
             throw new Error(
-                data.detail || "تعذر الاتصال بالمساعد الذكي."
+                data.detail || "طھط¹ط°ط± ط§ظ„ط§طھطµط§ظ„ ط¨ط§ظ„ظ…ط³ط§ط¹ط¯ ط§ظ„ط°ظƒظٹ."
             );
         }
 
 
         if (!data.success || !data.reply) {
             throw new Error(
-                "لم تصل إجابة صحيحة من خدمة المساعد."
+                "ظ„ظ… طھطµظ„ ط¥ط¬ط§ط¨ط© طµط­ظٹط­ط© ظ…ظ† ط®ط¯ظ…ط© ط§ظ„ظ…ط³ط§ط¹ط¯."
             );
         }
 
@@ -232,7 +232,7 @@ function toggleChatbot(open) {
     }
 
 
-    // إرسال الرسالة
+    // ط¥ط±ط³ط§ظ„ ط§ظ„ط±ط³ط§ظ„ط©
     async function sendMessage(text) {
 
         const question = text.trim();
@@ -242,7 +242,7 @@ function toggleChatbot(open) {
         }
 
 
-        // إضافة سؤال الطالب
+        // ط¥ط¶ط§ظپط© ط³ط¤ط§ظ„ ط§ظ„ط·ط§ظ„ط¨
         addMessage(question, "user");
 
         chatbotInput.value = "";
@@ -258,7 +258,7 @@ function toggleChatbot(open) {
 
         try {
 
-            // طلب الإجابة الحقيقية من FastAPI
+            // ط·ظ„ط¨ ط§ظ„ط¥ط¬ط§ط¨ط© ط§ظ„ط­ظ‚ظٹظ‚ظٹط© ظ…ظ† FastAPI
             const answer = await getBotResponse(question);
 
             showTyping(false);
@@ -273,7 +273,7 @@ function toggleChatbot(open) {
 
             addMessage(
                 error.message ||
-                "حدث خطأ أثناء الاتصال بالمساعد. يرجى المحاولة مرة أخرى.",
+                "ط­ط¯ط« ط®ط·ط£ ط£ط«ظ†ط§ط، ط§ظ„ط§طھطµط§ظ„ ط¨ط§ظ„ظ…ط³ط§ط¹ط¯. ظٹط±ط¬ظ‰ ط§ظ„ظ…ط­ط§ظˆظ„ط© ظ…ط±ط© ط£ط®ط±ظ‰.",
                 "bot"
             );
 
@@ -292,7 +292,7 @@ function toggleChatbot(open) {
     }
 
 
-    // إرسال السؤال من حقل الكتابة
+    // ط¥ط±ط³ط§ظ„ ط§ظ„ط³ط¤ط§ظ„ ظ…ظ† ط­ظ‚ظ„ ط§ظ„ظƒطھط§ط¨ط©
     chatbotForm.addEventListener("submit", (event) => {
 
         event.preventDefault();
@@ -302,7 +302,7 @@ function toggleChatbot(open) {
     });
 
 
-    // تشغيل الأسئلة المقترحة
+    // طھط´ط؛ظٹظ„ ط§ظ„ط£ط³ط¦ظ„ط© ط§ظ„ظ…ظ‚طھط±ط­ط©
     chatbotSuggestions
         .querySelectorAll("button[data-question]")
         .forEach((button) => {
@@ -319,7 +319,7 @@ function toggleChatbot(open) {
         });
 
 
-    // إغلاق النافذة باستخدام Escape
+    // ط¥ط؛ظ„ط§ظ‚ ط§ظ„ظ†ط§ظپط°ط© ط¨ط§ط³طھط®ط¯ط§ظ… Escape
     document.addEventListener("keydown", (event) => {
 
         if (event.key === "Escape") {
@@ -329,3 +329,4 @@ function toggleChatbot(open) {
     });
 
 }
+
