@@ -16,8 +16,10 @@
 
     <link rel="stylesheet" href="static/css/style.css">
     <link rel="stylesheet" href="static/css/chatbot.css">
-<script type="module" src="./static/js/chatbot-loader.js"></script>
+
+    <script type="module" src="./static/js/chatbot-loader.js"></script>
     <script src="static/js/main.js" defer></script>
+
     <style>
         .results-page {
             padding-top: 35px;
@@ -1067,9 +1069,9 @@
 
             <div class="info-item">
                 <span>حالة التدقيق</span>
-                <strong class="file-status-completed">
+                <strong id="audit-status" class="file-status-completed">
                     <span class="material-symbols-outlined">info</span>
-                    بانتظار بيانات التدقيق
+                    جارٍ تحميل حالة التدقيق
                 </strong>
             </div>
 
@@ -1226,4 +1228,3 @@
 
 </body>
 </html>
-

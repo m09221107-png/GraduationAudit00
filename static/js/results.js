@@ -95,6 +95,26 @@ function renderAI(analysis, error) {
 }
 
 function renderAudit(data) {
+        // تحديث حالة التدقيق
+    const auditStatus = $("audit-status");
+
+    if (auditStatus) {
+        const status = data.status;
+
+        if (status === "completed") {
+            auditStatus.replaceChildren(
+                el("span", "material-symbols-outlined", "check_circle"),
+                document.createTextNode(" مكتمل")
+            );
+            auditStatus.className = "file-status-completed";
+        } else {
+            auditStatus.replaceChildren(
+                el("span", "material-symbols-outlined", "info"),
+                document.createTextNode(" قيد المعالجة")
+            );
+            auditStatus.className = "file-status-completed";
+        }
+    }
     const results = Array.isArray(data.results) ? data.results : [];
     const errors = results.filter((item) => item.status === "error").length;
     const warnings = results.filter((item) => ["warning", "review"].includes(item.status)).length;
