@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إدارة حسابات الطلاب | مدقق مشاريع التخرج</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=block"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+
+<body class="admin-rules-page admin-students-page">
+
+    <div id="header-container"></div>
+
+    <main class="container rules-page-main">
+
+        <section class="rules-hero students-hero">
+            <div class="rules-hero-content">
+
+                <div class="rules-hero-label">
+                    <span class="material-symbols-outlined">manage_accounts</span>
+                    إدارة حسابات المستخدمين
+                </div>
+
+                <h1>
+                    إدارة حسابات
+                    <span>الطلاب</span>
+                </h1>
+
+                <p>
+                    تابعي حسابات الطلاب المسجلين في المنصة،
+                    وراجعي حالة كل حساب مع إمكانية تفعيله أو تعطيله.
+                </p>
+
+                <a href="#students-section" class="rules-hero-button">
+                    <span class="material-symbols-outlined">groups</span>
+                    عرض حسابات الطلاب
+                </a>
+
+            </div>
+
+            <div class="rules-hero-art" aria-hidden="true">
+                <div class="rules-art-circle rules-art-circle-one"></div>
+                <div class="rules-art-circle rules-art-circle-two"></div>
+
+                <div class="rules-art-card">
+                    <span class="material-symbols-outlined">group</span>
+
+                    <div class="rules-art-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="rules-art-check">
+                        <span class="material-symbols-outlined">check</span>
+                    </div>
+                </div>
+
+                <span class="rules-art-star rules-art-star-one">✦</span>
+                <span class="rules-art-star rules-art-star-two">✧</span>
+            </div>
+
+            <div class="rules-hero-bottom">
+                <span>إدارة الحسابات</span>
+                <span class="rules-hero-dot"></span>
+                <span>متابعة الحالة</span>
+                <span class="rules-hero-dot"></span>
+                <span>تحكم آمن</span>
+            </div>
+        </section>
+
+        <div id="students-message"
+             class="students-message"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <section class="students-overview">
+
+            <div class="students-section-heading">
+                <div>
+                    <span class="rules-section-kicker">نظرة عامة</span>
+                    <h2>ملخص حسابات الطلاب</h2>
+                </div>
+
+                <span class="material-symbols-outlined">
+                    analytics
+                </span>
+            </div>
+
+            <div class="students-stats-grid">
+
+                <article class="students-stat-card">
+                    <div class="students-stat-icon">
+                        <span class="material-symbols-outlined">groups</span>
+                    </div>
+                    <div>
+                        <span>إجمالي الطلاب</span>
+                        <strong id="total-students">—</strong>
+                    </div>
+                </article>
+
+                <article class="students-stat-card">
+                    <div class="students-stat-icon active-icon">
+                        <span class="material-symbols-outlined">check_circle</span>
+                    </div>
+                    <div>
+                        <span>الحسابات النشطة</span>
+                        <strong id="active-students">—</strong>
+                    </div>
+                </article>
+
+                <article class="students-stat-card">
+                    <div class="students-stat-icon inactive-icon">
+                        <span class="material-symbols-outlined">block</span>
+                    </div>
+                    <div>
+                        <span>الحسابات غير النشطة</span>
+                        <strong id="inactive-students">—</strong>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="students-list-section" id="students-section">
+
+            <div class="students-list-heading">
+                <div>
+                    <span class="rules-section-kicker">إدارة المستخدمين</span>
+                    <h2>حسابات الطلاب المسجلة</h2>
+                    <p>يمكنك البحث عن حساب ومراجعة حالته وتغييرها.</p>
+                </div>
+
+                <button type="button"
+                        id="refresh-students"
+                        class="students-refresh-button">
+                    <span class="material-symbols-outlined">refresh</span>
+                    تحديث القائمة
+                </button>
+            </div>
+
+            <div class="students-toolbar">
+
+                <div class="students-search-box">
+                    <span class="material-symbols-outlined">search</span>
+                    <input
+                        type="search"
+                        id="student-search"
+                        placeholder="ابحثي بالاسم أو البريد الإلكتروني..."
+                        autocomplete="off">
+                </div>
+
+                <div class="students-filter-box">
+                    <label for="student-filter">حالة الحساب</label>
+                    <select id="student-filter">
+                        <option value="all">جميع الحسابات</option>
+                        <option value="active">الحسابات النشطة</option>
+                        <option value="inactive">الحسابات غير النشطة</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div id="students-list" class="students-list">
+
+                <div class="students-loading">
+                    <span class="material-symbols-outlined">progress_activity</span>
+                    <p>جارٍ تحميل حسابات الطلاب...</p>
+                </div>
+
+            </div>
+
+            <div id="students-empty" class="students-empty" hidden>
+                <span class="material-symbols-outlined">person_search</span>
+                <h3>لا توجد حسابات مطابقة</h3>
+                <p>جرّبي تغيير كلمات البحث أو حالة الحساب.</p>
+            </div>
+
+        </section>
+
+        <div class="students-back-row">
+            <a href="admin_dashboard.html">
+                <span class="material-symbols-outlined">arrow_forward</span>
+                العودة إلى لوحة المسؤول
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>مدقق مشاريع التخرج | كلية تقنية المعلومات - جامعة مصراتة</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { loadHeader } from "./static/js/header.js";
+        loadHeader("admin");
+    </script>
+
+    <script type="module" src="static/js/manage_students.js"></script>
+
+</body>
+</html>

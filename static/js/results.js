@@ -116,10 +116,10 @@ function renderAudit(data) {
         }
     }
     const results = Array.isArray(data.results) ? data.results : [];
-    const errors = results.filter((item) => item.status === "error").length;
-    const warnings = results.filter((item) => ["warning", "review"].includes(item.status)).length;
+    const warnings = results.filter((item) =>
+    ["warning", "review"].includes(item.status)).length;
 
-    if ($("error-count")) $("error-count").textContent = errors;
+
     if ($("warning-count")) $("warning-count").textContent = warnings;
     if ($("total-count")) $("total-count").textContent = results.length;
     if ($("file-results-count")) $("file-results-count").textContent = results.length;
