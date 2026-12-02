@@ -834,6 +834,20 @@
                 break-inside: avoid;
             }
         }
+
+/* محاذاة عناوين أقسام تقرير النتائج إلى اليمين */
+.report-section-heading {
+    justify-content: flex-start;
+    flex-direction: row;
+    direction: rtl;
+    text-align: right;
+    gap: 15px;
+}
+
+.report-section-heading > div:last-child {
+    text-align: right;
+}
+
     </style>
 </head>
 
