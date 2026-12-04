@@ -804,6 +804,142 @@
                 box-sizing: border-box;
             }
         }
+        /* قائمة الأجزاء الإرشادية */
+
+.guidance-intro,
+.criteria-intro {
+    color: #78847C;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0 0 18px;
+}
+
+.required-parts-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.required-parts-list li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px;
+    background: #F8FAF6;
+    border: 1px solid #E9ECE6;
+    border-radius: 10px;
+    color: #35483D;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.required-parts-list li .material-symbols-outlined {
+    color: #71824C;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.guidance-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 15px;
+    background: #F1F4EC;
+    border-right: 4px solid #A5B66B;
+    border-radius: 9px;
+}
+
+.guidance-note > .material-symbols-outlined {
+    color: #71824C;
+    flex-shrink: 0;
+}
+
+.guidance-note p {
+    color: #65736A;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* تفاصيل معايير التنسيق */
+
+.criteria-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.criteria-group {
+    border: 1px solid #E8EBE5;
+    background: #FCFCFA;
+    border-radius: 11px;
+    padding: 16px;
+}
+
+.criteria-group-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.criteria-name {
+    color: #263B32;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.criteria-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 25px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.criteria-status .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.criteria-matched {
+    color: #39734E;
+    background: #EAF3EC;
+}
+
+.criteria-unmatched {
+    color: #B94F4A;
+    background: #FCEDEC;
+}
+
+.criteria-uncheckable {
+    color: #99732B;
+    background: #F8F1DF;
+}
+
+.criteria-expected {
+    margin-top: 10px;
+    color: #78847C;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media (max-width: 550px) {
+    .required-parts-list {
+        grid-template-columns: 1fr;
+    }
+
+    .criteria-group-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
 
         @media print {
             .site-header,
@@ -940,14 +1076,6 @@
                 <span class="summary-card-description">نقاط تحتاج إلى مراجعة</span>
             </div>
 
-            <div class="summary-card summary-total">
-                <div class="summary-card-top">
-                    <span class="summary-card-icon material-symbols-outlined">fact_check</span>
-                    <span class="summary-card-caption">إجمالي النتائج</span>
-                </div>
-                <p class="summary-number number-total" id="total-count">0</p>
-                <span class="summary-card-description">مجموع النتائج المسجلة</span>
-            </div>
 
         </div>
 
@@ -1038,8 +1166,110 @@
         </p>
 
     </section>
+<!-- الأجزاء الأساسية لمشروع التخرج - قائمة إرشادية -->
 
+<section class="report-section">
 
+    <div class="report-section-heading">
+
+        <div class="report-section-icon">
+            <span class="material-symbols-outlined">menu_book</span>
+        </div>
+
+        <div>
+            <span class="results-section-kicker">إرشادات دليل الكلية</span>
+            <h2>الأجزاء الأساسية لمشروع التخرج</h2>
+        </div>
+
+    </div>
+
+    <p class="guidance-intro">
+        تتضمن القائمة التالية أجزاء أساسية ينبغي التأكد من تضمينها
+        في مشروع التخرج وفق دليل الكلية.
+    </p>
+
+    <ol class="required-parts-list">
+
+        <li>
+            <span class="material-symbols-outlined">description</span>
+            صفحة الآية القرآنية
+        </li>
+
+        <li>
+            <span class="material-symbols-outlined">verified</span>
+            صفحة الاعتماد من القسم
+        </li>
+
+        <li>
+            <span class="material-symbols-outlined">favorite</span>
+            صفحة الإهداء
+        </li>
+
+        <li>
+            <span class="material-symbols-outlined">handshake</span>
+            صفحة الشكر والتقدير
+        </li>
+
+        <li>
+            <span class="material-symbols-outlined">format_list_numbered</span>
+            قائمة المحتويات
+        </li>
+
+        <li>
+            <span class="material-symbols-outlined">summarize</span>
+            الخاتمة والاستنتاجات والتوصيات
+        </li>
+
+        <li>
+            <span class="material-symbols-outlined">library_books</span>
+            قائمة المراجع
+        </li>
+
+    </ol>
+
+    <div class="guidance-note">
+        <span class="material-symbols-outlined">info</span>
+        <p>
+            يرجى التأكد من تضمين جميع الأجزاء وفق دليل الكلية.
+            هذه القائمة إرشادية، ولا يقوم النظام بفحص وجود هذه الأجزاء
+            أو احتساب غيابها ضمن نتائج التدقيق.
+        </p>
+    </div>
+
+</section>
+<!-- تفاصيل معايير التنسيق -->
+
+<section class="report-section">
+
+    <div class="report-section-heading">
+
+        <div class="report-section-icon">
+            <span class="material-symbols-outlined">rule</span>
+        </div>
+
+        <div>
+            <span class="results-section-kicker">تفاصيل معايير التدقيق</span>
+            <h2>حالة كل معيار من معايير التنسيق</h2>
+        </div>
+
+    </div>
+
+    <p class="criteria-intro">
+        يعرض هذا القسم القواعد الفعلية التي تم تطبيقها على الملف،
+        مع توضيح نتيجة فحص كل قاعدة.
+    </p>
+
+    <div id="criteria-list" class="criteria-list">
+
+        <div class="empty-results">
+            <span class="material-symbols-outlined">pending_actions</span>
+            <h3>جارٍ تحميل معايير التنسيق</h3>
+            <p>ستظهر تفاصيل المعايير وحالة كل منها هنا.</p>
+        </div>
+
+    </div>
+
+</section>
     <!-- معلومات الملف -->
 
     <section class="report-section">

@@ -59,7 +59,7 @@ if (
 
 
     // فتح وإغلاق نافذة المساعد
-   
+
 function toggleChatbot(open) {
 
     if (!open && chatbotWindow.contains(document.activeElement)) {
