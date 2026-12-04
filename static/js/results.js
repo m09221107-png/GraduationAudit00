@@ -290,6 +290,219 @@ function renderAI(analysis, error) {
     }
 }
 
+function renderProjectComponents(analysis, error) {
+
+    const container = $("components-analysis-content");
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    if (
+        !analysis ||
+        !analysis.success ||
+        !Array.isArray(analysis.components)
+    ) {
+        showEmpty(
+            container,
+            "تعذر التحقق من مكونات المشروع",
+            error ||
+            analysis?.message ||
+            "لم تتوفر نتيجة فحص مكونات المشروع بواسطة Gemini."
+        );
+
+        return;
+    }
+
+    const components = analysis.components;
+
+    if (components.length === 0) {
+        showEmpty(
+            container,
+            "لا توجد تفاصيل للمكونات",
+            "لم يُرجع Gemini تفاصيل مكونات المشروع."
+        );
+
+        return;
+    }
+
+    const statusConfig = {
+        "موجود": {
+            label: "موجود",
+            className: "component-status-present",
+            icon: "check_circle"
+        },
+
+        "غير موجود": {
+            label: "غير موجود",
+            className: "component-status-missing",
+            icon: "cancel"
+        },
+
+        "غير مؤكد": {
+            label: "غير مؤكد",
+            className: "component-status-uncertain",
+            icon: "help"
+        },
+
+        "غير مطلوب": {
+            label: "غير مطلوب",
+            className: "component-status-optional",
+            icon: "remove_circle"
+        }
+    };
+
+    // حساب أعداد الحالات
+    const summary = el("div", "components-summary");
+
+    const counts = {
+        "موجود": 0,
+        "غير موجود": 0,
+        "غير مؤكد": 0,
+        "غير مطلوب": 0
+    };
+
+    components.forEach(component => {
+        const status = statusConfig[component.status]
+            ? component.status
+            : "غير مؤكد";
+
+        counts[status]++;
+    });
+
+    [
+        ["موجود", "components-summary-present"],
+        ["غير موجود", "components-summary-missing"],
+        ["غير مؤكد", "components-summary-uncertain"],
+        ["غير مطلوب", "components-summary-optional"]
+    ].forEach(([status, className]) => {
+
+        const item = el(
+            "div",
+            `components-summary-item ${className}`
+        );
+
+        item.append(
+            el("span", "", status),
+            el("strong", "", counts[status])
+        );
+
+        summary.appendChild(item);
+    });
+
+    container.appendChild(summary);
+
+    // عرض تفاصيل المكونات
+    const list = el("div", "project-components-list");
+
+    components.forEach((component, index) => {
+
+        const status = statusConfig[component.status]
+            ? component.status
+            : "غير مؤكد";
+
+        const config = statusConfig[status];
+
+        const card = el(
+            "article",
+            "project-component-card"
+        );
+
+        const heading = el(
+            "div",
+            "project-component-heading"
+        );
+
+        const titleWrap = el(
+            "div",
+            "project-component-title-wrap"
+        );
+
+        titleWrap.append(
+            el(
+                "span",
+                "project-component-number",
+                index + 1
+            ),
+
+            el(
+                "h3",
+                "project-component-name",
+                component.name || "مكوّن بدون اسم"
+            )
+        );
+
+        const statusBadge = el(
+            "span",
+            `component-status ${config.className}`
+        );
+
+        statusBadge.append(
+            el(
+                "span",
+                "material-symbols-outlined",
+                config.icon
+            ),
+
+            document.createTextNode(config.label)
+        );
+
+        heading.append(titleWrap, statusBadge);
+
+        card.appendChild(heading);
+
+        // نوع المكوّن
+        const requirement = component.required === false
+            ? "مكوّن اختياري"
+            : "مكوّن مطلوب";
+
+        card.appendChild(
+            el(
+                "div",
+                "project-component-requirement",
+                requirement
+            )
+        );
+
+        // الدليل الذي استند إليه Gemini
+        if (component.evidence) {
+
+            const evidence = el(
+                "div",
+                "project-component-detail"
+            );
+
+            evidence.append(
+                el("strong", "", "الدليل"),
+                el("p", "", component.evidence)
+            );
+
+            card.appendChild(evidence);
+        }
+
+        // ملاحظة Gemini
+        if (component.note) {
+
+            const note = el(
+                "div",
+                "project-component-note"
+            );
+
+            note.append(
+                el("strong", "", "ملاحظة Gemini"),
+                el("p", "", component.note)
+            );
+
+            card.appendChild(note);
+        }
+
+        list.appendChild(card);
+    });
+
+    container.appendChild(list);
+}
+
+
 function renderAudit(data) {
 
     // تحديث حالة التدقيق
@@ -398,10 +611,17 @@ function renderAudit(data) {
     renderFindings(results);
 
     // عرض تحليل Gemini
-    renderAI(
-        data.contentAnalysis,
-        data.contentAnalysisError
-    );
+    // عرض تحليل Gemini للمحتوى الأكاديمي
+renderAI(
+    data.contentAnalysis,
+    data.contentAnalysisError
+);
+
+// عرض التحقق المستقل من مكونات المشروع
+renderProjectComponents(
+    data.componentsAnalysis,
+    data.componentsAnalysisError
+);
 }
 
 function showPageError(message) {
@@ -409,6 +629,7 @@ function showPageError(message) {
     renderAI(null, message);
 
     renderCriteria({});
+    renderProjectComponents(null, message);
 
     if ($("filename")) {
         $("filename").textContent = "تعذر تحميل التقرير";
