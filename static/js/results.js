@@ -7,14 +7,21 @@ const $ = (id) => document.getElementById(id);
 
 function el(tag, className, text) {
     const node = document.createElement(tag);
-    if (className) node.className = className;
+
+    if (className) {
+        node.className = className;
+    }
+
     if (text !== undefined && text !== null) {
         node.textContent = String(text);
     }
+
     return node;
 }
 
 function showEmpty(container, title, description) {
+    if (!container) return;
+
     container.replaceChildren();
 
     const box = el("div", "empty-results");
@@ -28,12 +35,18 @@ function showEmpty(container, title, description) {
     container.appendChild(box);
 }
 
+// ============================================================
+// عرض معايير التنسيق
+// ============================================================
+
 function renderCriteria(compliance) {
     const container = $("criteria-list");
 
     if (!container) return;
 
     container.replaceChildren();
+
+    compliance = compliance || {};
 
     const groups = [
         {
@@ -62,10 +75,11 @@ function renderCriteria(compliance) {
         if (!Array.isArray(group.items)) return;
 
         group.items.forEach(item => {
+            if (!item) return;
+
             displayedCount++;
 
             const card = el("article", "criteria-group");
-
             const top = el("div", "criteria-group-top");
 
             const name = el(
@@ -114,6 +128,10 @@ function renderCriteria(compliance) {
     }
 }
 
+// ============================================================
+// عرض ملاحظات التدقيق
+// ============================================================
+
 function renderFindings(results) {
     const container = $("findings-list");
 
@@ -127,10 +145,13 @@ function renderFindings(results) {
             "لا توجد ملاحظات مسجلة",
             "لم يتم العثور على مخالفات أو ملاحظات في الفحوصات المنفذة."
         );
+
         return;
     }
 
     results.forEach((item, index) => {
+        if (!item) return;
+
         const status = item.status || "warning";
         const warning = ["warning", "review"].includes(status);
 
@@ -207,7 +228,10 @@ function renderFindings(results) {
 
         const values = el("div", "finding-values");
 
-        if (item.expected !== undefined && item.expected !== null) {
+        if (
+            item.expected !== undefined &&
+            item.expected !== null
+        ) {
             const value = el("div", "finding-value-item");
 
             value.append(
@@ -218,7 +242,10 @@ function renderFindings(results) {
             values.appendChild(value);
         }
 
-        if (item.actual !== undefined && item.actual !== null) {
+        if (
+            item.actual !== undefined &&
+            item.actual !== null
+        ) {
             const value = el("div", "finding-value-item");
 
             value.append(
@@ -246,13 +273,19 @@ function renderFindings(results) {
 
         const location = el("div", "location-info");
 
-        if (item.filePage !== undefined && item.filePage !== null) {
+        if (
+            item.filePage !== undefined &&
+            item.filePage !== null
+        ) {
             location.appendChild(
                 el("span", "", `رقم الصفحة: ${item.filePage}`)
             );
         }
 
-        if (item.paragraph !== undefined && item.paragraph !== null) {
+        if (
+            item.paragraph !== undefined &&
+            item.paragraph !== null
+        ) {
             location.appendChild(
                 el("span", "", `رقم الفقرة: ${item.paragraph}`)
             );
@@ -266,6 +299,10 @@ function renderFindings(results) {
     });
 }
 
+// ============================================================
+// عرض التحليل الأكاديمي واللغوي بواسطة Gemini
+// ============================================================
+
 function renderAI(analysis, error) {
     const container = $("ai-analysis-content");
 
@@ -273,7 +310,11 @@ function renderAI(analysis, error) {
 
     container.replaceChildren();
 
-    if (analysis) {
+    if (
+        analysis !== null &&
+        analysis !== undefined &&
+        analysis !== ""
+    ) {
         const card = el("div", "ai-card");
 
         card.appendChild(
@@ -281,6 +322,7 @@ function renderAI(analysis, error) {
         );
 
         container.appendChild(card);
+
     } else {
         showEmpty(
             container,
@@ -290,8 +332,38 @@ function renderAI(analysis, error) {
     }
 }
 
-function renderProjectComponents(analysis, error) {
+// ============================================================
+// التحقق من مكونات المشروع بواسطة Gemini
+// ============================================================
 
+function normalizeComponentStatus(component) {
+    const validStatuses = [
+        "موجود",
+        "غير موجود",
+        "غير مؤكد",
+        "غير مطلوب"
+    ];
+
+    let status = component.status;
+
+    // إذا كان المكون اختياريًا ولم يجده Gemini،
+    // فلا يُعتبر ذلك مخالفة.
+    if (
+        component.required === false &&
+        status === "غير موجود"
+    ) {
+        status = "غير مطلوب";
+    }
+
+    // أي حالة غير معروفة تعرض باعتبارها غير مؤكدة.
+    if (!validStatuses.includes(status)) {
+        status = "غير مؤكد";
+    }
+
+    return status;
+}
+
+function renderProjectComponents(analysis, error) {
     const container = $("components-analysis-content");
 
     if (!container) return;
@@ -300,7 +372,7 @@ function renderProjectComponents(analysis, error) {
 
     if (
         !analysis ||
-        !analysis.success ||
+        analysis.success !== true ||
         !Array.isArray(analysis.components)
     ) {
         showEmpty(
@@ -314,7 +386,11 @@ function renderProjectComponents(analysis, error) {
         return;
     }
 
-    const components = analysis.components;
+    const components = analysis.components.filter(
+        component =>
+            component &&
+            typeof component === "object"
+    );
 
     if (components.length === 0) {
         showEmpty(
@@ -352,7 +428,10 @@ function renderProjectComponents(analysis, error) {
         }
     };
 
-    // حساب أعداد الحالات
+    // --------------------------------------------------------
+    // حساب أعداد حالات المكونات
+    // --------------------------------------------------------
+
     const summary = el("div", "components-summary");
 
     const counts = {
@@ -363,20 +442,18 @@ function renderProjectComponents(analysis, error) {
     };
 
     components.forEach(component => {
-        const status = statusConfig[component.status]
-            ? component.status
-            : "غير مؤكد";
-
+        const status = normalizeComponentStatus(component);
         counts[status]++;
     });
 
-    [
+    const summaryItems = [
         ["موجود", "components-summary-present"],
         ["غير موجود", "components-summary-missing"],
         ["غير مؤكد", "components-summary-uncertain"],
         ["غير مطلوب", "components-summary-optional"]
-    ].forEach(([status, className]) => {
+    ];
 
+    summaryItems.forEach(([status, className]) => {
         const item = el(
             "div",
             `components-summary-item ${className}`
@@ -392,15 +469,14 @@ function renderProjectComponents(analysis, error) {
 
     container.appendChild(summary);
 
+    // --------------------------------------------------------
     // عرض تفاصيل المكونات
+    // --------------------------------------------------------
+
     const list = el("div", "project-components-list");
 
     components.forEach((component, index) => {
-
-        const status = statusConfig[component.status]
-            ? component.status
-            : "غير مؤكد";
-
+        const status = normalizeComponentStatus(component);
         const config = statusConfig[status];
 
         const card = el(
@@ -448,13 +524,13 @@ function renderProjectComponents(analysis, error) {
         );
 
         heading.append(titleWrap, statusBadge);
-
         card.appendChild(heading);
 
-        // نوع المكوّن
-        const requirement = component.required === false
-            ? "مكوّن اختياري"
-            : "مكوّن مطلوب";
+        // نوع المكون: مطلوب أو اختياري
+        const requirement =
+            component.required === false
+                ? "مكوّن اختياري"
+                : "مكوّن مطلوب";
 
         card.appendChild(
             el(
@@ -466,7 +542,6 @@ function renderProjectComponents(analysis, error) {
 
         // الدليل الذي استند إليه Gemini
         if (component.evidence) {
-
             const evidence = el(
                 "div",
                 "project-component-detail"
@@ -482,7 +557,6 @@ function renderProjectComponents(analysis, error) {
 
         // ملاحظة Gemini
         if (component.note) {
-
             const note = el(
                 "div",
                 "project-component-note"
@@ -502,9 +576,11 @@ function renderProjectComponents(analysis, error) {
     container.appendChild(list);
 }
 
+// ============================================================
+// عرض تقرير التدقيق بالكامل
+// ============================================================
 
 function renderAudit(data) {
-
     // تحديث حالة التدقيق
     const auditStatus = $("audit-status");
 
@@ -513,7 +589,11 @@ function renderAudit(data) {
 
         if (status === "completed") {
             auditStatus.replaceChildren(
-                el("span", "material-symbols-outlined", "check_circle"),
+                el(
+                    "span",
+                    "material-symbols-outlined",
+                    "check_circle"
+                ),
                 document.createTextNode(" مكتمل")
             );
 
@@ -521,7 +601,11 @@ function renderAudit(data) {
 
         } else {
             auditStatus.replaceChildren(
-                el("span", "material-symbols-outlined", "info"),
+                el(
+                    "span",
+                    "material-symbols-outlined",
+                    "info"
+                ),
                 document.createTextNode(" قيد المعالجة")
             );
 
@@ -534,6 +618,7 @@ function renderAudit(data) {
         : [];
 
     const warnings = results.filter(item =>
+        item &&
         ["warning", "review"].includes(item.status)
     ).length;
 
@@ -542,13 +627,14 @@ function renderAudit(data) {
         $("warning-count").textContent = warnings;
     }
 
-    // الإبقاء على عدد النتائج ضمن معلومات الملف
+    // عدد نتائج التدقيق
     if ($("file-results-count")) {
         $("file-results-count").textContent = results.length;
     }
 
     if ($("filename")) {
-        $("filename").textContent = data.filename || "غير محدد";
+        $("filename").textContent =
+            data.filename || "غير محدد";
     }
 
     if ($("paragraph-count")) {
@@ -558,13 +644,17 @@ function renderAudit(data) {
 
     const compliance = data.compliance || {};
 
+    // نسبة الالتزام
     if (
         compliance.percentage !== undefined &&
         compliance.percentage !== null
     ) {
         const percentage = Math.max(
             0,
-            Math.min(100, Number(compliance.percentage) || 0)
+            Math.min(
+                100,
+                Number(compliance.percentage) || 0
+            )
         );
 
         if ($("compliance-percentage")) {
@@ -590,6 +680,7 @@ function renderAudit(data) {
         }
     }
 
+    // أعداد معايير التنسيق
     const values = {
         "matched-count": compliance.matched,
         "unmatched-count": compliance.not_matched,
@@ -610,19 +701,22 @@ function renderAudit(data) {
     // عرض نتائج التدقيق
     renderFindings(results);
 
-    // عرض تحليل Gemini
-    // عرض تحليل Gemini للمحتوى الأكاديمي
-renderAI(
-    data.contentAnalysis,
-    data.contentAnalysisError
-);
+    // عرض تحليل Gemini للمحتوى الأكاديمي واللغوي
+    renderAI(
+        data.contentAnalysis,
+        data.contentAnalysisError
+    );
 
-// عرض التحقق المستقل من مكونات المشروع
-renderProjectComponents(
-    data.componentsAnalysis,
-    data.componentsAnalysisError
-);
+    // عرض التحقق المستقل من مكونات المشروع بواسطة Gemini
+    renderProjectComponents(
+        data.componentsAnalysis,
+        data.componentsAnalysisError
+    );
 }
+
+// ============================================================
+// معالجة أخطاء تحميل التقرير
+// ============================================================
 
 function showPageError(message) {
     renderFindings([]);
@@ -632,12 +726,16 @@ function showPageError(message) {
     renderProjectComponents(null, message);
 
     if ($("filename")) {
-        $("filename").textContent = "تعذر تحميل التقرير";
+        $("filename").textContent =
+            "تعذر تحميل التقرير";
     }
 }
 
-onAuthStateChanged(auth, async (user) => {
+// ============================================================
+// تحميل التقرير من Firestore
+// ============================================================
 
+onAuthStateChanged(auth, async (user) => {
     if (!user) {
         window.location.replace("./login.html");
         return;
@@ -652,6 +750,7 @@ onAuthStateChanged(auth, async (user) => {
             showPageError(
                 "لم يتم تحديد تقرير. ارفعي ملفًا جديدًا أو افتحي تقريرًا من سجل التدقيق."
             );
+
             return;
         }
 
@@ -663,6 +762,7 @@ onAuthStateChanged(auth, async (user) => {
             showPageError(
                 "التقرير غير موجود أو لم يتم حفظه."
             );
+
             return;
         }
 
@@ -672,13 +772,17 @@ onAuthStateChanged(auth, async (user) => {
             showPageError(
                 "ليس لديكِ صلاحية لعرض هذا التقرير."
             );
+
             return;
         }
 
         renderAudit(data);
 
     } catch (error) {
-        console.error("Results load error:", error);
+        console.error(
+            "Results load error:",
+            error
+        );
 
         showPageError(
             "تعذر تحميل التقرير. تحققي من اتصال Firebase وصلاحيات Firestore."

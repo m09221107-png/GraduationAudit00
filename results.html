@@ -804,66 +804,6 @@
                 box-sizing: border-box;
             }
         }
-        /* قائمة الأجزاء الإرشادية */
-
-.guidance-intro,
-.criteria-intro {
-    color: #78847C;
-    font-size: 14px;
-    line-height: 1.9;
-    margin: 0 0 18px;
-}
-
-.required-parts-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-}
-
-.required-parts-list li {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 15px;
-    background: #F8FAF6;
-    border: 1px solid #E9ECE6;
-    border-radius: 10px;
-    color: #35483D;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-.required-parts-list li .material-symbols-outlined {
-    color: #71824C;
-    font-size: 22px;
-    flex-shrink: 0;
-}
-
-.guidance-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: 18px;
-    padding: 15px;
-    background: #F1F4EC;
-    border-right: 4px solid #A5B66B;
-    border-radius: 9px;
-}
-
-.guidance-note > .material-symbols-outlined {
-    color: #71824C;
-    flex-shrink: 0;
-}
-
-.guidance-note p {
-    color: #65736A;
-    font-size: 13px;
-    line-height: 1.9;
-    margin: 0;
-}
 
 /* تفاصيل معايير التنسيق */
 
@@ -892,6 +832,12 @@
     font-size: 14px;
     font-weight: 700;
     margin: 0;
+}
+.criteria-intro {
+    color: #78847C;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0 0 18px;
 }
 
 .criteria-status {
@@ -938,6 +884,171 @@
     .criteria-group-top {
         align-items: flex-start;
         flex-direction: column;
+    }
+}
+/* التحقق من مكونات المشروع بواسطة Gemini */
+
+.components-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.components-summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid #E8EBE5;
+    border-radius: 10px;
+    background: #F8FAF6;
+    color: #526158;
+    font-size: 12px;
+}
+
+.components-summary-item strong {
+    font-size: 19px;
+    color: #263B32;
+}
+
+.components-summary-present strong { color: #39734E; }
+.components-summary-missing strong { color: #B94F4A; }
+.components-summary-uncertain strong { color: #99732B; }
+.components-summary-optional strong { color: #69766E; }
+
+.project-components-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project-component-card {
+    padding: 16px;
+    border: 1px solid #E8EBE5;
+    border-radius: 11px;
+    background: #FCFCFA;
+}
+
+.project-component-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.project-component-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.project-component-number {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #EDF2E8;
+    color: #315D50;
+    font-weight: 700;
+}
+
+.project-component-name {
+    margin: 0;
+    color: #263B32;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.component-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 25px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.component-status .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.component-status-present {
+    color: #39734E;
+    background: #EAF3EC;
+}
+
+.component-status-missing {
+    color: #B94F4A;
+    background: #FCEDEC;
+}
+
+.component-status-uncertain {
+    color: #99732B;
+    background: #F8F1DF;
+}
+
+.component-status-optional {
+    color: #69766E;
+    background: #EEF0EC;
+}
+
+.project-component-requirement {
+    margin: 9px 0 0 41px;
+    color: #879087;
+    font-size: 11px;
+}
+
+.project-component-detail,
+.project-component-note {
+    margin: 12px 0 0 41px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    background: #F3F5EF;
+}
+
+.project-component-detail strong,
+.project-component-note strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #526B43;
+    font-size: 12px;
+}
+
+.project-component-detail p,
+.project-component-note p {
+    margin: 0;
+    color: #65736A;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.project-component-note {
+    background: #F8F7F0;
+}
+
+@media (max-width: 700px) {
+    .components-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-component-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .project-component-requirement,
+    .project-component-detail,
+    .project-component-note {
+        margin-right: 0;
+        margin-left: 0;
     }
 }
 
@@ -1167,76 +1278,52 @@
 
     </section>
 <!-- الأجزاء الأساسية لمشروع التخرج - قائمة إرشادية -->
+<!-- التحقق من مكونات المشروع بواسطة Gemini -->
 
-<section class="report-section">
+<section class="report-section components-report-section">
 
     <div class="report-section-heading">
 
         <div class="report-section-icon">
-            <span class="material-symbols-outlined">menu_book</span>
+            <span class="material-symbols-outlined">fact_check</span>
         </div>
 
         <div>
-            <span class="results-section-kicker">إرشادات دليل الكلية</span>
-            <h2>الأجزاء الأساسية لمشروع التخرج</h2>
+            <span class="results-section-kicker">
+                التحقق الذكي من متطلبات الدليل
+            </span>
+
+            <h2>التحقق من مكونات المشروع بواسطة Gemini</h2>
         </div>
 
     </div>
 
-    <p class="guidance-intro">
-        تتضمن القائمة التالية أجزاء أساسية ينبغي التأكد من تضمينها
-        في مشروع التخرج وفق دليل الكلية.
+    <p class="criteria-intro">
+        يعرض هذا القسم نتيجة فحص Gemini للمكونات الخمسة عشر الواردة
+        في دليل الكلية. وتُعرض حالة كل مكوّن بصورة مستقلة عن معايير
+        التنسيق والملاحظات الأخرى. أما المكونات الاختيارية فلا يُعد
+        غيابها مخالفة.
     </p>
 
-    <ol class="required-parts-list">
+    <div id="components-analysis-content">
 
-        <li>
-            <span class="material-symbols-outlined">description</span>
-            صفحة الآية القرآنية
-        </li>
+        <div class="empty-results">
+            <span class="material-symbols-outlined">
+                pending_actions
+            </span>
 
-        <li>
-            <span class="material-symbols-outlined">verified</span>
-            صفحة الاعتماد من القسم
-        </li>
+            <h3>جارٍ تحميل نتيجة التحقق من المكونات</h3>
 
-        <li>
-            <span class="material-symbols-outlined">favorite</span>
-            صفحة الإهداء
-        </li>
+            <p>
+                ستظهر حالة كل مكوّن والدليل المرتبط به هنا.
+            </p>
+        </div>
 
-        <li>
-            <span class="material-symbols-outlined">handshake</span>
-            صفحة الشكر والتقدير
-        </li>
-
-        <li>
-            <span class="material-symbols-outlined">format_list_numbered</span>
-            قائمة المحتويات
-        </li>
-
-        <li>
-            <span class="material-symbols-outlined">summarize</span>
-            الخاتمة والاستنتاجات والتوصيات
-        </li>
-
-        <li>
-            <span class="material-symbols-outlined">library_books</span>
-            قائمة المراجع
-        </li>
-
-    </ol>
-
-    <div class="guidance-note">
-        <span class="material-symbols-outlined">info</span>
-        <p>
-            يرجى التأكد من تضمين جميع الأجزاء وفق دليل الكلية.
-            هذه القائمة إرشادية، ولا يقوم النظام بفحص وجود هذه الأجزاء
-            أو احتساب غيابها ضمن نتائج التدقيق.
-        </p>
     </div>
 
 </section>
+
+<!-- تفاصيل معايير التنسيق -->
 <!-- تفاصيل معايير التنسيق -->
 
 <section class="report-section">
