@@ -349,6 +349,7 @@ function cleanAIAnalysis(analysis) {
         .replace(/\n{3,}/g, "\n\n")
         .trim();
 }
+
 function renderAI(analysis, error) {
     const container = $("ai-analysis-content");
 
@@ -356,7 +357,47 @@ function renderAI(analysis, error) {
 
     container.replaceChildren();
 
-    const cleanedAnalysis = cleanAIAnalysis(analysis);
+    // الأقسام التي لا نريد عرضها عندما تكون فارغة
+    const emptySections = {
+        "أخطاء علامات الترقيم والمسافات:":
+            "لم تُسجل ملاحظات في هذا القسم.",
+
+        "ملاحظات المصطلحات وتوحيد كتابتها:":
+            "لم تُسجل ملاحظات على المصطلحات.",
+
+        "اقتراحات تحسين الصياغة الأكاديمية (اختيارية):":
+            "لا توجد اقتراحات إضافية لتحسين الصياغة."
+    };
+
+    let cleanedAnalysis = "";
+
+    if (analysis) {
+        const lines = String(analysis).split(/\r?\n/);
+
+        for (let i = 0; i < lines.length; i++) {
+            const heading = lines[i].trim();
+
+            // إذا كان العنوان تابعًا لقسم فارغ
+            if (
+                Object.prototype.hasOwnProperty.call(
+                    emptySections,
+                    heading
+                )
+            ) {
+                const nextLine = (lines[i + 1] || "").trim();
+
+                // حذف العنوان ورسالة عدم وجود الملاحظات
+                if (nextLine === emptySections[heading]) {
+                    i++;
+                    continue;
+                }
+            }
+
+            cleanedAnalysis += lines[i] + "\n";
+        }
+    }
+
+    cleanedAnalysis = cleanedAnalysis.trim();
 
     if (cleanedAnalysis) {
         const card = el("div", "ai-card");
@@ -366,15 +407,15 @@ function renderAI(analysis, error) {
         );
 
         container.appendChild(card);
-
     } else {
         showEmpty(
             container,
-            "لا توجد ملاحظات لغوية",
-            error || "لم يتم العثور على أخطاء أو ملاحظات تستدعي العرض."
+            "لا تتوفر نتيجة للتحليل",
+            error || "لم تتوفر نتيجة لتحليل المحتوى الأكاديمي."
         );
     }
 }
+
 // ============================================================
 // التحقق من مكونات المشروع بواسطة Gemini
 // ============================================================
