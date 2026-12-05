@@ -19,7 +19,7 @@ function el(tag, className, text) {
     return node;
 }
 
-function showEmpty(container, title, description) {
+function showEmpty(contner, title, description) {
     if (!container) return;
 
     container.replaceChildren();
@@ -350,6 +350,7 @@ function cleanAIAnalysis(analysis) {
         .trim();
 }
 
+
 function renderAI(analysis, error) {
     const container = $("ai-analysis-content");
 
@@ -357,65 +358,91 @@ function renderAI(analysis, error) {
 
     container.replaceChildren();
 
-    // الأقسام التي لا نريد عرضها عندما تكون فارغة
-    const emptySections = {
-        "أخطاء علامات الترقيم والمسافات:":
-            "لم تُسجل ملاحظات في هذا القسم.",
-
-        "ملاحظات المصطلحات وتوحيد كتابتها:":
-            "لم تُسجل ملاحظات على المصطلحات.",
-
-        "اقتراحات تحسين الصياغة الأكاديمية (اختيارية):":
-            "لا توجد اقتراحات إضافية لتحسين الصياغة."
-    };
-
-    let cleanedAnalysis = "";
-
-    if (analysis) {
-        const lines = String(analysis).split(/\r?\n/);
-
-        for (let i = 0; i < lines.length; i++) {
-            const heading = lines[i].trim();
-
-            // إذا كان العنوان تابعًا لقسم فارغ
-            if (
-                Object.prototype.hasOwnProperty.call(
-                    emptySections,
-                    heading
-                )
-            ) {
-                const nextLine = (lines[i + 1] || "").trim();
-
-                // حذف العنوان ورسالة عدم وجود الملاحظات
-                if (nextLine === emptySections[heading]) {
-                    i++;
-                    continue;
-                }
-            }
-
-            cleanedAnalysis += lines[i] + "\n";
-        }
-    }
-
-    cleanedAnalysis = cleanedAnalysis.trim();
-
-    if (cleanedAnalysis) {
-        const card = el("div", "ai-card");
-
-        card.appendChild(
-            el("div", "ai-result-text", cleanedAnalysis)
-        );
-
-        container.appendChild(card);
-    } else {
+    if (!analysis) {
         showEmpty(
             container,
             "لا تتوفر نتيجة للتحليل",
             error || "لم تتوفر نتيجة لتحليل المحتوى الأكاديمي."
         );
+        return;
     }
-}
 
+    // تنظيف الأقسام الفارغة والتصحيحات المتطابقة
+    const cleanedAnalysis = cleanAIAnalysis(analysis);
+
+    if (!cleanedAnalysis) {
+        showEmpty(
+            container,
+            "لا توجد ملاحظات",
+            "لم يتم تسجيل ملاحظات في التحليل."
+        );
+        return;
+    }
+
+    const card = el("div", "ai-card");
+    const result = el("div", "ai-result-text");
+
+    const lines = cleanedAnalysis.split("\n");
+
+    let currentBlock = null;
+
+    function addBlock() {
+        if (currentBlock && currentBlock.children.length) {
+            result.appendChild(currentBlock);
+        }
+    }
+
+    lines.forEach(line => {
+        const trimmed = line.trim();
+
+        // بداية ملاحظة جديدة
+        if (/^-\s*(النص الأصلي|الصياغة الأصلية)\s*:/.test(trimmed)) {
+            addBlock();
+
+            currentBlock = el("div", "ai-error-item");
+
+            currentBlock.appendChild(
+                el("p", "ai-original-text", trimmed)
+            );
+
+            return;
+        }
+
+        if (!currentBlock) {
+            result.appendChild(
+                el("div", "ai-section-line", line)
+            );
+            return;
+        }
+
+        // عرض التصحيح المقترح
+        if (/^(التصحيح المقترح|التعديل المقترح|الصياغة المقترحة)\s*:/.test(trimmed)) {
+            currentBlock.appendChild(
+                el("p", "ai-correction-text", trimmed)
+            );
+            return;
+        }
+
+        // عرض السبب
+        if (/^السبب\s*:/.test(trimmed)) {
+            currentBlock.appendChild(
+                el("p", "ai-reason-text", trimmed)
+            );
+            return;
+        }
+
+        if (trimmed) {
+            currentBlock.appendChild(
+                el("p", "ai-section-line", trimmed)
+            );
+        }
+    });
+
+    addBlock();
+
+    card.appendChild(result);
+    container.appendChild(card);
+}
 // ============================================================
 // التحقق من مكونات المشروع بواسطة Gemini
 // ============================================================
