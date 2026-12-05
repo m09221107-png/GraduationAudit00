@@ -792,10 +792,17 @@ function renderAudit(data) {
     renderFindings(results);
 
     // عرض تحليل Gemini للمحتوى الأكاديمي واللغوي
-    renderAI(
-        data.contentAnalysis,
-        data.contentAnalysisError
-    );
+// فحص البيانات المحفوظة لتحليل Gemini
+console.log(
+    "CONTENT ANALYSIS FROM FIRESTORE:",
+     data.contentAnalysis
+);
+
+// عرض تحليل Gemini
+renderAI(
+    data.contentAnalysis,
+    data.contentAnalysisError
+);
 
     // عرض التحقق المستقل من مكونات المشروع بواسطة Gemini
     renderProjectComponents(
