@@ -279,7 +279,76 @@ function renderFindings(results) {
 // ============================================================
 // عرض التحليل الأكاديمي واللغوي بواسطة Gemini
 // ============================================================
+function cleanAIAnalysis(analysis) {
+    if (!analysis) return "";
 
+    let text = String(analysis).replace(/\r\n/g, "\n");
+
+    // حذف الأقسام التي لا تحتوي على ملاحظات
+    const emptySections = [
+        /(?:^|\n)أخطاء علامات الترقيم والمسافات:\s*\n\s*لم تُسجل ملاحظات في هذا القسم\.?/g,
+        /(?:^|\n)ملاحظات المصطلحات وتوحيد كتابتها:\s*\n\s*لم تُسجل ملاحظات على المصطلحات\.?/g,
+        /(?:^|\n)اقتراحات تحسين الصياغة الأكاديمية \(اختيارية\):\s*\n\s*لا توجد اقتراحات إضافية لتحسين الصياغة\.?/g
+    ];
+
+    emptySections.forEach(pattern => {
+        text = text.replace(pattern, "");
+    });
+
+    // تقسيم النتائج إلى ملاحظات منفصلة
+    const lines = text.split("\n");
+    const blocks = [];
+    let currentBlock = [];
+
+    lines.forEach(line => {
+        if (/^\s*-\s*النص الأصلي\s*:/.test(line)) {
+            if (currentBlock.length) {
+                blocks.push(currentBlock);
+            }
+
+            currentBlock = [line];
+        } else if (currentBlock.length) {
+            currentBlock.push(line);
+        } else {
+            blocks.push([line]);
+        }
+    });
+
+    if (currentBlock.length) {
+        blocks.push(currentBlock);
+    }
+
+    // حذف التصحيحات التي تطابق النص الأصلي
+    const filteredBlocks = blocks.filter(block => {
+        const blockText = block.join("\n");
+
+        const originalMatch = blockText.match(
+            /النص الأصلي\s*:\s*([\s\S]*?)(?=\n\s*التصحيح المقترح\s*:)/ 
+        );
+
+        const correctionMatch = blockText.match(
+            /التصحيح المقترح\s*:\s*([\s\S]*?)(?=\n\s*السبب\s*:|$)/
+        );
+
+        if (!originalMatch || !correctionMatch) {
+            return true;
+        }
+
+        const normalize = value =>
+            value.replace(/\s+/g, " ").trim();
+
+        const original = normalize(originalMatch[1]);
+        const correction = normalize(correctionMatch[1]);
+
+        return original !== correction;
+    });
+
+    return filteredBlocks
+        .map(block => block.join("\n"))
+        .join("\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+}
 function renderAI(analysis, error) {
     const container = $("ai-analysis-content");
 
@@ -287,15 +356,13 @@ function renderAI(analysis, error) {
 
     container.replaceChildren();
 
-    if (
-        analysis !== null &&
-        analysis !== undefined &&
-        analysis !== ""
-    ) {
+    const cleanedAnalysis = cleanAIAnalysis(analysis);
+
+    if (cleanedAnalysis) {
         const card = el("div", "ai-card");
 
         card.appendChild(
-            el("div", "ai-result-text", analysis)
+            el("div", "ai-result-text", cleanedAnalysis)
         );
 
         container.appendChild(card);
@@ -303,12 +370,11 @@ function renderAI(analysis, error) {
     } else {
         showEmpty(
             container,
-            "لا تتوفر نتيجة للتحليل",
-            error || "لم تتوفر نتيجة لتحليل المحتوى الأكاديمي."
+            "لا توجد ملاحظات لغوية",
+            error || "لم يتم العثور على أخطاء أو ملاحظات تستدعي العرض."
         );
     }
 }
-
 // ============================================================
 // التحقق من مكونات المشروع بواسطة Gemini
 // ============================================================
