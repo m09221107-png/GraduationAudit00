@@ -271,30 +271,7 @@ function renderFindings(results) {
             card.appendChild(suggestion);
         }
 
-        const location = el("div", "location-info");
-
-        if (
-            item.filePage !== undefined &&
-            item.filePage !== null
-        ) {
-            location.appendChild(
-                el("span", "", `رقم الصفحة: ${item.filePage}`)
-            );
-        }
-
-        if (
-            item.paragraph !== undefined &&
-            item.paragraph !== null
-        ) {
-            location.appendChild(
-                el("span", "", `رقم الفقرة: ${item.paragraph}`)
-            );
-        }
-
-        if (location.children.length) {
-            card.appendChild(location);
-        }
-
+        
         container.appendChild(card);
     });
 }
@@ -614,7 +591,13 @@ function renderAudit(data) {
     }
 
     const results = Array.isArray(data.results)
-        ? data.results
+        ? data.results.filter(item =>
+            item &&
+            item.check !== "page_count" &&
+            item.checkType !== "page_count" &&
+            item.type !== "عدد صفحات المشروع" &&
+            item.check !== "project_structure"
+        )
         : [];
 
     const warnings = results.filter(item =>
