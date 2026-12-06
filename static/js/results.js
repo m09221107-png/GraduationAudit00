@@ -19,7 +19,7 @@ function el(tag, className, text) {
     return node;
 }
 
-function showEmpty(contner, title, description) {
+function showEmpty(container, title, description) { {
     if (!container) return;
 
     container.replaceChildren();
@@ -227,6 +227,54 @@ function renderFindings(results) {
         }
 
         const values = el("div", "finding-values");
+        const values = el("div", "finding-values");
+
+        if (
+            item.page !== undefined &&
+            item.page !== null &&
+            item.page !== ""
+        ) {
+            const pageValue = el("div", "finding-value-item");
+
+            pageValue.append(
+                el("span", "", "الصفحة"),
+                el("strong", "", item.page)
+            );
+
+            values.appendChild(pageValue);
+        }
+
+        if (
+            item.expected !== undefined &&
+            item.expected !== null
+        ) {
+            const value = el("div", "finding-value-item");
+
+            value.append(
+                el("span", "", "القيمة المطلوبة"),
+                el("strong", "", item.expected)
+            );
+
+            values.appendChild(value);
+        }
+
+        if (
+            item.actual !== undefined &&
+            item.actual !== null
+        ) {
+            const value = el("div", "finding-value-item");
+
+            value.append(
+                el("span", "", "القيمة الفعلية"),
+                el("strong", "", item.actual)
+            );
+
+            values.appendChild(value);
+        }
+
+        if (values.children.length) {
+            card.appendChild(values);
+        }
 
         if (
             item.expected !== undefined &&
@@ -650,6 +698,20 @@ function renderProjectComponents(analysis, error) {
                 requirement
             )
         );
+        if (
+            component.page !== undefined &&
+            component.page !== null &&
+            component.page !== ""
+        ) {
+            const pageInfo = el("div", "project-component-detail");
+
+            pageInfo.append(
+                el("strong", "", "الصفحة"),
+                el("p", "", component.page)
+            );
+
+            card.appendChild(pageInfo);
+        }
 
         // الدليل الذي استند إليه Gemini
         if (component.evidence) {
