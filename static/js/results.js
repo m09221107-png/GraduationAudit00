@@ -1,3 +1,4 @@
+
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
@@ -451,251 +452,6 @@ function renderAI(analysis, error) {
 }
 
 // ============================================================
-// التحقق من مكونات المشروع بواسطة Gemini
-// ============================================================
-
-function normalizeComponentStatus(component) {
-    const validStatuses = [
-        "موجود",
-        "غير موجود",
-        "غير مؤكد",
-        "غير مطلوب"
-    ];
-
-    let status = component.status;
-
-    if (
-        component.required === false &&
-        status === "غير موجود"
-    ) {
-        status = "غير مطلوب";
-    }
-
-    if (!validStatuses.includes(status)) {
-        status = "غير مؤكد";
-    }
-
-    return status;
-}
-
-function renderProjectComponents(analysis, error) {
-    const container = $("components-analysis-content");
-
-    if (!container) return;
-
-    container.replaceChildren();
-
-    if (
-        !analysis ||
-        analysis.success !== true ||
-        !Array.isArray(analysis.components)
-    ) {
-        showEmpty(
-            container,
-            "تعذر التحقق من مكونات المشروع",
-            error ||
-            analysis?.message ||
-            "لم تتوفر نتيجة فحص مكونات المشروع بواسطة Gemini."
-        );
-
-        return;
-    }
-
-    const components = analysis.components.filter(
-        component =>
-            component &&
-            typeof component === "object"
-    );
-
-    if (components.length === 0) {
-        showEmpty(
-            container,
-            "لا توجد تفاصيل للمكونات",
-            "لم يُرجع Gemini تفاصيل مكونات المشروع."
-        );
-
-        return;
-    }
-
-    const statusConfig = {
-        "موجود": {
-            label: "موجود",
-            className: "component-status-present",
-            icon: "check_circle"
-        },
-
-        "غير موجود": {
-            label: "غير موجود",
-            className: "component-status-missing",
-            icon: "cancel"
-        },
-
-        "غير مؤكد": {
-            label: "غير مؤكد",
-            className: "component-status-uncertain",
-            icon: "help"
-        },
-
-        "غير مطلوب": {
-            label: "غير مطلوب",
-            className: "component-status-optional",
-            icon: "remove_circle"
-        }
-    };
-
-    const summary = el("div", "components-summary");
-
-    const counts = {
-        "موجود": 0,
-        "غير موجود": 0,
-        "غير مؤكد": 0,
-        "غير مطلوب": 0
-    };
-
-    components.forEach(component => {
-        const status = normalizeComponentStatus(component);
-        counts[status]++;
-    });
-
-    const summaryItems = [
-        ["موجود", "components-summary-present"],
-        ["غير موجود", "components-summary-missing"],
-        ["غير مؤكد", "components-summary-uncertain"],
-        ["غير مطلوب", "components-summary-optional"]
-    ];
-
-    summaryItems.forEach(([status, className]) => {
-        const item = el(
-            "div",
-            `components-summary-item ${className}`
-        );
-
-        item.append(
-            el("span", "", status),
-            el("strong", "", counts[status])
-        );
-
-        summary.appendChild(item);
-    });
-
-    container.appendChild(summary);
-
-    const list = el("div", "project-components-list");
-
-    components.forEach((component, index) => {
-        const status = normalizeComponentStatus(component);
-        const config = statusConfig[status];
-
-        const card = el(
-            "article",
-            "project-component-card"
-        );
-
-        const heading = el(
-            "div",
-            "project-component-heading"
-        );
-
-        const titleWrap = el(
-            "div",
-            "project-component-title-wrap"
-        );
-
-        titleWrap.append(
-            el(
-                "span",
-                "project-component-number",
-                index + 1
-            ),
-
-            el(
-                "h3",
-                "project-component-name",
-                component.name || "مكوّن بدون اسم"
-            )
-        );
-
-        const statusBadge = el(
-            "span",
-            `component-status ${config.className}`
-        );
-
-        statusBadge.append(
-            el(
-                "span",
-                "material-symbols-outlined",
-                config.icon
-            ),
-
-            document.createTextNode(config.label)
-        );
-
-        heading.append(titleWrap, statusBadge);
-        card.appendChild(heading);
-
-        const requirement =
-            component.required === false
-                ? "مكوّن اختياري"
-                : "مكوّن مطلوب";
-
-        card.appendChild(
-            el(
-                "div",
-                "project-component-requirement",
-                requirement
-            )
-        );
-
-        if (
-            component.page !== undefined &&
-            component.page !== null &&
-            component.page !== ""
-        ) {
-            const pageInfo = el("div", "project-component-detail");
-
-            pageInfo.append(
-                el("strong", "", "الصفحة"),
-                el("p", "", component.page)
-            );
-
-            card.appendChild(pageInfo);
-        }
-
-        if (component.evidence) {
-            const evidence = el(
-                "div",
-                "project-component-detail"
-            );
-
-            evidence.append(
-                el("strong", "", "الدليل"),
-                el("p", "", component.evidence)
-            );
-
-            card.appendChild(evidence);
-        }
-
-        if (component.note) {
-            const note = el(
-                "div",
-                "project-component-note"
-            );
-
-            note.append(
-                el("strong", "", "ملاحظة Gemini"),
-                el("p", "", component.note)
-            );
-
-            card.appendChild(note);
-        }
-
-        list.appendChild(card);
-    });
-
-    container.appendChild(list);
-}
-
-// ============================================================
 // عرض تقرير التدقيق بالكامل
 // ============================================================
 
@@ -736,8 +492,7 @@ function renderAudit(data) {
             item &&
             item.check !== "page_count" &&
             item.checkType !== "page_count" &&
-            item.type !== "عدد صفحات المشروع" &&
-            item.check !== "project_structure"
+            item.type !== "عدد صفحات المشروع"
         )
         : [];
 
@@ -827,11 +582,6 @@ function renderAudit(data) {
         data.contentAnalysis,
         data.contentAnalysisError
     );
-
-    renderProjectComponents(
-        data.componentsAnalysis,
-        data.componentsAnalysisError
-    );
 }
 
 // ============================================================
@@ -843,7 +593,6 @@ function showPageError(message) {
     renderAI(null, message);
 
     renderCriteria({});
-    renderProjectComponents(null, message);
 
     if ($("filename")) {
         $("filename").textContent =
