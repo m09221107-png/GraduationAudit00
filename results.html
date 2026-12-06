@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -581,8 +581,6 @@
             margin-bottom: 0;
         }
 
-
-
         .empty-results {
             text-align: center;
             padding: 35px 15px;
@@ -788,252 +786,177 @@
             }
         }
 
-/* تفاصيل معايير التنسيق */
+        /* القائمة الإرشادية للأجزاء الأساسية لمشروع التخرج */
 
-.criteria-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
+        .required-parts-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
 
-.criteria-group {
-    border: 1px solid #E8EBE5;
-    background: #FCFCFA;
-    border-radius: 11px;
-    padding: 16px;
-}
+        .required-part-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: #F8FAF6;
+            border: 1px solid #E9ECE6;
+            border-radius: 10px;
+            min-width: 0;
+        }
 
-.criteria-group-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
+        .required-part-number {
+            width: 29px;
+            height: 29px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: #EDF2E8;
+            color: #315D50;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+        }
 
-.criteria-name {
-    color: #263B32;
-    font-size: 14px;
-    font-weight: 700;
-    margin: 0;
-}
-.criteria-intro {
-    color: #78847C;
-    font-size: 14px;
-    line-height: 1.9;
-    margin: 0 0 18px;
-}
+        .required-part-content {
+            min-width: 0;
+        }
 
-.criteria-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 10px;
-    border-radius: 25px;
-    font-size: 11px;
-    white-space: nowrap;
-}
+        .required-part-title {
+            display: block;
+            color: #263B32;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.8;
+        }
 
-.criteria-status .material-symbols-outlined {
-    font-size: 16px;
-}
+        .required-part-description {
+            display: block;
+            margin-top: 4px;
+            color: #78847C;
+            font-size: 12px;
+            line-height: 1.8;
+        }
 
-.criteria-matched {
-    color: #39734E;
-    background: #EAF3EC;
-}
+        .required-part-optional {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 3px 8px;
+            border-radius: 20px;
+            background: #F8F1DF;
+            color: #99732B;
+            font-size: 10px;
+            font-weight: 700;
+        }
 
-.criteria-unmatched {
-    color: #B94F4A;
-    background: #FCEDEC;
-}
+        .required-parts-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin-top: 18px;
+            padding: 13px 15px;
+            background: #F1F4EC;
+            border-right: 4px solid #A5B66B;
+            border-radius: 9px;
+            color: #65736A;
+            font-size: 12px;
+            line-height: 1.9;
+        }
 
-.criteria-uncheckable {
-    color: #99732B;
-    background: #F8F1DF;
-}
+        .required-parts-note .material-symbols-outlined {
+            color: #71824C;
+            flex-shrink: 0;
+        }
 
-.criteria-expected {
-    margin-top: 10px;
-    color: #78847C;
-    font-size: 12px;
-    line-height: 1.8;
-}
+        @media (max-width: 550px) {
+            .required-parts-list {
+                grid-template-columns: 1fr;
+            }
+        }
 
-@media (max-width: 550px) {
-    .required-parts-list {
-        grid-template-columns: 1fr;
-    }
+        /* تفاصيل معايير التنسيق */
 
-    .criteria-group-top {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-/* التحقق من مكونات المشروع بواسطة Gemini */
+        .criteria-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
-.components-summary {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 18px;
-}
+        .criteria-group {
+            border: 1px solid #E8EBE5;
+            background: #FCFCFA;
+            border-radius: 11px;
+            padding: 16px;
+        }
 
-.components-summary-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding: 12px;
-    border: 1px solid #E8EBE5;
-    border-radius: 10px;
-    background: #F8FAF6;
-    color: #526158;
-    font-size: 12px;
-}
+        .criteria-group-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
 
-.components-summary-item strong {
-    font-size: 19px;
-    color: #263B32;
-}
+        .criteria-name {
+            color: #263B32;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0;
+        }
 
-.components-summary-present strong { color: #39734E; }
-.components-summary-missing strong { color: #B94F4A; }
-.components-summary-uncertain strong { color: #99732B; }
-.components-summary-optional strong { color: #69766E; }
+        .criteria-intro {
+            color: #78847C;
+            font-size: 14px;
+            line-height: 1.9;
+            margin: 0 0 18px;
+        }
 
-.project-components-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
+        .criteria-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 25px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
 
-.project-component-card {
-    padding: 16px;
-    border: 1px solid #E8EBE5;
-    border-radius: 11px;
-    background: #FCFCFA;
-}
+        .criteria-status .material-symbols-outlined {
+            font-size: 16px;
+        }
 
-.project-component-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
+        .criteria-matched {
+            color: #39734E;
+            background: #EAF3EC;
+        }
 
-.project-component-title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-width: 0;
-}
+        .criteria-unmatched {
+            color: #B94F4A;
+            background: #FCEDEC;
+        }
 
-.project-component-number {
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    border-radius: 8px;
-    background: #EDF2E8;
-    color: #315D50;
-    font-weight: 700;
-}
+        .criteria-uncheckable {
+            color: #99732B;
+            background: #F8F1DF;
+        }
 
-.project-component-name {
-    margin: 0;
-    color: #263B32;
-    font-size: 14px;
-    line-height: 1.8;
-}
+        .criteria-expected {
+            margin-top: 10px;
+            color: #78847C;
+            font-size: 12px;
+            line-height: 1.8;
+        }
 
-.component-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-    padding: 6px 10px;
-    border-radius: 25px;
-    font-size: 11px;
-    white-space: nowrap;
-}
+        @media (max-width: 550px) {
+            .criteria-group-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
 
-.component-status .material-symbols-outlined {
-    font-size: 16px;
-}
-
-.component-status-present {
-    color: #39734E;
-    background: #EAF3EC;
-}
-
-.component-status-missing {
-    color: #B94F4A;
-    background: #FCEDEC;
-}
-
-.component-status-uncertain {
-    color: #99732B;
-    background: #F8F1DF;
-}
-
-.component-status-optional {
-    color: #69766E;
-    background: #EEF0EC;
-}
-
-.project-component-requirement {
-    margin: 9px 0 0 41px;
-    color: #879087;
-    font-size: 11px;
-}
-
-.project-component-detail,
-.project-component-note {
-    margin: 12px 0 0 41px;
-    padding: 11px 13px;
-    border-radius: 8px;
-    background: #F3F5EF;
-}
-
-.project-component-detail strong,
-.project-component-note strong {
-    display: block;
-    margin-bottom: 5px;
-    color: #526B43;
-    font-size: 12px;
-}
-
-.project-component-detail p,
-.project-component-note p {
-    margin: 0;
-    color: #65736A;
-    font-size: 13px;
-    line-height: 1.9;
-    overflow-wrap: anywhere;
-}
-
-.project-component-note {
-    background: #F8F7F0;
-}
-
-@media (max-width: 700px) {
-    .components-summary {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .project-component-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .project-component-requirement,
-    .project-component-detail,
-    .project-component-note {
-        margin-right: 0;
-        margin-left: 0;
-    }
-}
+        /* الطباعة */
 
         @media print {
             .site-header,
@@ -1065,19 +988,19 @@
             }
         }
 
-/* محاذاة عناوين أقسام تقرير النتائج إلى اليمين */
-.report-section-heading {
-    justify-content: flex-start;
-    flex-direction: row;
-    direction: rtl;
-    text-align: right;
-    gap: 15px;
-}
+        /* محاذاة عناوين أقسام تقرير النتائج إلى اليمين */
 
-.report-section-heading > div:last-child {
-    text-align: right;
-}
+        .report-section-heading {
+            justify-content: flex-start;
+            flex-direction: row;
+            direction: rtl;
+            text-align: right;
+            gap: 15px;
+        }
 
+        .report-section-heading > div:last-child {
+            text-align: right;
+        }
     </style>
 </head>
 
@@ -1139,6 +1062,159 @@
     </section>
 
 
+    <!-- القائمة الإرشادية للأجزاء الأساسية لمشروع التخرج -->
+
+    <section class="report-section required-parts-section">
+
+        <div class="report-section-heading">
+
+            <div class="report-section-icon">
+                <span class="material-symbols-outlined">menu_book</span>
+            </div>
+
+            <div>
+                <span class="results-section-kicker">دليل إعداد المشروع</span>
+                <h2>الأجزاء الأساسية لمشروع التخرج</h2>
+            </div>
+
+        </div>
+
+        <p class="criteria-intro">
+            القائمة التالية توضح الأجزاء والمكونات التي ينبغي مراعاتها
+            عند إعداد مشروع التخرج، وفقًا لدليل الكلية.
+        </p>
+
+        <ol class="required-parts-list">
+
+            <li class="required-part-item">
+                <span class="required-part-number">1</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">صفحة العنوان</span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">2</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">صفحة الآية القرآنية</span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">3</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">صفحة الاعتماد من القسم</span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">4</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">الملخص باللغتين العربية والإنجليزية</span>
+                    <span class="required-part-description">
+                        يكون كل ملخص في صفحة مستقلة، ويكون ترتيبهما حسب لغة المشروع.
+                    </span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">5</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">صفحة الإهداء</span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">6</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">صفحة الشكر والتقدير</span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">7</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">قائمة المحتويات (الفهرس)</span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">8</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">قائمة الجداول</span>
+                    <span class="required-part-optional">إن وُجدت</span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">9</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">قائمة الرسومات والأشكال</span>
+                    <span class="required-part-optional">إن وُجدت</span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">10</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">قائمة المصطلحات المستعملة</span>
+                    <span class="required-part-optional">إن وُجدت</span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">11</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">قائمة الرموز</span>
+                    <span class="required-part-optional">إن وُجدت</span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">12</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">فصول المشروع</span>
+                    <span class="required-part-description">
+                        يجب أن يبدأ المشروع بفصل المقدمة.
+                    </span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">13</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">الخاتمة والاستنتاجات والتوصيات</span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">14</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">قائمة المراجع</span>
+                </div>
+            </li>
+
+            <li class="required-part-item">
+                <span class="required-part-number">15</span>
+                <div class="required-part-content">
+                    <span class="required-part-title">الملاحق</span>
+                    <span class="required-part-optional">إن وُجدت</span>
+                </div>
+            </li>
+
+        </ol>
+
+        <div class="required-parts-note">
+            <span class="material-symbols-outlined">info</span>
+            <span>
+                هذه قائمة إرشادية لمراجعة أجزاء المشروع، ولا تمثل نتيجة فحص آلي
+                أو تأكيدًا من النظام على وجود هذه الأجزاء داخل الملف.
+            </span>
+        </div>
+
+    </section>
+
+
     <!-- ملخص النتائج -->
 
     <section class="results-overview">
@@ -1159,8 +1235,6 @@
 
         <div class="summary-grid">
 
-           
-
             <div class="summary-card summary-warning">
                 <div class="summary-card-top">
                     <span class="summary-card-icon material-symbols-outlined">warning</span>
@@ -1169,7 +1243,6 @@
                 <p class="summary-number number-warning" id="warning-count">0</p>
                 <span class="summary-card-description">نقاط تحتاج إلى مراجعة</span>
             </div>
-
 
         </div>
 
@@ -1260,86 +1333,43 @@
         </p>
 
     </section>
-<!-- الأجزاء الأساسية لمشروع التخرج - قائمة إرشادية -->
-<!-- التحقق من مكونات المشروع بواسطة Gemini -->
 
-<section class="report-section components-report-section">
 
-    <div class="report-section-heading">
+    <!-- تفاصيل معايير التنسيق -->
 
-        <div class="report-section-icon">
-            <span class="material-symbols-outlined">fact_check</span>
+    <section class="report-section">
+
+        <div class="report-section-heading">
+
+            <div class="report-section-icon">
+                <span class="material-symbols-outlined">rule</span>
+            </div>
+
+            <div>
+                <span class="results-section-kicker">تفاصيل معايير التدقيق</span>
+                <h2>حالة كل معيار من معايير التنسيق</h2>
+            </div>
+
         </div>
 
-        <div>
-            <span class="results-section-kicker">
-                التحقق الذكي من متطلبات الدليل
-            </span>
+        <p class="criteria-intro">
+            يعرض هذا القسم القواعد الفعلية التي تم تطبيقها على الملف،
+            مع توضيح نتيجة فحص كل قاعدة.
+        </p>
 
-            <h2>التحقق من مكونات المشروع بواسطة Gemini</h2>
+        <div id="criteria-list" class="criteria-list">
+
+            <div class="empty-results">
+                <span class="material-symbols-outlined">pending_actions</span>
+                <h3>جارٍ تحميل معايير التنسيق</h3>
+                <p>ستظهر تفاصيل المعايير وحالة كل منها هنا.</p>
+            </div>
+
         </div>
 
-    </div>
+    </section>
 
-    <p class="criteria-intro">
-        يعرض هذا القسم نتيجة فحص Gemini للمكونات الخمسة عشر الواردة
-        في دليل الكلية. وتُعرض حالة كل مكوّن بصورة مستقلة عن معايير
-        التنسيق والملاحظات الأخرى. أما المكونات الاختيارية فلا يُعد
-        غيابها مخالفة.
-    </p>
 
-    <div id="components-analysis-content">
-
-        <div class="empty-results">
-            <span class="material-symbols-outlined">
-                pending_actions
-            </span>
-
-            <h3>جارٍ تحميل نتيجة التحقق من المكونات</h3>
-
-            <p>
-                ستظهر حالة كل مكوّن والدليل المرتبط به هنا.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- تفاصيل معايير التنسيق -->
-<!-- تفاصيل معايير التنسيق -->
-
-<section class="report-section">
-
-    <div class="report-section-heading">
-
-        <div class="report-section-icon">
-            <span class="material-symbols-outlined">rule</span>
-        </div>
-
-        <div>
-            <span class="results-section-kicker">تفاصيل معايير التدقيق</span>
-            <h2>حالة كل معيار من معايير التنسيق</h2>
-        </div>
-
-    </div>
-
-    <p class="criteria-intro">
-        يعرض هذا القسم القواعد الفعلية التي تم تطبيقها على الملف،
-        مع توضيح نتيجة فحص كل قاعدة.
-    </p>
-
-    <div id="criteria-list" class="criteria-list">
-
-        <div class="empty-results">
-            <span class="material-symbols-outlined">pending_actions</span>
-            <h3>جارٍ تحميل معايير التنسيق</h3>
-            <p>ستظهر تفاصيل المعايير وحالة كل منها هنا.</p>
-        </div>
-
-    </div>
-
-</section>
     <!-- معلومات الملف -->
 
     <section class="report-section">
