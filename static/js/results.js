@@ -1,4 +1,3 @@
-
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
@@ -19,7 +18,7 @@ function el(tag, className, text) {
     return node;
 }
 
-function showEmpty(container, title, description) { {
+function showEmpty(container, title, description) {
     if (!container) return;
 
     container.replaceChildren();
@@ -227,7 +226,6 @@ function renderFindings(results) {
         }
 
         const values = el("div", "finding-values");
-        const values = el("div", "finding-values");
 
         if (
             item.page !== undefined &&
@@ -276,38 +274,6 @@ function renderFindings(results) {
             card.appendChild(values);
         }
 
-        if (
-            item.expected !== undefined &&
-            item.expected !== null
-        ) {
-            const value = el("div", "finding-value-item");
-
-            value.append(
-                el("span", "", "القيمة المطلوبة"),
-                el("strong", "", item.expected)
-            );
-
-            values.appendChild(value);
-        }
-
-        if (
-            item.actual !== undefined &&
-            item.actual !== null
-        ) {
-            const value = el("div", "finding-value-item");
-
-            value.append(
-                el("span", "", "القيمة الفعلية"),
-                el("strong", "", item.actual)
-            );
-
-            values.appendChild(value);
-        }
-
-        if (values.children.length) {
-            card.appendChild(values);
-        }
-
         if (item.suggestion) {
             const suggestion = el("div", "finding-suggestion");
 
@@ -319,7 +285,6 @@ function renderFindings(results) {
             card.appendChild(suggestion);
         }
 
-        
         container.appendChild(card);
     });
 }
@@ -327,12 +292,12 @@ function renderFindings(results) {
 // ============================================================
 // عرض التحليل الأكاديمي واللغوي بواسطة Gemini
 // ============================================================
+
 function cleanAIAnalysis(analysis) {
     if (!analysis) return "";
 
     let text = String(analysis).replace(/\r\n/g, "\n");
 
-    // حذف الأقسام التي لا تحتوي على ملاحظات
     const emptySections = [
         /(?:^|\n)أخطاء علامات الترقيم والمسافات:\s*\n\s*لم تُسجل ملاحظات في هذا القسم\.?/g,
         /(?:^|\n)ملاحظات المصطلحات وتوحيد كتابتها:\s*\n\s*لم تُسجل ملاحظات على المصطلحات\.?/g,
@@ -343,7 +308,6 @@ function cleanAIAnalysis(analysis) {
         text = text.replace(pattern, "");
     });
 
-    // تقسيم النتائج إلى ملاحظات منفصلة
     const lines = text.split("\n");
     const blocks = [];
     let currentBlock = [];
@@ -366,12 +330,11 @@ function cleanAIAnalysis(analysis) {
         blocks.push(currentBlock);
     }
 
-    // حذف التصحيحات التي تطابق النص الأصلي
     const filteredBlocks = blocks.filter(block => {
         const blockText = block.join("\n");
 
         const originalMatch = blockText.match(
-            /النص الأصلي\s*:\s*([\s\S]*?)(?=\n\s*التصحيح المقترح\s*:)/ 
+            /النص الأصلي\s*:\s*([\s\S]*?)(?=\n\s*التصحيح المقترح\s*:)/
         );
 
         const correctionMatch = blockText.match(
@@ -398,7 +361,6 @@ function cleanAIAnalysis(analysis) {
         .trim();
 }
 
-
 function renderAI(analysis, error) {
     const container = $("ai-analysis-content");
 
@@ -415,7 +377,6 @@ function renderAI(analysis, error) {
         return;
     }
 
-    // تنظيف الأقسام الفارغة والتصحيحات المتطابقة
     const cleanedAnalysis = cleanAIAnalysis(analysis);
 
     if (!cleanedAnalysis) {
@@ -443,7 +404,6 @@ function renderAI(analysis, error) {
     lines.forEach(line => {
         const trimmed = line.trim();
 
-        // بداية ملاحظة جديدة
         if (/^-\s*(النص الأصلي|الصياغة الأصلية)\s*:/.test(trimmed)) {
             addBlock();
 
@@ -463,7 +423,6 @@ function renderAI(analysis, error) {
             return;
         }
 
-        // عرض التصحيح المقترح
         if (/^(التصحيح المقترح|التعديل المقترح|الصياغة المقترحة)\s*:/.test(trimmed)) {
             currentBlock.appendChild(
                 el("p", "ai-correction-text", trimmed)
@@ -471,7 +430,6 @@ function renderAI(analysis, error) {
             return;
         }
 
-        // عرض السبب
         if (/^السبب\s*:/.test(trimmed)) {
             currentBlock.appendChild(
                 el("p", "ai-reason-text", trimmed)
@@ -491,6 +449,7 @@ function renderAI(analysis, error) {
     card.appendChild(result);
     container.appendChild(card);
 }
+
 // ============================================================
 // التحقق من مكونات المشروع بواسطة Gemini
 // ============================================================
@@ -505,8 +464,6 @@ function normalizeComponentStatus(component) {
 
     let status = component.status;
 
-    // إذا كان المكون اختياريًا ولم يجده Gemini،
-    // فلا يُعتبر ذلك مخالفة.
     if (
         component.required === false &&
         status === "غير موجود"
@@ -514,7 +471,6 @@ function normalizeComponentStatus(component) {
         status = "غير مطلوب";
     }
 
-    // أي حالة غير معروفة تعرض باعتبارها غير مؤكدة.
     if (!validStatuses.includes(status)) {
         status = "غير مؤكد";
     }
@@ -587,10 +543,6 @@ function renderProjectComponents(analysis, error) {
         }
     };
 
-    // --------------------------------------------------------
-    // حساب أعداد حالات المكونات
-    // --------------------------------------------------------
-
     const summary = el("div", "components-summary");
 
     const counts = {
@@ -627,10 +579,6 @@ function renderProjectComponents(analysis, error) {
     });
 
     container.appendChild(summary);
-
-    // --------------------------------------------------------
-    // عرض تفاصيل المكونات
-    // --------------------------------------------------------
 
     const list = el("div", "project-components-list");
 
@@ -685,7 +633,6 @@ function renderProjectComponents(analysis, error) {
         heading.append(titleWrap, statusBadge);
         card.appendChild(heading);
 
-        // نوع المكون: مطلوب أو اختياري
         const requirement =
             component.required === false
                 ? "مكوّن اختياري"
@@ -698,6 +645,7 @@ function renderProjectComponents(analysis, error) {
                 requirement
             )
         );
+
         if (
             component.page !== undefined &&
             component.page !== null &&
@@ -713,7 +661,6 @@ function renderProjectComponents(analysis, error) {
             card.appendChild(pageInfo);
         }
 
-        // الدليل الذي استند إليه Gemini
         if (component.evidence) {
             const evidence = el(
                 "div",
@@ -728,7 +675,6 @@ function renderProjectComponents(analysis, error) {
             card.appendChild(evidence);
         }
 
-        // ملاحظة Gemini
         if (component.note) {
             const note = el(
                 "div",
@@ -754,7 +700,6 @@ function renderProjectComponents(analysis, error) {
 // ============================================================
 
 function renderAudit(data) {
-    // تحديث حالة التدقيق
     const auditStatus = $("audit-status");
 
     if (auditStatus) {
@@ -801,12 +746,10 @@ function renderAudit(data) {
         ["warning", "review"].includes(item.status)
     ).length;
 
-    // تحديث عدد الملاحظات والتحذيرات فقط
     if ($("warning-count")) {
         $("warning-count").textContent = warnings;
     }
 
-    // عدد نتائج التدقيق
     if ($("file-results-count")) {
         $("file-results-count").textContent = results.length;
     }
@@ -823,7 +766,6 @@ function renderAudit(data) {
 
     const compliance = data.compliance || {};
 
-    // نسبة الالتزام
     if (
         compliance.percentage !== undefined &&
         compliance.percentage !== null
@@ -859,7 +801,6 @@ function renderAudit(data) {
         }
     }
 
-    // أعداد معايير التنسيق
     const values = {
         "matched-count": compliance.matched,
         "unmatched-count": compliance.not_matched,
@@ -874,26 +815,19 @@ function renderAudit(data) {
         }
     });
 
-    // عرض أسماء معايير التنسيق وحالة كل معيار
     renderCriteria(compliance);
-
-    // عرض نتائج التدقيق
     renderFindings(results);
 
-    // عرض تحليل Gemini للمحتوى الأكاديمي واللغوي
-// فحص البيانات المحفوظة لتحليل Gemini
-console.log(
-    "CONTENT ANALYSIS FROM FIRESTORE:",
-     data.contentAnalysis
-);
+    console.log(
+        "CONTENT ANALYSIS FROM FIRESTORE:",
+        data.contentAnalysis
+    );
 
-// عرض تحليل Gemini
-renderAI(
-    data.contentAnalysis,
-    data.contentAnalysisError
-);
+    renderAI(
+        data.contentAnalysis,
+        data.contentAnalysisError
+    );
 
-    // عرض التحقق المستقل من مكونات المشروع بواسطة Gemini
     renderProjectComponents(
         data.componentsAnalysis,
         data.componentsAnalysisError
