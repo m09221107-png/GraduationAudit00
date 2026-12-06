@@ -19,7 +19,7 @@ function el(tag, className, text) {
     return node;
 }
 
-function showEmpty(container, title, description) {
+function showEmpty(contner, title, description) {
     if (!container) return;
 
     container.replaceChildren();
@@ -33,69 +33,6 @@ function showEmpty(container, title, description) {
     );
 
     container.appendChild(box);
-}
-
-function formatPageLabel(item) {
-    if (!item || typeof item !== "object") return null;
-
-    if (typeof item.pageLabel === "string" && item.pageLabel.trim()) {
-        return item.pageLabel.trim();
-    }
-
-    const rawPages = item.pages ?? item.pageNumbers ?? item.page_numbers;
-    if (Array.isArray(rawPages) && rawPages.length > 0) {
-        const uniquePages = [...new Set(
-            rawPages
-                .map(p => String(p ?? "").trim())
-                .filter(p => p && p !== "0")
-        )];
-
-        if (uniquePages.length === 1) {
-            return `صفحة ${uniquePages[0]}`;
-        }
-
-        if (uniquePages.length > 1) {
-            const maxVisible = 4;
-            const visible = uniquePages.slice(0, maxVisible).join("، ");
-            const extra = uniquePages.length > maxVisible
-                ? ` (+${uniquePages.length - maxVisible})`
-                : "";
-            return `الصفحات ${visible}${extra}`;
-        }
-    }
-
-    const rawPage = item.pageNumber ?? item.page_number ?? item.page;
-    if (rawPage === undefined || rawPage === null) return null;
-
-    const text = String(rawPage).trim();
-    if (!text || text === "0") return null;
-
-    const baseLabel = /^(صفحة|الصفحة|الصفحات|ص\.?\s)/.test(text)
-        ? text
-        : `صفحة ${text}`;
-
-    const isEstimated =
-        item.pageEstimated === true ||
-        item.page_estimated === true;
-
-    return isEstimated ? `${baseLabel} (تقريبي)` : baseLabel;
-}
-
-function createPageBadge(item, extraClass = "") {
-    const label = formatPageLabel(item);
-    if (!label) return null;
-
-    const badge = el(
-        "span",
-        `page-badge${extraClass ? ` ${extraClass}` : ""}`
-    );
-
-    badge.append(
-        el("span", "material-symbols-outlined", "description"),
-        document.createTextNode(label)
-    );
-
-    return badge;
 }
 
 // ============================================================
@@ -244,14 +181,8 @@ function renderFindings(results) {
             )
         );
 
-        const badgesWrap = el("div", "finding-badges");
-        const pageBadge = createPageBadge(item);
-
-        if (pageBadge) {
-            badgesWrap.appendChild(pageBadge);
-        }
-
-        badgesWrap.appendChild(
+        top.append(
+            titleWrap,
             el(
                 "span",
                 `status-label ${
@@ -268,8 +199,6 @@ function renderFindings(results) {
                         : "ملاحظة"
             )
         );
-
-        top.append(titleWrap, badgesWrap);
 
         card.appendChild(top);
 
@@ -394,11 +323,11 @@ function cleanAIAnalysis(analysis) {
         const blockText = block.join("\n");
 
         const originalMatch = blockText.match(
-            /(?:النص الأصلي|الصياغة الأصلية)\s*:\s*([\s\S]*?)(?=\n\s*(?:التصحيح المقترح|التعديل المقترح|الصياغة المقترحة|رقم الصفحة|الصفحة)\s*:)/
+            /النص الأصلي\s*:\s*([\s\S]*?)(?=\n\s*التصحيح المقترح\s*:)/ 
         );
 
         const correctionMatch = blockText.match(
-            /(?:التصحيح المقترح|التعديل المقترح|الصياغة المقترحة)\s*:\s*([\s\S]*?)(?=\n\s*(?:السبب|رقم الصفحة|الصفحة)\s*:|$)/
+            /التصحيح المقترح\s*:\s*([\s\S]*?)(?=\n\s*السبب\s*:|$)/
         );
 
         if (!originalMatch || !correctionMatch) {
@@ -483,18 +412,6 @@ function renderAI(analysis, error) {
             result.appendChild(
                 el("div", "ai-section-line", line)
             );
-            return;
-        }
-        // عرض شارة رقم الصفحة أعلى بطاقة الملاحظة إن وُجد
-        if (/^(?:-\s*)?(?:رقم الصفحة|الصفحة)\s*:/.test(trimmed)) {
-            const pageValue = trimmed
-                .replace(/^(?:-\s*)?(?:رقم الصفحة|الصفحة)\s*:\s*/, "")
-                .trim();
-
-            const pageBadge = createPageBadge({ page: pageValue }, "ai-page-badge");
-            if (pageBadge) {
-                currentBlock.prepend(pageBadge);
-            }
             return;
         }
 
@@ -717,15 +634,7 @@ function renderProjectComponents(analysis, error) {
             document.createTextNode(config.label)
         );
 
-        const badgesWrap = el("div", "component-badges");
-        const pageBadge = createPageBadge(component);
-
-        if (pageBadge) {
-            badgesWrap.appendChild(pageBadge);
-        }
-
-        badgesWrap.appendChild(statusBadge);
-        heading.append(titleWrap, badgesWrap);
+        heading.append(titleWrap, statusBadge);
         card.appendChild(heading);
 
         // نوع المكون: مطلوب أو اختياري
