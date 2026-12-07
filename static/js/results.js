@@ -19,7 +19,7 @@ function el(tag, className, text) {
     return node;
 }
 
-function showEmpty(container, title, description) {
+function showEmpty(contner, title, description) {
     if (!container) return;
 
     container.replaceChildren();
@@ -34,62 +34,6 @@ function showEmpty(container, title, description) {
 
     container.appendChild(box);
 }
-
-function appendHighlightedText(container, paragraphText, offendingParts) {
-    if (!paragraphText) return;
-
-    const parts = [...new Set(
-        (Array.isArray(offendingParts) ? offendingParts : [])
-            .filter(part => typeof part === "string" && part.trim())
-    )].sort((a, b) => b.length - a.length);
-
-    if (!parts.length) {
-        container.textContent = paragraphText;
-        return;
-    }
-
-    let position = 0;
-
-    while (position < paragraphText.length) {
-        let matchIndex = -1;
-        let matchedPart = "";
-
-        for (const part of parts) {
-            const index = paragraphText.indexOf(part, position);
-
-            if (
-                index !== -1 &&
-                (matchIndex === -1 || index < matchIndex)
-            ) {
-                matchIndex = index;
-                matchedPart = part;
-            }
-        }
-
-        if (matchIndex === -1) {
-            container.appendChild(
-                document.createTextNode(
-                    paragraphText.slice(position)
-                )
-            );
-            break;
-        }
-
-        if (matchIndex > position) {
-            container.appendChild(
-                document.createTextNode(
-                    paragraphText.slice(position, matchIndex)
-                )
-            );
-        }
-
-        const mark = el("mark", "finding-highlight", matchedPart);
-        container.appendChild(mark);
-
-        position = matchIndex + matchedPart.length;
-    }
-}
-
 
 // ============================================================
 // عرض معايير التنسيق
@@ -264,48 +208,25 @@ function renderFindings(results) {
             );
         }
 
-        
-const paragraphText = item.paragraphText || item.offendingText;
+        const paragraphText =
+            item.paragraphText || item.offendingText;
 
-if (paragraphText) {
-    const wrap = el("div", "finding-text-wrap");
-    const findingText = el("div", "finding-text");
+        if (paragraphText) {
+            const wrap = el("div", "finding-text-wrap");
 
-    appendHighlightedText(
-        findingText,
-        paragraphText,
-        item.offendingParts ||
-            (item.offendingText ? [item.offendingText] : [])
-    );
-
-    wrap.append(
-        el(
-            "span",
-            "finding-text-label",
-            "النص المرتبط بالملاحظة"
-        ),
-        findingText
-    );
-
-    card.appendChild(wrap);
-}
-
-        const values = el("div", "finding-values");
-
-        if (
-            item.page !== undefined &&
-            item.page !== null &&
-            item.page !== ""
-        ) {
-            const pageValue = el("div", "finding-value-item");
-
-            pageValue.append(
-                el("span", "", "الصفحة"),
-                el("strong", "", item.page)
+            wrap.append(
+                el(
+                    "span",
+                    "finding-text-label",
+                    "النص المرتبط بالملاحظة"
+                ),
+                el("div", "finding-text", paragraphText)
             );
 
-            values.appendChild(pageValue);
+            card.appendChild(wrap);
         }
+
+        const values = el("div", "finding-values");
 
         if (
             item.expected !== undefined &&
@@ -350,6 +271,7 @@ if (paragraphText) {
             card.appendChild(suggestion);
         }
 
+        
         container.appendChild(card);
     });
 }
@@ -357,12 +279,12 @@ if (paragraphText) {
 // ============================================================
 // عرض التحليل الأكاديمي واللغوي بواسطة Gemini
 // ============================================================
-
 function cleanAIAnalysis(analysis) {
     if (!analysis) return "";
 
     let text = String(analysis).replace(/\r\n/g, "\n");
 
+    // حذف الأقسام التي لا تحتوي على ملاحظات
     const emptySections = [
         /(?:^|\n)أخطاء علامات الترقيم والمسافات:\s*\n\s*لم تُسجل ملاحظات في هذا القسم\.?/g,
         /(?:^|\n)ملاحظات المصطلحات وتوحيد كتابتها:\s*\n\s*لم تُسجل ملاحظات على المصطلحات\.?/g,
@@ -373,6 +295,7 @@ function cleanAIAnalysis(analysis) {
         text = text.replace(pattern, "");
     });
 
+    // تقسيم النتائج إلى ملاحظات منفصلة
     const lines = text.split("\n");
     const blocks = [];
     let currentBlock = [];
@@ -395,11 +318,12 @@ function cleanAIAnalysis(analysis) {
         blocks.push(currentBlock);
     }
 
+    // حذف التصحيحات التي تطابق النص الأصلي
     const filteredBlocks = blocks.filter(block => {
         const blockText = block.join("\n");
 
         const originalMatch = blockText.match(
-            /النص الأصلي\s*:\s*([\s\S]*?)(?=\n\s*التصحيح المقترح\s*:)/
+            /النص الأصلي\s*:\s*([\s\S]*?)(?=\n\s*التصحيح المقترح\s*:)/ 
         );
 
         const correctionMatch = blockText.match(
@@ -426,6 +350,7 @@ function cleanAIAnalysis(analysis) {
         .trim();
 }
 
+
 function renderAI(analysis, error) {
     const container = $("ai-analysis-content");
 
@@ -442,6 +367,7 @@ function renderAI(analysis, error) {
         return;
     }
 
+    // تنظيف الأقسام الفارغة والتصحيحات المتطابقة
     const cleanedAnalysis = cleanAIAnalysis(analysis);
 
     if (!cleanedAnalysis) {
@@ -469,6 +395,7 @@ function renderAI(analysis, error) {
     lines.forEach(line => {
         const trimmed = line.trim();
 
+        // بداية ملاحظة جديدة
         if (/^-\s*(النص الأصلي|الصياغة الأصلية)\s*:/.test(trimmed)) {
             addBlock();
 
@@ -488,6 +415,7 @@ function renderAI(analysis, error) {
             return;
         }
 
+        // عرض التصحيح المقترح
         if (/^(التصحيح المقترح|التعديل المقترح|الصياغة المقترحة)\s*:/.test(trimmed)) {
             currentBlock.appendChild(
                 el("p", "ai-correction-text", trimmed)
@@ -495,6 +423,7 @@ function renderAI(analysis, error) {
             return;
         }
 
+        // عرض السبب
         if (/^السبب\s*:/.test(trimmed)) {
             currentBlock.appendChild(
                 el("p", "ai-reason-text", trimmed)
@@ -514,12 +443,256 @@ function renderAI(analysis, error) {
     card.appendChild(result);
     container.appendChild(card);
 }
+// ============================================================
+// التحقق من مكونات المشروع بواسطة Gemini
+// ============================================================
+
+function normalizeComponentStatus(component) {
+    const validStatuses = [
+        "موجود",
+        "غير موجود",
+        "غير مؤكد",
+        "غير مطلوب"
+    ];
+
+    let status = component.status;
+
+    // إذا كان المكون اختياريًا ولم يجده Gemini،
+    // فلا يُعتبر ذلك مخالفة.
+    if (
+        component.required === false &&
+        status === "غير موجود"
+    ) {
+        status = "غير مطلوب";
+    }
+
+    // أي حالة غير معروفة تعرض باعتبارها غير مؤكدة.
+    if (!validStatuses.includes(status)) {
+        status = "غير مؤكد";
+    }
+
+    return status;
+}
+
+function renderProjectComponents(analysis, error) {
+    const container = $("components-analysis-content");
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    if (
+        !analysis ||
+        analysis.success !== true ||
+        !Array.isArray(analysis.components)
+    ) {
+        showEmpty(
+            container,
+            "تعذر التحقق من مكونات المشروع",
+            error ||
+            analysis?.message ||
+            "لم تتوفر نتيجة فحص مكونات المشروع بواسطة Gemini."
+        );
+
+        return;
+    }
+
+    const components = analysis.components.filter(
+        component =>
+            component &&
+            typeof component === "object"
+    );
+
+    if (components.length === 0) {
+        showEmpty(
+            container,
+            "لا توجد تفاصيل للمكونات",
+            "لم يُرجع Gemini تفاصيل مكونات المشروع."
+        );
+
+        return;
+    }
+
+    const statusConfig = {
+        "موجود": {
+            label: "موجود",
+            className: "component-status-present",
+            icon: "check_circle"
+        },
+
+        "غير موجود": {
+            label: "غير موجود",
+            className: "component-status-missing",
+            icon: "cancel"
+        },
+
+        "غير مؤكد": {
+            label: "غير مؤكد",
+            className: "component-status-uncertain",
+            icon: "help"
+        },
+
+        "غير مطلوب": {
+            label: "غير مطلوب",
+            className: "component-status-optional",
+            icon: "remove_circle"
+        }
+    };
+
+    // --------------------------------------------------------
+    // حساب أعداد حالات المكونات
+    // --------------------------------------------------------
+
+    const summary = el("div", "components-summary");
+
+    const counts = {
+        "موجود": 0,
+        "غير موجود": 0,
+        "غير مؤكد": 0,
+        "غير مطلوب": 0
+    };
+
+    components.forEach(component => {
+        const status = normalizeComponentStatus(component);
+        counts[status]++;
+    });
+
+    const summaryItems = [
+        ["موجود", "components-summary-present"],
+        ["غير موجود", "components-summary-missing"],
+        ["غير مؤكد", "components-summary-uncertain"],
+        ["غير مطلوب", "components-summary-optional"]
+    ];
+
+    summaryItems.forEach(([status, className]) => {
+        const item = el(
+            "div",
+            `components-summary-item ${className}`
+        );
+
+        item.append(
+            el("span", "", status),
+            el("strong", "", counts[status])
+        );
+
+        summary.appendChild(item);
+    });
+
+    container.appendChild(summary);
+
+    // --------------------------------------------------------
+    // عرض تفاصيل المكونات
+    // --------------------------------------------------------
+
+    const list = el("div", "project-components-list");
+
+    components.forEach((component, index) => {
+        const status = normalizeComponentStatus(component);
+        const config = statusConfig[status];
+
+        const card = el(
+            "article",
+            "project-component-card"
+        );
+
+        const heading = el(
+            "div",
+            "project-component-heading"
+        );
+
+        const titleWrap = el(
+            "div",
+            "project-component-title-wrap"
+        );
+
+        titleWrap.append(
+            el(
+                "span",
+                "project-component-number",
+                index + 1
+            ),
+
+            el(
+                "h3",
+                "project-component-name",
+                component.name || "مكوّن بدون اسم"
+            )
+        );
+
+        const statusBadge = el(
+            "span",
+            `component-status ${config.className}`
+        );
+
+        statusBadge.append(
+            el(
+                "span",
+                "material-symbols-outlined",
+                config.icon
+            ),
+
+            document.createTextNode(config.label)
+        );
+
+        heading.append(titleWrap, statusBadge);
+        card.appendChild(heading);
+
+        // نوع المكون: مطلوب أو اختياري
+        const requirement =
+            component.required === false
+                ? "مكوّن اختياري"
+                : "مكوّن مطلوب";
+
+        card.appendChild(
+            el(
+                "div",
+                "project-component-requirement",
+                requirement
+            )
+        );
+
+        // الدليل الذي استند إليه Gemini
+        if (component.evidence) {
+            const evidence = el(
+                "div",
+                "project-component-detail"
+            );
+
+            evidence.append(
+                el("strong", "", "الدليل"),
+                el("p", "", component.evidence)
+            );
+
+            card.appendChild(evidence);
+        }
+
+        // ملاحظة Gemini
+        if (component.note) {
+            const note = el(
+                "div",
+                "project-component-note"
+            );
+
+            note.append(
+                el("strong", "", "ملاحظة Gemini"),
+                el("p", "", component.note)
+            );
+
+            card.appendChild(note);
+        }
+
+        list.appendChild(card);
+    });
+
+    container.appendChild(list);
+}
 
 // ============================================================
 // عرض تقرير التدقيق بالكامل
 // ============================================================
 
 function renderAudit(data) {
+    // تحديث حالة التدقيق
     const auditStatus = $("audit-status");
 
     if (auditStatus) {
@@ -556,7 +729,8 @@ function renderAudit(data) {
             item &&
             item.check !== "page_count" &&
             item.checkType !== "page_count" &&
-            item.type !== "عدد صفحات المشروع"
+            item.type !== "عدد صفحات المشروع" &&
+            item.check !== "project_structure"
         )
         : [];
 
@@ -565,10 +739,12 @@ function renderAudit(data) {
         ["warning", "review"].includes(item.status)
     ).length;
 
+    // تحديث عدد الملاحظات والتحذيرات فقط
     if ($("warning-count")) {
         $("warning-count").textContent = warnings;
     }
 
+    // عدد نتائج التدقيق
     if ($("file-results-count")) {
         $("file-results-count").textContent = results.length;
     }
@@ -585,6 +761,7 @@ function renderAudit(data) {
 
     const compliance = data.compliance || {};
 
+    // نسبة الالتزام
     if (
         compliance.percentage !== undefined &&
         compliance.percentage !== null
@@ -620,6 +797,7 @@ function renderAudit(data) {
         }
     }
 
+    // أعداد معايير التنسيق
     const values = {
         "matched-count": compliance.matched,
         "unmatched-count": compliance.not_matched,
@@ -634,17 +812,29 @@ function renderAudit(data) {
         }
     });
 
+    // عرض أسماء معايير التنسيق وحالة كل معيار
     renderCriteria(compliance);
+
+    // عرض نتائج التدقيق
     renderFindings(results);
 
-    console.log(
-        "CONTENT ANALYSIS FROM FIRESTORE:",
-        data.contentAnalysis
-    );
+    // عرض تحليل Gemini للمحتوى الأكاديمي واللغوي
+// فحص البيانات المحفوظة لتحليل Gemini
+console.log(
+    "CONTENT ANALYSIS FROM FIRESTORE:",
+     data.contentAnalysis
+);
 
-    renderAI(
-        data.contentAnalysis,
-        data.contentAnalysisError
+// عرض تحليل Gemini
+renderAI(
+    data.contentAnalysis,
+    data.contentAnalysisError
+);
+
+    // عرض التحقق المستقل من مكونات المشروع بواسطة Gemini
+    renderProjectComponents(
+        data.componentsAnalysis,
+        data.componentsAnalysisError
     );
 }
 
@@ -657,6 +847,7 @@ function showPageError(message) {
     renderAI(null, message);
 
     renderCriteria({});
+    renderProjectComponents(null, message);
 
     if ($("filename")) {
         $("filename").textContent =
