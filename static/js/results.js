@@ -35,6 +35,62 @@ function showEmpty(container, title, description) {
     container.appendChild(box);
 }
 
+function appendHighlightedText(container, paragraphText, offendingParts) {
+    if (!paragraphText) return;
+
+    const parts = [...new Set(
+        (Array.isArray(offendingParts) ? offendingParts : [])
+            .filter(part => typeof part === "string" && part.trim())
+    )].sort((a, b) => b.length - a.length);
+
+    if (!parts.length) {
+        container.textContent = paragraphText;
+        return;
+    }
+
+    let position = 0;
+
+    while (position < paragraphText.length) {
+        let matchIndex = -1;
+        let matchedPart = "";
+
+        for (const part of parts) {
+            const index = paragraphText.indexOf(part, position);
+
+            if (
+                index !== -1 &&
+                (matchIndex === -1 || index < matchIndex)
+            ) {
+                matchIndex = index;
+                matchedPart = part;
+            }
+        }
+
+        if (matchIndex === -1) {
+            container.appendChild(
+                document.createTextNode(
+                    paragraphText.slice(position)
+                )
+            );
+            break;
+        }
+
+        if (matchIndex > position) {
+            container.appendChild(
+                document.createTextNode(
+                    paragraphText.slice(position, matchIndex)
+                )
+            );
+        }
+
+        const mark = el("mark", "finding-highlight", matchedPart);
+        container.appendChild(mark);
+
+        position = matchIndex + matchedPart.length;
+    }
+}
+
+
 // ============================================================
 // عرض معايير التنسيق
 // ============================================================
@@ -208,23 +264,31 @@ function renderFindings(results) {
             );
         }
 
-        const paragraphText =
-            item.offendingText || item.paragraphText;
+        
+const paragraphText = item.paragraphText || item.offendingText;
 
-        if (paragraphText) {
-            const wrap = el("div", "finding-text-wrap");
+if (paragraphText) {
+    const wrap = el("div", "finding-text-wrap");
+    const findingText = el("div", "finding-text");
 
-            wrap.append(
-                el(
-                    "span",
-                    "finding-text-label",
-                    "النص المرتبط بالملاحظة"
-                ),
-                el("div", "finding-text", paragraphText)
-            );
+    appendHighlightedText(
+        findingText,
+        paragraphText,
+        item.offendingParts ||
+            (item.offendingText ? [item.offendingText] : [])
+    );
 
-            card.appendChild(wrap);
-        }
+    wrap.append(
+        el(
+            "span",
+            "finding-text-label",
+            "النص المرتبط بالملاحظة"
+        ),
+        findingText
+    );
+
+    card.appendChild(wrap);
+}
 
         const values = el("div", "finding-values");
 
