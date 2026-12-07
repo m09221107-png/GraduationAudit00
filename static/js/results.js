@@ -210,23 +210,66 @@ function renderFindings(results) {
             );
         }
 
-        const paragraphText =
-            item.paragraphText || item.offendingText;
+        
+// الفقرة والكلمة المرتبطة بالملاحظة
+const paragraphText = item.paragraphText || "";
+const offendingText =
+    item.offendingText ||
+    (Array.isArray(item.offendingParts)
+        ? item.offendingParts.join(" ")
+        : "");
 
-        if (paragraphText) {
-            const wrap = el("div", "finding-text-wrap");
+if (paragraphText) {
+    const wrap = el("div", "finding-text-wrap");
 
-            wrap.append(
-                el(
-                    "span",
-                    "finding-text-label",
-                    "النص المرتبط بالملاحظة"
-                ),
-                el("div", "finding-text", paragraphText)
+    wrap.appendChild(
+        el("span", "finding-text-label", "الفقرة المرتبطة بالملاحظة")
+    );
+
+    const paragraphBox = el("div", "finding-text");
+
+    if (offendingText) {
+        const index = paragraphText.indexOf(offendingText);
+
+        if (index !== -1) {
+            paragraphBox.append(
+                document.createTextNode(
+                    paragraphText.slice(0, index)
+                )
             );
 
-            card.appendChild(wrap);
+            const highlighted = el(
+                "mark",
+                "finding-highlight",
+                offendingText
+            );
+
+            paragraphBox.appendChild(highlighted);
+
+            paragraphBox.append(
+                document.createTextNode(
+                    paragraphText.slice(index + offendingText.length)
+                )
+            );
+        } else {
+            paragraphBox.textContent = paragraphText;
         }
+    } else {
+        paragraphBox.textContent = paragraphText;
+    }
+
+    wrap.appendChild(paragraphBox);
+
+    if (offendingText) {
+        wrap.append(
+            el("span", "finding-text-label", "الكلمة أو العبارة التي تحتاج إلى مراجعة"),
+            el("div", "finding-offending-text", offendingText)
+        );
+    }
+
+    card.appendChild(wrap);
+}
+
 
         const values = el("div", "finding-values");
 
