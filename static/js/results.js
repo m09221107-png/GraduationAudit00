@@ -356,21 +356,7 @@ function renderFindings(results) {
                 const paragraphBox = el("div", "finding-text");
 
                 // تباعد الأسطر مخالفة على مستوى الفقرة كاملة
-                if (checkType === "line_spacing") {
-                    paragraphBox.appendChild(
-                        el(
-                            "mark",
-                            "finding-highlight",
-                            paragraphText
-                        )
-                    );
-                } else {
-                    highlightOffendingText(
-                        paragraphBox,
-                        paragraphText,
-                        offendingParts
-                    );
-                }
+                paragraphBox.textContent = paragraphText;
 
                 wrap.appendChild(paragraphBox);
 
