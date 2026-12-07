@@ -19,7 +19,8 @@ function el(tag, className, text) {
     return node;
 }
 
-function showEmpty(contner, title, description) {
+
+function showEmpty(container, title, description) {
     if (!container) return;
 
     container.replaceChildren();
@@ -34,6 +35,7 @@ function showEmpty(contner, title, description) {
 
     container.appendChild(box);
 }
+
 
 // ============================================================
 // عرض معايير التنسيق
