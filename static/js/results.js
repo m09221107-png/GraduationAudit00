@@ -209,7 +209,7 @@ function renderFindings(results) {
         }
 
         const paragraphText =
-            item.paragraphText || item.offendingText;
+            item.offendingText || item.paragraphText;
 
         if (paragraphText) {
             const wrap = el("div", "finding-text-wrap");
