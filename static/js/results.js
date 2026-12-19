@@ -219,11 +219,31 @@ function renderFindings(results) {
         card.appendChild(top);
 
         // وصف المخالفة
+       
         if (item.message) {
+            let message = item.message;
+
+            const offendingParts = Array.isArray(item.offendingParts)
+                ? item.offendingParts
+                : item.offendingText
+                    ? [item.offendingText]
+                    : [];
+
+            offendingParts.forEach(part => {
+                if (typeof part === "string" && part.trim()) {
+                    const quotedPart = `«${part.trim()}»`;
+
+                    if (message.includes(part)) {
+                        message = message.replace(part, quotedPart);
+                    }
+                }
+            });
+
             card.appendChild(
-                el("p", "finding-detail", item.message)
+                el("p", "finding-detail", message)
             );
         }
+        
 
         // رقم الصفحة والفقرة
         const location = el("div", "finding-location");
