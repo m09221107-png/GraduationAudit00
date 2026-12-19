@@ -218,6 +218,7 @@ function highlightOffendingText(paragraphBox, paragraphText, offendingParts) {
 
 
 
+
 function renderFindings(results) {
     const container = $("findings-list");
 
@@ -252,6 +253,7 @@ function renderFindings(results) {
             }`
         );
 
+        // عنوان المخالفة وحالتها
         const top = el("div", "finding-top");
         const titleWrap = el("div", "finding-title-wrap");
 
@@ -288,50 +290,63 @@ function renderFindings(results) {
 
         card.appendChild(top);
 
+        // وصف المخالفة
         if (item.message) {
             card.appendChild(
                 el("p", "finding-detail", item.message)
             );
         }
 
-        // ----------------------------------------------------
-        // تحديد المعايير التي نريد عرض الفقرة المرتبطة بها
-        // ----------------------------------------------------
+        // رقم الصفحة والفقرة
+        const location = el("div", "finding-location");
 
-        const checkType = String(
-            item.check || item.checkType || ""
-        ).toLowerCase();
+        if (
+            item.page !== undefined &&
+            item.page !== null &&
+            item.page !== ""
+        ) {
+            location.appendChild(
+                el(
+                    "span",
+                    "finding-location-item",
+                    `رقم الصفحة: ${item.page}`
+                )
+            );
+        }
 
-        const isTargetCriterion = [
-            "font_size",
-            "font_name",
-            "line_spacing",
-            "font_color"
-        ].includes(checkType);
+        if (
+            item.paragraph !== undefined &&
+            item.paragraph !== null &&
+            item.paragraph !== ""
+        ) {
+            location.appendChild(
+                el(
+                    "span",
+                    "finding-location-item",
+                    `رقم الفقرة: ${item.paragraph}`
+                )
+            );
+        }
 
-        // ----------------------------------------------------
-        // عرض الصفحة والفقرة والنص المخالف للمعايير المحددة
-        // ----------------------------------------------------
+        if (location.children.length > 0) {
+            card.appendChild(location);
+        }
 
-        if (isTargetCriterion) {
-            const location = el("div", "finding-location");
+        // الفقرة المرتبطة بالملاحظة
+        const paragraphText = item.paragraphText || "";
 
-           
+        if (paragraphText) {
+            const wrap = el("div", "finding-text-wrap");
 
-            if (
-                item.paragraph !== undefined &&
-                item.paragraph !== null
-            ) {
-                location.appendChild(
-                    el("span", "finding-location-item", `رقم الفقرة: ${item.paragraph}`)
-                );
-            }
+            wrap.appendChild(
+                el(
+                    "span",
+                    "finding-text-label",
+                    "الفقرة المرتبطة بالملاحظة"
+                )
+            );
 
-            if (location.children.length > 0) {
-                card.appendChild(location);
-            }
-
-            const paragraphText = item.paragraphText || "";
+            const paragraphBox = el("div", "finding-text");
 
             const offendingParts = Array.isArray(item.offendingParts)
                 ? item.offendingParts
@@ -339,60 +354,51 @@ function renderFindings(results) {
                     ? [item.offendingText]
                     : [];
 
-            if (paragraphText) {
-                const wrap = el("div", "finding-text-wrap");
+            // تمييز الكلمات المخالفة عند توفرها
+            if (offendingParts.length > 0) {
+                highlightOffendingText(
+                    paragraphBox,
+                    paragraphText,
+                    offendingParts
+                );
+            } else {
+                paragraphBox.textContent = paragraphText;
+            }
 
+            wrap.appendChild(paragraphBox);
+
+            // الكلمة أو العبارة المخالفة
+            if (offendingParts.length > 0) {
                 wrap.appendChild(
                     el(
                         "span",
                         "finding-text-label",
-                        "الفقرة المرتبطة بالملاحظة"
+                        "الكلمة أو العبارة التي تحتاج إلى مراجعة"
                     )
                 );
 
-                const paragraphBox = el("div", "finding-text");
+                const offendingBox = el(
+                    "div",
+                    "finding-offending-text"
+                );
 
-                // تباعد الأسطر مخالفة على مستوى الفقرة كاملة
-                paragraphBox.textContent = paragraphText;
-
-                wrap.appendChild(paragraphBox);
-
-                // عرض الكلمات أو العبارات المخالفة
-                if (offendingParts.length > 0) {
-                    wrap.appendChild(
-                        el(
-                            "span",
-                            "finding-text-label",
-                            "الكلمة أو العبارة التي تحتاج إلى مراجعة"
-                        )
-                    );
-
-                    const offendingBox = el(
-                        "div",
-                        "finding-offending-text"
-                    );
-
-                    offendingParts.forEach(part => {
-                        if (typeof part === "string" && part.trim()) {
-                            offendingBox.appendChild(
-                                el("span", "", part)
-                            );
-                        }
-                    });
-
-                    if (offendingBox.children.length > 0) {
-                        wrap.appendChild(offendingBox);
+                offendingParts.forEach(part => {
+                    if (typeof part === "string" && part.trim()) {
+                        offendingBox.appendChild(
+                            el("span", "", part)
+                        );
                     }
-                }
+                });
 
-                card.appendChild(wrap);
+                if (offendingBox.children.length > 0) {
+                    wrap.appendChild(offendingBox);
+                }
             }
+
+            card.appendChild(wrap);
         }
 
-        // ----------------------------------------------------
-        // عرض القيم المطلوبة والفعلية
-        // ----------------------------------------------------
-
+        // القيم المطلوبة والفعلية
         const values = el("div", "finding-values");
 
         if (
@@ -425,14 +431,11 @@ function renderFindings(results) {
             values.appendChild(value);
         }
 
-        if (values.children.length) {
+        if (values.children.length > 0) {
             card.appendChild(values);
         }
 
-        // ----------------------------------------------------
         // التوصية
-        // ----------------------------------------------------
-
         if (item.suggestion) {
             const suggestion = el("div", "finding-suggestion");
 
@@ -447,6 +450,7 @@ function renderFindings(results) {
         container.appendChild(card);
     });
 }
+
 
 
 // ============================================================
