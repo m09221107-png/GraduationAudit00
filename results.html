@@ -1483,6 +1483,235 @@ body:has(.results-page) {
         animation: none !important;
     }
 }
+        
+/* ===== التصميم المحسّن لصفحة نتائج التدقيق ===== */
+
+body:has(.results-page) {
+    background: #F1F3EA !important;
+}
+
+.results-page {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding: 35px 24px 65px !important;
+}
+
+.results-hero {
+    background: linear-gradient(125deg, #183C35, #315D50) !important;
+    border-radius: 25px !important;
+    padding: 55px 45px !important;
+    box-shadow: 0 15px 35px rgba(24,60,53,.16) !important;
+}
+
+.results-hero h1 {
+    font-size: clamp(28px, 4vw, 39px) !important;
+    font-weight: 800 !important;
+}
+
+.results-overview,
+.report-section,
+.compliance-card {
+    border: 1px solid #E1E9DD !important;
+    border-radius: 22px !important;
+    padding: 30px !important;
+    box-shadow: 0 8px 28px rgba(24,60,53,.07) !important;
+    margin-bottom: 28px !important;
+}
+
+.overview-heading,
+.report-section-heading {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #E9EEE5;
+    margin-bottom: 25px !important;
+}
+
+.overview-heading h2,
+.report-section-heading h2 {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: #183C35 !important;
+}
+
+.summary-card {
+    background: #F8FAF5 !important;
+    border: 1px solid #E1E9DC !important;
+    border-radius: 17px !important;
+    padding: 24px !important;
+    transition: .25s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(24,60,53,.09);
+}
+
+.summary-number {
+    font-size: 38px !important;
+    color: #183C35 !important;
+    font-weight: 800 !important;
+}
+
+.compliance-card {
+    border-top: 5px solid #C4D36A !important;
+}
+
+.compliance-score {
+    box-shadow: 0 8px 25px rgba(24,60,53,.12);
+}
+
+.compliance-details {
+    gap: 14px !important;
+}
+
+.compliance-item {
+    background: #F5F8F0 !important;
+    border: 1px solid #E3EADD !important;
+    border-radius: 14px !important;
+    padding: 18px 12px !important;
+}
+
+.finding-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E3EAE0 !important;
+    border-right: 5px solid #C4D36A !important;
+    border-radius: 17px !important;
+    padding: 25px !important;
+    box-shadow: 0 5px 18px rgba(24,60,53,.045);
+    transition: .25s ease;
+}
+
+.finding-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(24,60,53,.09);
+}
+
+.finding-card.error {
+    border-right-color: #C65B56 !important;
+}
+
+.finding-card.warning {
+    border-right-color: #B58A36 !important;
+}
+
+.finding-card.other {
+    border-right-color: #547C70 !important;
+}
+
+.finding-number {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 11px !important;
+    background: #EAF0E4 !important;
+    color: #183C35 !important;
+}
+
+.finding-title {
+    color: #183C35 !important;
+    font-weight: 800 !important;
+}
+
+.finding-detail {
+    color: #53645A !important;
+    line-height: 2.1 !important;
+}
+
+.finding-text-wrap {
+    background: #F7F9F4 !important;
+    border: 1px solid #E5EBDD;
+    border-radius: 13px !important;
+    padding: 19px !important;
+}
+
+.finding-text-label {
+    color: #526B43 !important;
+    font-weight: 700 !important;
+}
+
+.finding-text {
+    line-height: 2.2 !important;
+}
+
+.finding-offending-text span {
+    background: #EAF1E2 !important;
+    border: 1px solid #D9E5CB;
+    color: #315D50 !important;
+    border-radius: 9px !important;
+    padding: 8px 13px !important;
+}
+
+.finding-suggestion {
+    background: #F1F5E9 !important;
+    border-right: 4px solid #A5B66B !important;
+    border-radius: 12px !important;
+    padding: 17px !important;
+}
+
+.criteria-group {
+    background: #FFFFFF !important;
+    border: 1px solid #E3EAE0 !important;
+    border-radius: 15px !important;
+    padding: 21px !important;
+    transition: .2s ease;
+}
+
+.criteria-group:hover {
+    background: #F8FAF5 !important;
+}
+
+.criteria-name {
+    color: #183C35 !important;
+    font-weight: 800 !important;
+}
+
+.ai-card {
+    background: #F8FAF6 !important;
+    border: 1px solid #E2E9DC !important;
+    border-radius: 17px !important;
+    padding: 25px !important;
+}
+
+.ai-error-item {
+    background: #FFFFFF !important;
+    border: 1px solid #E5EAE1 !important;
+    border-radius: 13px !important;
+    padding: 18px !important;
+    margin-bottom: 15px !important;
+}
+
+.ai-correction-text {
+    background: #EDF3E7 !important;
+    border-right: 4px solid #82964E !important;
+    padding: 13px !important;
+    border-radius: 9px !important;
+}
+
+.empty-results {
+    background: #F8FAF5 !important;
+    border: 1px dashed #C9D6C1 !important;
+    border-radius: 17px !important;
+    padding: 45px 20px !important;
+}
+
+@media (max-width: 600px) {
+    .results-page {
+        padding: 20px 14px 40px !important;
+    }
+
+    .results-hero {
+        padding: 30px 22px !important;
+    }
+
+    .results-overview,
+    .report-section,
+    .compliance-card {
+        padding: 19px !important;
+    }
+
+    .finding-card {
+        padding: 18px !important;
+    }
+}
+
 
     </style>
 </head>
