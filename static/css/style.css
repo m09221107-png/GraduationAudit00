@@ -12395,20 +12395,7 @@ h1, h2, h3, h4,
         print-color-adjust: exact;
     }
 }
-.finding-highlight {
-    background-color: #fff0a6;
-    color: #704500;
-    font-weight: 700;
-    padding: 1px 3px;
-    border-radius: 3px;
-}
-.finding-highlight {
-    background: #fff0a8;
-    color: #8a3b12;
-    font-weight: 700;
-    padding: 2px 4px;
-    border-radius: 4px;
-}
+
 
 .finding-offending-text {
     margin-top: 8px;
