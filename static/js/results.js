@@ -7,6 +7,7 @@ import {
     collection,
     getDocs
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+
 const $ = (id) => document.getElementById(id);
 
 function el(tag, className, text) {
@@ -22,7 +23,6 @@ function el(tag, className, text) {
 
     return node;
 }
-
 
 function showEmpty(container, title, description) {
     if (!container) return;
@@ -134,18 +134,10 @@ function renderCriteria(compliance) {
     }
 }
 
+
 // ============================================================
 // عرض ملاحظات التدقيق
 // ============================================================
-
-// ============================================================
-// تمييز جميع مواضع النص المخالف داخل الفقرة
-// ============================================================
-
-
-
-
-
 
 function renderFindings(results) {
     const container = $("findings-list");
@@ -218,59 +210,86 @@ function renderFindings(results) {
 
         card.appendChild(top);
 
+        // استخراج الكلمات والعبارات المخالفة
+        const offendingParts = Array.isArray(item.offendingParts)
+            ? item.offendingParts
+            : item.offendingText
+                ? [item.offendingText]
+                : [];
+
+        // تنظيف العبارات المخالفة
+        const cleanParts = offendingParts
+            .filter(part =>
+                typeof part === "string" && part.trim()
+            )
+            .map(part => part.trim());
+
         // وصف المخالفة
-       // استخراج الكلمات والعبارات المخالفة
-const offendingParts = Array.isArray(item.offendingParts)
-    ? item.offendingParts
-    : item.offendingText
-        ? [item.offendingText]
-        : [];
+        if (item.message) {
+            let message = String(item.message);
 
-// تنظيف العبارات المخالفة
-const cleanParts = offendingParts
-    .filter(part => typeof part === "string" && part.trim())
-    .map(part => part.trim());
+            const checkType = item.check || item.checkType;
 
-// وصف المخالفة
-if (item.message) {
-    let message = item.message;
+            // صياغة مخالفة حجم الخط
+            if (
+                checkType === "font_size" &&
+                cleanParts.length > 0
+            ) {
+                message =
+                    `حجم الخط في النص «${cleanParts[0]}» في الفقرة ${item.paragraph ?? ""} هو ${item.actual ?? "غير محدد"} بدلًا من ${item.expected ?? "غير محدد"}.`;
+            }
 
-    const checkType = item.check || item.checkType;
+            // صياغة مخالفة نوع الخط
+            else if (
+                checkType === "font_name" &&
+                cleanParts.length > 0
+            ) {
+                message =
+                    `النص «${cleanParts[0]}» في الفقرة ${item.paragraph ?? ""} يستخدم خط ${item.actual ?? "غير محدد"} بدلًا من ${item.expected ?? "غير محدد"}.`;
+            }
 
-    // صياغة مخالفة حجم الخط
-    if (
-        checkType === "font_size" &&
-        cleanParts.length > 0
-    ) {
-        message =
-            `حجم الخط في النص «${cleanParts[0]}» في الفقرة ${item.paragraph} هو ${item.actual} بدلًا من ${item.expected}.`;
-    }
+            // إضافة العبارات المخالفة إلى الوصف في بقية أنواع الفحص
+            else if (cleanParts.length > 0) {
+                const missingParts = cleanParts.filter(
+                    part => !message.includes(`«${part}»`)
+                );
 
-    // صياغة مخالفة نوع الخط
-    else if (
-        checkType === "font_name" &&
-        cleanParts.length > 0
-    ) {
-        message =
-            `النص «${cleanParts[0]}» في الفقرة ${item.paragraph} يستخدم خط ${item.actual} بدلًا من ${item.expected}.`;
-    }
+                if (missingParts.length > 0) {
+                    message +=
+                        ` النص الذي يحتاج إلى مراجعة: ${
+                            missingParts
+                                .map(part => `«${part}»`)
+                                .join("، ")
+                        }.`;
+                }
+            }
 
-    card.appendChild(
-        el("p", "finding-detail", message)
-    );
-}
-        
+            // إزالة أرقام الصفحات من نص الوصف
+            message = message
+                .replace(
+                    /(?:رقم\s*)?الصفحة\s*[:：#-]?\s*\d+/gi,
+                    ""
+                )
+                .replace(/في\s+صفحة\s+\d+/gi, "")
+                .replace(/في\s+الصفحة\s+\d+/gi, "")
+                .replace(/بالصفحة\s+\d+/gi, "")
+                .replace(/\(\s*\)/g, "")
+                .replace(/\s{2,}/g, " ")
+                .trim();
 
-        // رقم الصفحة والفقرة
-        const location = el("div", "finding-location");
+            card.appendChild(
+                el("p", "finding-detail", message)
+            );
+        }
 
-
-
+        // عرض رقم الفقرة فقط دون رقم الصفحة
         if (
             item.paragraph !== undefined &&
             item.paragraph !== null &&
             item.paragraph !== ""
         ) {
+            const location = el("div", "finding-location");
+
             location.appendChild(
                 el(
                     "span",
@@ -278,13 +297,11 @@ if (item.message) {
                     `رقم الفقرة: ${item.paragraph}`
                 )
             );
-        }
 
-        if (location.children.length > 0) {
             card.appendChild(location);
         }
 
-        // الفقرة المرتبطة بالملاحظة
+        // عرض الفقرة المرتبطة بالملاحظة دون تظليل
         const paragraphText = item.paragraphText || "";
 
         if (paragraphText) {
@@ -300,47 +317,40 @@ if (item.message) {
 
             const paragraphBox = el("div", "finding-text");
 
-            const offendingParts = Array.isArray(item.offendingParts)
-                ? item.offendingParts
-                : item.offendingText
-                    ? [item.offendingText]
-                    : [];
-
-            // تمييز الكلمات المخالفة عند توفرها
-            // عرض الفقرة دون أي تظليل
             paragraphBox.textContent = paragraphText;
 
             wrap.appendChild(paragraphBox);
 
-            // الكلمة أو العبارة المخالفة
-            if (offendingParts.length > 0) {
-                wrap.appendChild(
-                    el(
-                        "span",
-                        "finding-text-label",
-                        "الكلمة أو العبارة التي تحتاج إلى مراجعة"
-                    )
-                );
-
-                const offendingBox = el(
-                    "div",
-                    "finding-offending-text"
-                );
-
-                offendingParts.forEach(part => {
-                    if (typeof part === "string" && part.trim()) {
-                        offendingBox.appendChild(
-                            el("span", "", `«${part}»`)
-                        );
-                    }
-                });
-
-                if (offendingBox.children.length > 0) {
-                    wrap.appendChild(offendingBox);
-                }
-            }
-
             card.appendChild(wrap);
+        }
+
+        // عرض العبارة المخالفة في قسم مستقل
+        // لا يعتمد هذا القسم على وجود paragraphText
+        if (cleanParts.length > 0) {
+            const offendingWrap = el("div", "finding-text-wrap");
+
+            offendingWrap.appendChild(
+                el(
+                    "span",
+                    "finding-text-label",
+                    "الكلمة أو العبارة التي تحتاج إلى مراجعة"
+                )
+            );
+
+            const offendingBox = el(
+                "div",
+                "finding-offending-text"
+            );
+
+            cleanParts.forEach(part => {
+                offendingBox.appendChild(
+                    el("span", "", `«${part}»`)
+                );
+            });
+
+            offendingWrap.appendChild(offendingBox);
+
+            card.appendChild(offendingWrap);
         }
 
         // القيم المطلوبة والفعلية
@@ -397,10 +407,10 @@ if (item.message) {
 }
 
 
-
 // ============================================================
 // عرض التحليل الأكاديمي واللغوي بواسطة Gemini
 // ============================================================
+
 function cleanAIAnalysis(analysis) {
     if (!analysis) return "";
 
@@ -565,6 +575,8 @@ function renderAI(analysis, error) {
     card.appendChild(result);
     container.appendChild(card);
 }
+
+
 // ============================================================
 // التحقق من مكونات المشروع بواسطة Gemini
 // ============================================================
@@ -661,10 +673,7 @@ function renderProjectComponents(analysis, error) {
         }
     };
 
-    // --------------------------------------------------------
     // حساب أعداد حالات المكونات
-    // --------------------------------------------------------
-
     const summary = el("div", "components-summary");
 
     const counts = {
@@ -702,10 +711,7 @@ function renderProjectComponents(analysis, error) {
 
     container.appendChild(summary);
 
-    // --------------------------------------------------------
     // عرض تفاصيل المكونات
-    // --------------------------------------------------------
-
     const list = el("div", "project-components-list");
 
     components.forEach((component, index) => {
@@ -808,6 +814,7 @@ function renderProjectComponents(analysis, error) {
 
     container.appendChild(list);
 }
+
 
 // ============================================================
 // عرض تقرير التدقيق بالكامل
@@ -940,18 +947,17 @@ function renderAudit(data) {
     // عرض نتائج التدقيق
     renderFindings(results);
 
-    // عرض تحليل Gemini للمحتوى الأكاديمي واللغوي
-// فحص البيانات المحفوظة لتحليل Gemini
-console.log(
-    "CONTENT ANALYSIS FROM FIRESTORE:",
-     data.contentAnalysis
-);
+    // فحص البيانات المحفوظة لتحليل Gemini
+    console.log(
+        "CONTENT ANALYSIS FROM FIRESTORE:",
+        data.contentAnalysis
+    );
 
-// عرض تحليل Gemini
-renderAI(
-    data.contentAnalysis,
-    data.contentAnalysisError
-);
+    // عرض تحليل Gemini
+    renderAI(
+        data.contentAnalysis,
+        data.contentAnalysisError
+    );
 
     // عرض التحقق المستقل من مكونات المشروع بواسطة Gemini
     renderProjectComponents(
@@ -959,6 +965,7 @@ renderAI(
         data.componentsAnalysisError
     );
 }
+
 
 // ============================================================
 // معالجة أخطاء تحميل التقرير
@@ -976,6 +983,7 @@ function showPageError(message) {
             "تعذر تحميل التقرير";
     }
 }
+
 
 // ============================================================
 // تحميل جميع نتائج التدقيق من Firestore
@@ -1111,6 +1119,7 @@ onAuthStateChanged(auth, async (user) => {
 
             return;
         }
+
         // تحميل جميع نتائج التدقيق قبل عرض التقرير.
         const auditRef = doc(db, "audits", auditId);
 
@@ -1118,10 +1127,8 @@ onAuthStateChanged(auth, async (user) => {
             auditRef,
             data
         );
-            
-        
-        // عرض التقرير بعد اكتمال تحميل جميع النتائج.
 
+        // عرض التقرير بعد اكتمال تحميل جميع النتائج.
         renderAudit(data);
 
     } catch (error) {
