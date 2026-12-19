@@ -142,79 +142,7 @@ function renderCriteria(compliance) {
 // تمييز جميع مواضع النص المخالف داخل الفقرة
 // ============================================================
 
-function highlightOffendingText(paragraphBox, paragraphText, offendingParts) {
-    if (!paragraphText) return;
 
-    const parts = Array.isArray(offendingParts)
-        ? offendingParts
-        : offendingParts
-            ? [offendingParts]
-            : [];
-
-    const ranges = [];
-
-    // استخراج جميع مواضع العبارات المخالفة
-    parts
-        .filter(part => typeof part === "string" && part.length > 0)
-        .forEach(part => {
-            let start = 0;
-
-            while (start < paragraphText.length) {
-                const index = paragraphText.indexOf(part, start);
-
-                if (index === -1) break;
-
-                ranges.push({
-                    start: index,
-                    end: index + part.length
-                });
-
-                start = index + part.length;
-            }
-        });
-
-    // ترتيب المواضع ودمج المتداخل منها
-    ranges.sort((a, b) => a.start - b.start);
-
-    const mergedRanges = [];
-
-    ranges.forEach(range => {
-        const last = mergedRanges[mergedRanges.length - 1];
-
-        if (last && range.start <= last.end) {
-            last.end = Math.max(last.end, range.end);
-        } else {
-            mergedRanges.push({ ...range });
-        }
-    });
-
-    // عرض الفقرة مع تمييز جميع المواضع
-    let currentPosition = 0;
-
-    mergedRanges.forEach(range => {
-        paragraphBox.appendChild(
-            document.createTextNode(
-                paragraphText.slice(currentPosition, range.start)
-            )
-        );
-
-        paragraphBox.appendChild(
-            el(
-                "mark",
-                "finding-highlight",
-                paragraphText.slice(range.start, range.end)
-            )
-        );
-
-        currentPosition = range.end;
-    });
-
-    paragraphBox.appendChild(
-        document.createTextNode(
-            paragraphText.slice(currentPosition)
-        )
-    );
-}
 
 
 
@@ -355,15 +283,8 @@ function renderFindings(results) {
                     : [];
 
             // تمييز الكلمات المخالفة عند توفرها
-            if (offendingParts.length > 0) {
-                highlightOffendingText(
-                    paragraphBox,
-                    paragraphText,
-                    offendingParts
-                );
-            } else {
-                paragraphBox.textContent = paragraphText;
-            }
+            // عرض الفقرة دون أي تظليل
+            paragraphBox.textContent = paragraphText;
 
             wrap.appendChild(paragraphBox);
 
@@ -385,7 +306,7 @@ function renderFindings(results) {
                 offendingParts.forEach(part => {
                     if (typeof part === "string" && part.trim()) {
                         offendingBox.appendChild(
-                            el("span", "", part)
+                            el("span", "", `«${part}»`)
                         );
                     }
                 });
