@@ -1,8 +1,12 @@
 
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
-
+import {
+    doc,
+    getDoc,
+    collection,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
 const $ = (id) => document.getElementById(id);
 
 function el(tag, className, text) {
@@ -1025,6 +1029,96 @@ function showPageError(message) {
 }
 
 // ============================================================
+// تحميل جميع نتائج التدقيق من Firestore
+// ============================================================
+
+async function loadAuditResults(auditRef, data) {
+
+    // دعم التقارير القديمة التي تحفظ النتائج داخل المستند الرئيسي.
+    if (data.resultsStorage !== "chunks") {
+
+        return Array.isArray(data.results)
+            ? data.results
+            : [];
+    }
+
+    const expectedChunkCount = Number(
+        data.resultsChunkCount
+    );
+
+    if (
+        !Number.isInteger(expectedChunkCount) ||
+        expectedChunkCount < 0
+    ) {
+        throw new Error(
+            "عدد أجزاء نتائج التدقيق غير صالح."
+        );
+    }
+
+    const chunksSnapshot = await getDocs(
+        collection(auditRef, "resultChunks")
+    );
+
+    const chunks = chunksSnapshot.docs.map(
+        chunkDoc => chunkDoc.data()
+    );
+
+    // التأكد من وجود جميع الأجزاء المحفوظة.
+    if (chunks.length !== expectedChunkCount) {
+        throw new Error(
+            `نتائج التدقيق غير مكتملة: المتوقع ${expectedChunkCount} جزء، والموجود ${chunks.length} جزء.`
+        );
+    }
+
+    // ترتيب الأجزاء حسب رقمها.
+    chunks.sort(
+        (a, b) => a.chunkIndex - b.chunkIndex
+    );
+
+    const allResults = [];
+
+    for (let index = 0; index < chunks.length; index++) {
+
+        const chunk = chunks[index];
+
+        // التأكد من عدم فقدان أي جزء أو تكرار ترتيبه.
+        if (chunk.chunkIndex !== index) {
+            throw new Error(
+                `ترتيب أجزاء نتائج التدقيق غير صحيح عند الجزء ${index}.`
+            );
+        }
+
+        if (!Array.isArray(chunk.results)) {
+            throw new Error(
+                `بيانات الجزء رقم ${index + 1} غير صالحة.`
+            );
+        }
+
+        if (
+            Number.isInteger(chunk.resultCount) &&
+            chunk.results.length !== chunk.resultCount
+        ) {
+            throw new Error(
+                `عدد النتائج في الجزء رقم ${index + 1} غير مكتمل.`
+            );
+        }
+
+        // إضافة جميع نتائج الجزء دون حذف أو تصفية.
+        allResults.push(...chunk.results);
+    }
+
+    // التحقق من العدد الإجمالي للنتائج.
+    if (allResults.length !== data.issueCount) {
+        throw new Error(
+            `عدد نتائج التدقيق غير متطابق: المتوقع ${data.issueCount}، والمحمّل ${allResults.length}.`
+        );
+    }
+
+    return allResults;
+}
+
+
+// ============================================================
 // تحميل التقرير من Firestore
 // ============================================================
 
@@ -1068,6 +1162,16 @@ onAuthStateChanged(auth, async (user) => {
 
             return;
         }
+        // تحميل جميع نتائج التدقيق قبل عرض التقرير.
+        const auditRef = doc(db, "audits", auditId);
+
+        data.results = await loadAuditResults(
+            auditRef,
+            data
+        );
+            
+        
+        // عرض التقرير بعد اكتمال تحميل جميع النتائج.
 
         renderAudit(data);
 
