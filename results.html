@@ -1002,6 +1002,561 @@
             text-align: right;
         }
         
+/* ==========================================
+   AUDIT STUDIO — تصميم جديد لصفحة النتائج
+   Graduation Audit | Misurata University
+   ========================================== */
+
+.results-page {
+    --audit-dark: #183C35;
+    --audit-lime: #C4D36A;
+    --audit-bg: #F1F3EA;
+    --audit-white: #FFFFFF;
+    --audit-muted: #75847A;
+    --audit-line: rgba(24, 60, 53, 0.12);
+
+    background:
+        radial-gradient(ellipse at 8% 5%, rgba(196, 211, 106, .18), transparent 27%),
+        radial-gradient(ellipse at 95% 35%, rgba(24, 60, 53, .06), transparent 30%),
+        var(--audit-bg) !important;
+
+    padding: 38px 5% 70px !important;
+    min-height: 100vh;
+    color: var(--audit-dark);
+    overflow: hidden;
+}
+
+/* ---------- HERO: واجهة افتتاحية ---------- */
+
+.results-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 30px !important;
+    padding: 58px 55px !important;
+    min-height: 245px;
+    background:
+        radial-gradient(circle at 88% 15%, rgba(196, 211, 106, .24), transparent 22%),
+        linear-gradient(125deg, #102F29 0%, #183C35 55%, #28564A 100%) !important;
+    box-shadow: 0 24px 55px rgba(24, 60, 53, .20) !important;
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.results-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 310px;
+    height: 310px;
+    border: 1px solid rgba(196, 211, 106, .25);
+    border-radius: 50%;
+    left: -95px;
+    top: -145px;
+    box-shadow:
+        0 0 0 28px rgba(196, 211, 106, .035),
+        0 0 0 58px rgba(196, 211, 106, .035),
+        0 0 0 90px rgba(196, 211, 106, .025);
+}
+
+.results-hero::after {
+    content: "AUDIT";
+    position: absolute;
+    z-index: -1;
+    left: 35px;
+    bottom: -35px;
+    font-size: clamp(90px, 15vw, 190px);
+    font-weight: 900;
+    letter-spacing: -12px;
+    color: rgba(255,255,255,.045);
+    line-height: 1;
+    pointer-events: none;
+}
+
+.results-hero-content {
+    position: relative;
+    z-index: 2;
+    color: white !important;
+}
+
+.results-hero-content h1,
+.results-hero-content h2,
+.results-hero-content h3 {
+    color: white !important;
+    font-weight: 850 !important;
+    letter-spacing: -.7px;
+}
+
+.results-hero-content p {
+    color: rgba(255,255,255,.75) !important;
+    line-height: 1.9;
+}
+
+.results-art-icon {
+    background: rgba(196, 211, 106, .13) !important;
+    color: var(--audit-lime) !important;
+    border: 1px solid rgba(196, 211, 106, .35);
+    border-radius: 23px !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,.13);
+}
+
+/* ---------- الأقسام الرئيسية ---------- */
+
+.results-overview,
+.report-section {
+    position: relative;
+    margin-top: 30px !important;
+    padding: 30px !important;
+    border-radius: 25px !important;
+    background: rgba(255,255,255,.88) !important;
+    border: 1px solid rgba(24,60,53,.09) !important;
+    box-shadow: 0 12px 35px rgba(24,60,53,.055) !important;
+    backdrop-filter: blur(12px);
+}
+
+.report-section {
+    overflow: hidden;
+}
+
+.report-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 75px;
+    height: 4px;
+    background: var(--audit-lime);
+    border-radius: 0 0 0 8px;
+}
+
+.report-section-heading,
+.overview-heading {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start !important;
+    flex-direction: row !important;
+    gap: 14px;
+    color: var(--audit-dark) !important;
+    font-weight: 850 !important;
+    padding-bottom: 19px;
+    border-bottom: 1px solid var(--audit-line);
+    margin-bottom: 23px !important;
+}
+
+.report-section-heading::before,
+.overview-heading::before {
+    content: "";
+    width: 9px;
+    height: 29px;
+    flex: 0 0 9px;
+    border-radius: 10px;
+    background: var(--audit-lime);
+    box-shadow: 0 0 0 5px rgba(196,211,106,.17);
+}
+
+/* ---------- ملخص النتائج ---------- */
+
+.summary-grid {
+    gap: 17px !important;
+}
+
+.summary-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 145px;
+    padding: 23px !important;
+    border-radius: 20px !important;
+    background: linear-gradient(145deg, #FFFFFF, #F6F8F0) !important;
+    border: 1px solid rgba(24,60,53,.10) !important;
+    box-shadow: 0 8px 22px rgba(24,60,53,.045) !important;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.summary-card::after {
+    content: "";
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    left: -35px;
+    bottom: -48px;
+    background: rgba(196,211,106,.17);
+}
+
+.summary-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 30px rgba(24,60,53,.11) !important;
+}
+
+.summary-number {
+    color: var(--audit-dark) !important;
+    font-size: clamp(30px, 4vw, 43px) !important;
+    font-weight: 900 !important;
+    letter-spacing: -2px;
+    line-height: 1.2;
+}
+
+.summary-card p,
+.summary-card span {
+    color: var(--audit-muted);
+    font-weight: 650;
+}
+
+/* ---------- بطاقة نسبة المطابقة ---------- */
+
+.compliance-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 25px !important;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(196,211,106,.16), transparent 30%),
+        linear-gradient(135deg, #183C35, #234B40) !important;
+    color: white !important;
+    padding: 30px !important;
+    box-shadow: 0 18px 35px rgba(24,60,53,.17) !important;
+}
+
+.compliance-card * {
+    color: inherit;
+}
+
+.compliance-score {
+    position: relative;
+    color: var(--audit-lime) !important;
+    font-weight: 900 !important;
+}
+
+.compliance-percentage {
+    color: var(--audit-lime) !important;
+    font-size: clamp(42px, 6vw, 65px) !important;
+    font-weight: 900 !important;
+    letter-spacing: -3px;
+}
+
+.compliance-bar {
+    height: 13px !important;
+    overflow: hidden;
+    border-radius: 30px !important;
+    background: rgba(255,255,255,.16) !important;
+    margin-top: 17px;
+}
+
+.compliance-fill {
+    height: 100%;
+    border-radius: 30px !important;
+    background: linear-gradient(90deg, #C4D36A, #E6EF9C) !important;
+    box-shadow: 0 0 16px rgba(196,211,106,.35);
+}
+
+.compliance-details {
+    gap: 12px !important;
+}
+
+.compliance-item {
+    padding: 13px 16px !important;
+    border-radius: 14px !important;
+    background: rgba(255,255,255,.09) !important;
+    border: 1px solid rgba(255,255,255,.11);
+}
+
+/* ---------- معلومات الملف ---------- */
+
+.file-info-grid {
+    gap: 14px !important;
+}
+
+.info-item {
+    padding: 17px 19px !important;
+    border-radius: 15px !important;
+    background: #F6F8F1 !important;
+    border: 1px solid rgba(24,60,53,.08) !important;
+}
+
+.info-item strong,
+.info-item label {
+    color: var(--audit-dark) !important;
+}
+
+/* ---------- بطاقات المخالفات ---------- */
+
+.findings-list {
+    gap: 19px !important;
+}
+
+.finding-card {
+    position: relative;
+    overflow: hidden;
+    padding: 23px !important;
+    border-radius: 19px !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(24,60,53,.11) !important;
+    border-right: 5px solid var(--audit-lime) !important;
+    box-shadow: 0 8px 23px rgba(24,60,53,.045) !important;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.finding-card:hover {
+    transform: translateX(-4px);
+    box-shadow: 0 13px 28px rgba(24,60,53,.09) !important;
+}
+
+.finding-top {
+    gap: 15px;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed rgba(24,60,53,.15);
+}
+
+.finding-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 43px;
+    height: 43px;
+    border-radius: 13px !important;
+    background: var(--audit-dark) !important;
+    color: var(--audit-lime) !important;
+    font-weight: 900 !important;
+}
+
+.finding-title {
+    color: var(--audit-dark) !important;
+    font-weight: 850 !important;
+}
+
+.status-label {
+    border-radius: 30px !important;
+    padding: 7px 13px !important;
+    font-weight: 750 !important;
+}
+
+.finding-detail {
+    color: #4E6257;
+    line-height: 1.9;
+}
+
+.finding-text-wrap {
+    margin-top: 17px;
+}
+
+.finding-text-label {
+    color: var(--audit-muted) !important;
+    font-weight: 750 !important;
+}
+
+.finding-text,
+.finding-offending-text {
+    display: block;
+    padding: 15px 17px !important;
+    border-radius: 13px !important;
+    background: #F4F6EE !important;
+    border: 1px solid rgba(24,60,53,.08);
+    line-height: 2;
+    color: #30483C !important;
+}
+
+.finding-offending-text {
+    background: rgba(196,211,106,.15) !important;
+    border-right: 4px solid var(--audit-lime);
+}
+
+.finding-values {
+    gap: 12px !important;
+    margin-top: 16px;
+}
+
+.finding-value-item {
+    padding: 12px 15px !important;
+    border-radius: 12px !important;
+    background: #F7F8F3 !important;
+    border: 1px solid var(--audit-line);
+}
+
+.finding-suggestion {
+    margin-top: 17px;
+    padding: 15px 18px !important;
+    border-radius: 14px !important;
+    background: #EDF2D9 !important;
+    border-right: 4px solid var(--audit-dark);
+    color: var(--audit-dark) !important;
+    line-height: 1.9;
+}
+
+/* ---------- معايير التدقيق ---------- */
+
+.criteria-list {
+    gap: 13px !important;
+}
+
+.criteria-group {
+    padding: 19px !important;
+    border-radius: 17px !important;
+    background: linear-gradient(110deg, #FFFFFF, #F6F8F0) !important;
+    border: 1px solid rgba(24,60,53,.10) !important;
+    transition: transform .2s ease;
+}
+
+.criteria-group:hover {
+    transform: translateY(-3px);
+}
+
+.criteria-group-top {
+    gap: 12px;
+    align-items: center;
+}
+
+.criteria-name {
+    color: var(--audit-dark) !important;
+    font-weight: 800 !important;
+}
+
+.criteria-status {
+    border-radius: 30px !important;
+    padding: 6px 12px !important;
+    font-weight: 750 !important;
+}
+
+.criteria-expected {
+    margin-top: 12px;
+    color: var(--audit-muted) !important;
+    line-height: 1.8;
+}
+
+/* ---------- تحليل Gemini ---------- */
+
+.ai-card {
+    position: relative;
+    overflow: hidden;
+    padding: 27px !important;
+    border-radius: 23px !important;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(196,211,106,.17), transparent 28%),
+        #FFFFFF !important;
+    border: 1px solid rgba(24,60,53,.12) !important;
+    box-shadow: 0 12px 28px rgba(24,60,53,.06) !important;
+}
+
+.ai-card::before {
+    content: "AI";
+    position: absolute;
+    left: 20px;
+    top: 5px;
+    font-size: 78px;
+    font-weight: 950;
+    letter-spacing: -7px;
+    color: rgba(24,60,53,.045);
+    pointer-events: none;
+}
+
+.ai-result-text {
+    position: relative;
+    z-index: 1;
+    color: #40584B !important;
+    line-height: 2;
+}
+
+.ai-error-item,
+.ai-original-text,
+.ai-correction-text,
+.ai-reason-text {
+    padding: 15px 17px !important;
+    margin-top: 12px;
+    border-radius: 13px !important;
+    line-height: 1.9;
+}
+
+.ai-original-text {
+    background: #F5F0E8 !important;
+    border-right: 4px solid #C69B5A;
+}
+
+.ai-correction-text {
+    background: #EDF2D9 !important;
+    border-right: 4px solid var(--audit-lime);
+}
+
+.ai-reason-text {
+    background: #F1F5F1 !important;
+    border-right: 4px solid var(--audit-dark);
+}
+
+/* ---------- الحالة الفارغة ---------- */
+
+.empty-results {
+    padding: 45px 25px !important;
+    border-radius: 22px !important;
+    background: #FFFFFF !important;
+    border: 1px dashed rgba(24,60,53,.25) !important;
+    color: var(--audit-dark) !important;
+}
+
+/* ---------- تحسين التفاعل ---------- */
+
+.results-page button {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.results-page button:hover {
+    transform: translateY(-2px);
+}
+
+.results-page * {
+    scrollbar-color: #C4D36A #F1F3EA;
+}
+
+/* ---------- الشاشات الصغيرة ---------- */
+
+@media (max-width: 768px) {
+    .results-page {
+        padding: 18px 14px 40px !important;
+    }
+
+    .results-hero {
+        padding: 35px 24px !important;
+        min-height: 200px;
+        border-radius: 22px !important;
+    }
+
+    .results-overview,
+    .report-section {
+        padding: 20px !important;
+        margin-top: 20px !important;
+        border-radius: 19px !important;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary-card {
+        min-height: 120px;
+        padding: 17px !important;
+    }
+
+    .finding-card {
+        padding: 17px !important;
+    }
+
+    .compliance-card,
+    .ai-card {
+        padding: 21px !important;
+    }
+
+    .finding-top {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 420px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-hero {
+        padding: 28px 19px !important;
+    }
+}
+
+        
 
         
 
