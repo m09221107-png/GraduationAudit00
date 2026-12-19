@@ -219,48 +219,52 @@ function renderFindings(results) {
         card.appendChild(top);
 
         // وصف المخالفة
-       
-        if (item.message) {
-            let message = item.message;
+       // استخراج الكلمات والعبارات المخالفة
+const offendingParts = Array.isArray(item.offendingParts)
+    ? item.offendingParts
+    : item.offendingText
+        ? [item.offendingText]
+        : [];
 
-            const offendingParts = Array.isArray(item.offendingParts)
-                ? item.offendingParts
-                : item.offendingText
-                    ? [item.offendingText]
-                    : [];
+// تنظيف العبارات المخالفة
+const cleanParts = offendingParts
+    .filter(part => typeof part === "string" && part.trim())
+    .map(part => part.trim());
 
-            offendingParts.forEach(part => {
-                if (typeof part === "string" && part.trim()) {
-                    const quotedPart = `«${part.trim()}»`;
+// وصف المخالفة
+if (item.message) {
+    let message = item.message;
 
-                    if (message.includes(part)) {
-                        message = message.replace(part, quotedPart);
-                    }
-                }
-            });
+    const checkType = item.check || item.checkType;
 
-            card.appendChild(
-                el("p", "finding-detail", message)
-            );
-        }
+    // صياغة مخالفة حجم الخط
+    if (
+        checkType === "font_size" &&
+        cleanParts.length > 0
+    ) {
+        message =
+            `حجم الخط في النص «${cleanParts[0]}» في الفقرة ${item.paragraph} هو ${item.actual} بدلًا من ${item.expected}.`;
+    }
+
+    // صياغة مخالفة نوع الخط
+    else if (
+        checkType === "font_name" &&
+        cleanParts.length > 0
+    ) {
+        message =
+            `النص «${cleanParts[0]}» في الفقرة ${item.paragraph} يستخدم خط ${item.actual} بدلًا من ${item.expected}.`;
+    }
+
+    card.appendChild(
+        el("p", "finding-detail", message)
+    );
+}
         
 
         // رقم الصفحة والفقرة
         const location = el("div", "finding-location");
 
-        if (
-            item.page !== undefined &&
-            item.page !== null &&
-            item.page !== ""
-        ) {
-            location.appendChild(
-                el(
-                    "span",
-                    "finding-location-item",
-                    `رقم الصفحة: ${item.page}`
-                )
-            );
-        }
+
 
         if (
             item.paragraph !== undefined &&
