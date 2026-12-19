@@ -312,14 +312,7 @@ function renderFindings(results) {
         if (isTargetCriterion) {
             const location = el("div", "finding-location");
 
-            if (
-                item.page !== undefined &&
-                item.page !== null
-            ) {
-                location.appendChild(
-                    el("span", "finding-location-item", `رقم الصفحة: ${item.page}`)
-                );
-            }
+           
 
             if (
                 item.paragraph !== undefined &&
