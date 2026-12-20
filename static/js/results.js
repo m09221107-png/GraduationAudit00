@@ -139,6 +139,7 @@ function renderCriteria(compliance) {
 // عرض ملاحظات التدقيق
 // ============================================================
 
+
 function renderFindings(results) {
     const container = $("findings-list");
 
@@ -251,14 +252,16 @@ function renderFindings(results) {
             // إضافة العبارات المخالفة إلى الوصف في بقية أنواع الفحص
             else if (cleanParts.length > 0) {
                 const missingParts = cleanParts.filter(
-                    part => !message.includes(`«${part}»`)
+                    part =>
+                        !message.includes(`»${part}«`) &&
+                        !message.includes(`«${part}»`)
                 );
 
                 if (missingParts.length > 0) {
                     message +=
                         ` النص الذي يحتاج إلى مراجعة: ${
                             missingParts
-                                .map(part => `«${part}»`)
+                                .map(part => `»${part}«`)
                                 .join("، ")
                         }.`;
                 }
@@ -324,35 +327,6 @@ function renderFindings(results) {
             card.appendChild(wrap);
         }
 
-        // عرض العبارة المخالفة في قسم مستقل
-        // لا يعتمد هذا القسم على وجود paragraphText
-        if (cleanParts.length > 0) {
-            const offendingWrap = el("div", "finding-text-wrap");
-
-            offendingWrap.appendChild(
-                el(
-                    "span",
-                    "finding-text-label",
-                    "الكلمة أو العبارة التي تحتاج إلى مراجعة"
-                )
-            );
-
-            const offendingBox = el(
-                "div",
-                "finding-offending-text"
-            );
-
-            cleanParts.forEach(part => {
-                offendingBox.appendChild(
-                    el("span", "", `«${part}»`)
-                );
-            });
-
-            offendingWrap.appendChild(offendingBox);
-
-            card.appendChild(offendingWrap);
-        }
-
         // القيم المطلوبة والفعلية
         const values = el("div", "finding-values");
 
@@ -405,6 +379,7 @@ function renderFindings(results) {
         container.appendChild(card);
     });
 }
+
 
 
 // ============================================================
