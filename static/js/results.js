@@ -237,7 +237,7 @@ function renderFindings(results) {
                 cleanParts.length > 0
             ) {
                 message =
-                    `حجم الخط في النص «${cleanParts[0]}» في الفقرة ${item.paragraph ?? ""} هو ${item.actual ?? "غير محدد"} بدلًا من ${item.expected ?? "غير محدد"}.`;
+                      `حجم الخط في النص \u200E\u00AB${item.paragraphText || cleanParts[0]}\u00BB\u200E في الفقرة ${item.paragraph ?? ""} هو ${item.actual ?? "غير محدد"} بدلًا من ${item.expected ?? "غير محدد"}.`;
             }
 
             // صياغة مخالفة نوع الخط
