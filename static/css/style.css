@@ -9675,6 +9675,9 @@ h1, h2, h3, h4,
 .admin-rules-page .rules-system-message .material-symbols-outlined {
     font-size: 22px;
 }
+.admin-rules-page .rules-system-message[hidden] {
+    display: none !important;
+}
 
 /* Section headings */
 
@@ -12404,6 +12407,4 @@ h1, h2, h3, h4,
     color: #b45309;
     overflow-wrap: anywhere;
 }
-.rules-system-message[hidden] {
-    display: none !important;
-}
+
