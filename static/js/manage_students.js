@@ -1,3 +1,4 @@
+
 import { auth, db } from "./firebase.js";
 
 import {
@@ -12,12 +13,14 @@ import {
 
 
 const API_BASE_URL = "https://graduation-audit-api.onrender.com";
+
 const studentsList = document.getElementById("students-list");
 const studentsEmpty = document.getElementById("students-empty");
 const searchInput = document.getElementById("student-search");
 const filterSelect = document.getElementById("student-filter");
 const refreshButton = document.getElementById("refresh-students");
 const messageBox = document.getElementById("students-message");
+const printButton = document.getElementById("print-students");
 
 let currentAdmin = null;
 let studentsCache = [];
@@ -184,6 +187,17 @@ function createStudentCard(student) {
                     ${actionText}
                 </button>
 
+                <button
+                    type="button"
+                    class="student-delete-button"
+                    data-uid="${escapeHTML(student.uid)}"
+                >
+                    <span class="material-symbols-outlined">
+                        delete
+                    </span>
+                    حذف الحساب
+                </button>
+
             </div>
 
         </article>
@@ -308,7 +322,10 @@ async function changeStudentStatus(button) {
             throw new Error("لم يتم تحديث حالة الحساب.");
         }
 
-        showMessage(data.message || "تم تحديث حالة الحساب بنجاح.", "success");
+        showMessage(
+            data.message || "تم تحديث حالة الحساب بنجاح.",
+            "success"
+        );
 
         await loadStudents();
 
@@ -322,6 +339,207 @@ async function changeStudentStatus(button) {
 
         button.disabled = false;
     }
+}
+
+
+/* حذف حساب الطالب */
+async function deleteStudent(button) {
+    const studentUid = button.dataset.uid;
+
+    const student = studentsCache.find(
+        item => item.uid === studentUid
+    );
+
+    if (!student) {
+        showMessage("تعذر العثور على حساب الطالب.", "error");
+        return;
+    }
+
+    const confirmed = window.confirm(
+        `هل أنتِ متأكدة من حذف حساب الطالب ${student.fullname || ""}؟\n\n` +
+        "سيتم حذف حساب الدخول وسجل الطالب من النظام، ولا يمكن التراجع عن هذه العملية."
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+        const data = await apiRequest(
+            `/api/admin/students/${encodeURIComponent(studentUid)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        if (!data.success) {
+            throw new Error("لم يتم حذف الحساب.");
+        }
+
+        showMessage(
+            data.message || "تم حذف حساب الطالب بنجاح.",
+            "success"
+        );
+
+        await loadStudents();
+
+    } catch (error) {
+        console.error("خطأ حذف حساب الطالب:", error);
+
+        showMessage(
+            error.message || "تعذر حذف حساب الطالب.",
+            "error"
+        );
+
+        button.disabled = false;
+    }
+}
+
+
+/* طباعة الحسابات الظاهرة بعد البحث والتصفية */
+function printStudents() {
+    const searchValue = searchInput.value.trim().toLowerCase();
+    const filterValue = filterSelect.value;
+
+    const filteredStudents = studentsCache.filter(student => {
+
+        const name = String(student.fullname || "").toLowerCase();
+        const email = String(student.email || "").toLowerCase();
+
+        const matchesSearch =
+            name.includes(searchValue) ||
+            email.includes(searchValue);
+
+        const matchesStatus =
+            filterValue === "all" ||
+            (filterValue === "active" && student.active === true) ||
+            (filterValue === "inactive" && student.active !== true);
+
+        return matchesSearch && matchesStatus;
+    });
+
+    if (filteredStudents.length === 0) {
+        showMessage("لا توجد حسابات لطباعتها.", "info");
+        return;
+    }
+
+    const rows = filteredStudents.map((student, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${escapeHTML(student.fullname || "بدون اسم")}</td>
+            <td>${escapeHTML(student.email || "غير متوفر")}</td>
+            <td>${student.active ? "نشط" : "غير نشط"}</td>
+            <td>${escapeHTML(formatDate(student.createdAt))}</td>
+        </tr>
+    `).join("");
+
+    const printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+        showMessage(
+            "تعذر فتح نافذة الطباعة. اسمحي بالنوافذ المنبثقة للموقع.",
+            "error"
+        );
+        return;
+    }
+
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>قائمة حسابات الطلبة</title>
+
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    direction: rtl;
+                    padding: 25px;
+                    color: #183C35;
+                }
+
+                h2 {
+                    text-align: center;
+                    margin-bottom: 8px;
+                }
+
+                .print-info {
+                    text-align: center;
+                    margin-bottom: 25px;
+                    color: #555;
+                }
+
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+
+                th, td {
+                    border: 1px solid #ccc;
+                    padding: 10px;
+                    text-align: right;
+                }
+
+                th {
+                    background: #F1F3EA;
+                    color: #183C35;
+                }
+
+                tr {
+                    page-break-inside: avoid;
+                }
+
+                @media print {
+                    body {
+                        padding: 0;
+                    }
+
+                    th {
+                        -webkit-print-color-adjust: exact;
+                        print-color-adjust: exact;
+                    }
+                }
+            </style>
+        </head>
+
+        <body>
+
+            <h2>قائمة حسابات الطلبة</h2>
+
+            <p class="print-info">
+                إجمالي الحسابات: ${filteredStudents.length}
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>م</th>
+                        <th>اسم الطالب</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>حالة الحساب</th>
+                        <th>تاريخ التسجيل</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${rows}
+                </tbody>
+            </table>
+
+            <script>
+                window.onload = function () {
+                    window.print();
+                };
+            <\/script>
+
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
 }
 
 
@@ -376,11 +594,29 @@ filterSelect.addEventListener("change", renderStudents);
 refreshButton.addEventListener("click", loadStudents);
 
 
-/* أزرار تفعيل وتعطيل الحسابات */
+/* زر طباعة الحسابات */
+if (printButton) {
+    printButton.addEventListener("click", printStudents);
+}
+
+
+/* أزرار تفعيل وتعطيل وحذف الحسابات */
 studentsList.addEventListener("click", event => {
-    const button = event.target.closest(".student-status-button");
 
-    if (!button || button.disabled) return;
+    const statusButton = event.target.closest(
+        ".student-status-button"
+    );
 
-    changeStudentStatus(button);
+    if (statusButton && !statusButton.disabled) {
+        changeStudentStatus(statusButton);
+        return;
+    }
+
+    const deleteButton = event.target.closest(
+        ".student-delete-button"
+    );
+
+    if (deleteButton && !deleteButton.disabled) {
+        deleteStudent(deleteButton);
+    }
 });
