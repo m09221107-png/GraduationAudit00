@@ -12429,3 +12429,90 @@ h1, h2, h3, h4,
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+/* =========================================
+   أزرار إدارة حسابات الطلبة
+   متوافقة مع الهوية البصرية للموقع
+========================================= */
+
+/* زر طباعة الحسابات */
+#print-students {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 22px;
+
+    background-color: var(--primary);
+    color: var(--surface);
+
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#print-students:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+/* زر حذف الحساب */
+.student-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 9px 15px;
+
+    background-color: var(--soft-green);
+    color: #A34F43;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.student-delete-button:hover {
+    background-color: #F7EAE7;
+    border-color: #D9B7AF;
+    color: #8F3E34;
+
+    transform: translateY(-1px);
+}
+
+/* تنسيق الأيقونات */
+#print-students .material-symbols-outlined,
+.student-delete-button .material-symbols-outlined {
+    font-size: 19px;
+    vertical-align: middle;
+}
+
+/* حالة تعطيل الزر */
+#print-students:disabled,
+.student-delete-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* توضيح التركيز عند استخدام لوحة المفاتيح */
+#print-students:focus-visible,
+.student-delete-button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
