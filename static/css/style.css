@@ -12404,3 +12404,6 @@ h1, h2, h3, h4,
     color: #b45309;
     overflow-wrap: anywhere;
 }
+.rules-system-message[hidden] {
+    display: none !important;
+}
