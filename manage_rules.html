@@ -20,13 +20,13 @@
 <body class="admin-rules-page">
 
     <!-- الشريط العلوي -->
-   <div id="header-container"></div>
+    <div id="header-container"></div>
 
-<script type="module">
-    import { loadHeader } from "./static/js/header.js";
+    <script type="module">
+        import { loadHeader } from "./static/js/header.js";
 
-    loadHeader("admin");
-</script>
+        loadHeader("admin");
+    </script>
 
 
     <main class="container rules-page-main">
@@ -50,11 +50,6 @@
                     تحكّمي في معايير تدقيق مشاريع التخرج، وحدّدي القيم المطلوبة
                     وفق دليل الكلية، مع إمكانية تحديث المعايير وإدارتها في أي وقت.
                 </p>
-
-                <a href="#add-rule" class="rules-hero-button">
-                    <span class="material-symbols-outlined">add_circle</span>
-                    إضافة معيار جديد
-                </a>
 
             </div>
 
@@ -173,328 +168,6 @@
         </section>
 
 
-        <!-- إضافة معيار -->
-        <section class="rules-add-section" id="add-rule">
-
-            <div class="rules-section-heading rules-add-heading">
-
-                <div>
-                    <span class="rules-section-kicker">إعداد معيار جديد</span>
-
-                    <h2>إضافة معيار للتدقيق</h2>
-
-                    <p>
-                        أدخلي بيانات المعيار وحددي القيمة التي يجب أن يلتزم بها ملف المشروع.
-                    </p>
-                </div>
-
-                <div class="rules-heading-icon">
-                    <span class="material-symbols-outlined">playlist_add</span>
-                </div>
-
-            </div>
-
-            <div class="rules-form-card">
-
-                <form id="rule-form">
-
-                    <div class="rules-form-intro">
-
-                        <span class="material-symbols-outlined">edit_note</span>
-
-                        <div>
-                            <strong>بيانات المعيار</strong>
-                            <span>جميع الحقول المعلّمة مطلوبة</span>
-                        </div>
-
-                    </div>
-
-
-                    <div class="rules-form-grid">
-
-                        <!-- اسم المعيار -->
-                        <div class="rules-field rules-field-full">
-
-                            <label for="rule-name">
-                                اسم المعيار <span>*</span>
-                            </label>
-
-                            <div class="rules-input-wrap">
-
-                                <span class="material-symbols-outlined">title</span>
-
-                                <input id="rule-name"
-                                       name="name"
-                                       type="text"
-                                       maxlength="200"
-                                       required
-                                       placeholder="مثال: حجم خط النص">
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- نوع المستند -->
-                        <div class="rules-field">
-
-                            <label for="document-type">
-                                نوع المستند <span>*</span>
-                            </label>
-
-                            <div class="rules-input-wrap">
-
-                                <span class="material-symbols-outlined">description</span>
-
-                                <select id="document-type"
-                                        name="documentType"
-                                        required>
-
-                                    <option value="">اختاري نوع المستند</option>
-                                    <option value="final_report">التقرير النهائي</option>
-                                    <option value="proposal">مقترح المشروع</option>
-
-                                </select>
-
-                                <span class="material-symbols-outlined rules-select-arrow">
-                                    expand_more
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- تصنيف المعيار -->
-                        <div class="rules-field">
-
-                            <label for="rule-category">
-                                تصنيف المعيار <span>*</span>
-                            </label>
-
-                            <div class="rules-input-wrap">
-
-                                <span class="material-symbols-outlined">category</span>
-
-                                <select id="rule-category"
-                                        name="category"
-                                        required>
-
-                                    <option value="">اختاري التصنيف</option>
-                                    <option value="page">إعدادات الصفحة</option>
-                                    <option value="text">تنسيق النص</option>
-                                    <option value="headings">العناوين</option>
-                                    <option value="paragraphs">الفقرات</option>
-                                    <option value="content">الأقسام المطلوبة</option>
-                                    <option value="references">المراجع</option>
-                                    <option value="tables_figures">الجداول والأشكال</option>
-                                    <option value="other">أخرى</option>
-
-                                </select>
-
-                                <span class="material-symbols-outlined rules-select-arrow">
-                                    expand_more
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- نوع الفحص -->
-                        <div class="rules-field rules-field-full">
-
-                            <label for="check-type">
-                                نوع الفحص <span>*</span>
-                            </label>
-
-                            <div class="rules-input-wrap">
-
-                                <span class="material-symbols-outlined">manage_search</span>
-
-                                <select id="check-type"
-                                        name="checkType"
-                                        required>
-
-                                    <option value="">اختاري نوع الفحص</option>
-                                    <option value="font_size">حجم الخط</option>
-                                    <option value="font_name">نوع الخط</option>
-                                    <option value="font_color">لون الخط</option>
-                                    <option value="margins">هوامش الصفحة</option>
-                                    <option value="paper_size">حجم الورق</option>
-                                    <option value="orientation">اتجاه الصفحة</option>
-                                    <option value="line_spacing">تباعد الأسطر</option>
-                                    <option value="required_section">وجود قسم مطلوب</option>
-                                    <option value="title_word_count">عدد كلمات العنوان</option>
-                                    <option value="page_numbering">ترقيم الصفحات</option>
-                                    <option value="reference_format">تنسيق الإحالات المرجعية</option>
-
-                                </select>
-
-                                <span class="material-symbols-outlined rules-select-arrow">
-                                    expand_more
-                                </span>
-
-                            </div>
-
-                            <div class="rules-field-hint">
-
-                                <span class="material-symbols-outlined">info</span>
-
-                                <p>
-                                    اختيار نوع الفحص لا يعني بالضرورة أن محرك التدقيق يدعمه حاليًا.
-                                    يجب ربط كل نوع بالفحص المناسب.
-                                </p>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- القيمة المطلوبة -->
-                        <div class="rules-field">
-
-                            <label for="expected-value">
-                                القيمة المطلوبة <span>*</span>
-                            </label>
-
-                            <div class="rules-input-wrap">
-
-                                <span class="material-symbols-outlined">rule_settings</span>
-
-                                <input id="expected-value"
-                                       name="expectedValue"
-                                       type="text"
-                                       maxlength="500"
-                                       required
-                                       placeholder="مثال: 14 أو Times New Roman">
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- صفحة الدليل -->
-                        <div class="rules-field">
-
-                            <label for="source-page">صفحة الدليل</label>
-
-                            <div class="rules-input-wrap">
-
-                                <span class="material-symbols-outlined">menu_book</span>
-
-                                <input id="source-page"
-                                       name="sourcePage"
-                                       type="text"
-                                       maxlength="50"
-                                       placeholder="مثال: 4">
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- إمكانية التدقيق -->
-                        <div class="rules-field">
-
-                            <label for="automation-status">
-                                إمكانية التدقيق <span>*</span>
-                            </label>
-
-                            <div class="rules-input-wrap">
-
-                                <span class="material-symbols-outlined">automation</span>
-
-                                <select id="automation-status"
-                                        name="automationStatus"
-                                        required>
-
-                                    <option value="automatic">آلي</option>
-                                    <option value="partial">آلي جزئيًا</option>
-
-                                </select>
-
-                                <span class="material-symbols-outlined rules-select-arrow">
-                                    expand_more
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- أهمية المخالفة -->
-                        <div class="rules-field">
-
-                            <label for="rule-severity">
-                                أهمية المخالفة <span>*</span>
-                            </label>
-
-                            <div class="rules-input-wrap">
-
-                                <span class="material-symbols-outlined">priority_high</span>
-
-                                <select id="rule-severity"
-                                        name="severity"
-                                        required>
-
-                                    <option value="warning">تنبيه</option>
-                                    <option value="error">خطأ</option>
-
-                                </select>
-
-                                <span class="material-symbols-outlined rules-select-arrow">
-                                    expand_more
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- وصف المعيار -->
-                        <div class="rules-field rules-field-full">
-
-                            <label for="rule-description">وصف المعيار</label>
-
-                            <div class="rules-input-wrap rules-textarea-wrap">
-
-                                <span class="material-symbols-outlined">notes</span>
-
-                                <textarea id="rule-description"
-                                          name="description"
-                                          rows="4"
-                                          maxlength="1000"
-                                          placeholder="أضيفي تفاصيل أو توضيحات تساعد في فهم المعيار..."></textarea>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="rules-form-footer">
-
-                        <p>
-                            <span class="material-symbols-outlined">lightbulb</span>
-                            تأكدي من مطابقة القيمة المدخلة لما ورد في دليل الكلية.
-                        </p>
-
-                        <button type="submit" class="rules-submit-button">
-                            <span class="material-symbols-outlined">save</span>
-                            حفظ المعيار
-                        </button>
-
-                    </div>
-
-                </form>
-
-            </div>
-
-        </section>
-
-
         <!-- قائمة المعايير -->
         <section class="rules-list-section">
 
@@ -509,11 +182,6 @@
                         استعرضي المعايير المحفوظة وتحكّمي في حالتها وتفاصيلها.
                     </p>
                 </div>
-
-                <a href="#add-rule" class="rules-add-small-button">
-                    <span class="material-symbols-outlined">add</span>
-                    معيار جديد
-                </a>
 
             </div>
 
@@ -604,7 +272,6 @@
         import {
             collection,
             getDocs,
-            addDoc,
             updateDoc,
             deleteDoc,
             doc,
@@ -614,7 +281,6 @@
 
 
         const rulesList = document.getElementById("rules-list");
-        const ruleForm = document.getElementById("rule-form");
 
         let currentAdmin = null;
         let rulesCache = [];
@@ -779,13 +445,8 @@
                         <h3>لا توجد معايير حتى الآن</h3>
 
                         <p>
-                            ابدئي بإضافة أول معيار ليكون جزءًا من عملية تدقيق مشاريع التخرج.
+                            لا توجد معايير محفوظة في قاعدة البيانات حاليًا.
                         </p>
-
-                        <a href="#add-rule" class="rules-empty-button">
-                            <span class="material-symbols-outlined">add</span>
-                            إضافة أول معيار
-                        </a>
 
                     </div>
                 `;
@@ -958,87 +619,6 @@
         }
 
 
-        // إضافة معيار جديد
-        ruleForm.addEventListener("submit", async event => {
-
-            event.preventDefault();
-
-            if (!ruleForm.reportValidity()) return;
-
-            if (!currentAdmin) {
-                showMessage("يجب تسجيل الدخول بحساب المسؤول أولًا.");
-                return;
-            }
-
-            const submitButton =
-                ruleForm.querySelector('button[type="submit"]');
-
-            submitButton.disabled = true;
-
-            try {
-
-                const formData = new FormData(ruleForm);
-
-                const newRule = {
-
-                    name: String(formData.get("name") || "").trim(),
-
-                    documentType: formData.get("documentType"),
-
-                    category: formData.get("category"),
-
-                    checkType: formData.get("checkType"),
-
-                    expectedValue: String(
-                        formData.get("expectedValue") || ""
-                    ).trim(),
-
-                    sourcePage: String(
-                        formData.get("sourcePage") || ""
-                    ).trim(),
-
-                    automationStatus: formData.get("automationStatus"),
-
-                    severity: formData.get("severity"),
-
-                    description: String(
-                        formData.get("description") || ""
-                    ).trim(),
-
-                    isActive: true,
-
-                    createdBy: currentAdmin.uid,
-
-                    createdAt: serverTimestamp(),
-
-                    updatedAt: serverTimestamp()
-
-                };
-
-
-                await addDoc(collection(db, "rules"), newRule);
-
-                ruleForm.reset();
-
-                await loadRules();
-
-                showMessage("تمت إضافة المعيار وحفظه في قاعدة البيانات بنجاح.");
-
-            } catch (error) {
-
-                console.error("خطأ إضافة المعيار:", error);
-
-                showMessage("تعذرت إضافة المعيار. تحققي من صلاحيات Firestore.");
-
-            } finally {
-
-                submitButton.disabled = false;
-
-            }
-
-        });
-
-
         // التفعيل والتعطيل والحذف
         rulesList.addEventListener("click", async event => {
 
@@ -1122,23 +702,22 @@
 
 
         // تسجيل الخروج
-        // تسجيل الخروج
-const logoutButton = document.getElementById("logout-button");
+        const logoutButton = document.getElementById("logout-button");
 
-if (logoutButton) {
-    logoutButton.addEventListener("click", async () => {
+        if (logoutButton) {
+            logoutButton.addEventListener("click", async () => {
 
-        try {
-            await signOut(auth);
-            window.location.href = "index.html";
+                try {
+                    await signOut(auth);
+                    window.location.href = "index.html";
 
-        } catch (error) {
-            console.error("خطأ تسجيل الخروج:", error);
-            showMessage("تعذر تسجيل الخروج. حاولي مرة أخرى.");
+                } catch (error) {
+                    console.error("خطأ تسجيل الخروج:", error);
+                    showMessage("تعذر تسجيل الخروج. حاولي مرة أخرى.");
+                }
+
+            });
         }
-
-    });
-}
 
 
         // التحقق من حساب المسؤول
