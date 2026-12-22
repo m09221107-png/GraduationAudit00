@@ -12496,3 +12496,22 @@ h1, h2, h3, h4,
     outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
+/* تكبير بطاقتي إحصائيات عمليات التدقيق */
+.admin-dashboard-page .admin-audit-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 22px;
+}
+
+.admin-dashboard-page .admin-audit-stats-grid .admin-stat-card {
+    min-height: 165px;
+    padding: 30px;
+}
+
+/* الهواتف */
+@media (max-width: 650px) {
+    .admin-dashboard-page .admin-audit-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
