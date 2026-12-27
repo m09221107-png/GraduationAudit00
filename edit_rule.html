@@ -772,7 +772,7 @@
 
             if (expected && typeof expected === "object") {
 
-                fields.paperSize.value = expected.name ?? "";
+                fields.paperSize.value = expected.name || "";
 
             } else if (typeof expected === "string") {
 
