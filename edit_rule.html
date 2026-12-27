@@ -23,11 +23,10 @@
     <!-- الشريط العلوي -->
     <div id="header-container"></div>
 
-<script type="module">
-    import { loadHeader } from "./static/js/header.js";
-
-    loadHeader("admin");
-</script>
+    <script type="module">
+        import { loadHeader } from "./static/js/header.js";
+        loadHeader("admin");
+    </script>
 
 
     <main class="container edit-rule-main">
@@ -38,11 +37,8 @@
             <div class="edit-rule-hero-content">
 
                 <span class="edit-rule-eyebrow">
-
                     <span class="material-symbols-outlined">tune</span>
-
                     لوحة إدارة المعايير
-
                 </span>
 
                 <h1>
@@ -73,7 +69,6 @@
                 </div>
 
             </div>
-
 
             <div class="edit-rule-hero-art">
 
@@ -109,7 +104,6 @@
              style="display:none;">
 
             <span class="material-symbols-outlined">info</span>
-
             <p id="ruleMessageText"></p>
 
         </div>
@@ -166,7 +160,6 @@
                         </div>
 
                     </div>
-
 
                     <span class="edit-rule-card-badge">
 
@@ -323,8 +316,9 @@
                         </div>
 
 
-                        <!-- القيمة المطلوبة -->
-                        <div class="edit-rule-field">
+                        <!-- القيمة المطلوبة لبقية المعايير -->
+                        <div class="edit-rule-field"
+                             id="expected-value-field">
 
                             <label for="expected-value">
                                 القيمة المطلوبة <span>*</span>
@@ -342,6 +336,39 @@
                                        maxlength="500"
                                        required
                                        placeholder="مثال: 14 أو Times New Roman">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- قائمة أحجام الورق من Firebase -->
+                        <div class="edit-rule-field"
+                             id="paper-size-field"
+                             style="display:none;">
+
+                            <label for="paper-size">
+                                حجم الورق <span>*</span>
+                            </label>
+
+                            <div class="edit-rule-input-wrap">
+
+                                <span class="material-symbols-outlined">
+                                    description
+                                </span>
+
+                                <select id="paper-size"
+                                        name="paperSize">
+
+                                    <option value="">
+                                        اختاري حجم الورق
+                                    </option>
+
+                                </select>
+
+                                <span class="material-symbols-outlined edit-rule-select-arrow">
+                                    expand_more
+                                </span>
 
                             </div>
 
@@ -475,7 +502,6 @@
 
                         </div>
 
-
                         <div class="edit-rule-actions">
 
                             <a href="manage_rules.html"
@@ -488,7 +514,6 @@
                                 إلغاء
 
                             </a>
-
 
                             <button type="submit"
                                     id="save-rule-button"
@@ -543,7 +568,6 @@
 
             </div>
 
-
             <div class="footer-links">
 
                 <a href="index.html">الرئيسية</a>
@@ -553,7 +577,6 @@
 
             </div>
 
-
             <div class="footer-actions">
 
                 <a href="login.html">تسجيل الدخول</a>
@@ -562,7 +585,6 @@
             </div>
 
         </div>
-
 
         <div class="container footer-bottom">
 
@@ -619,6 +641,9 @@
         // منع الحفظ قبل تحميل بيانات المعيار
         let ruleLoaded = false;
 
+        // تخزين خيارات أحجام الورق المحملة من Firebase
+        let paperSizeOptions = [];
+
 
         // حقول النموذج
         const fields = {
@@ -632,6 +657,12 @@
             checkType: document.getElementById("check-type"),
 
             expectedValue: document.getElementById("expected-value"),
+
+            expectedValueField: document.getElementById("expected-value-field"),
+
+            paperSize: document.getElementById("paper-size"),
+
+            paperSizeField: document.getElementById("paper-size-field"),
 
             sourcePage: document.getElementById("source-page"),
 
@@ -686,6 +717,87 @@
         }
 
 
+        // إظهار حقل القيمة المناسب حسب نوع الفحص
+        function toggleExpectedValueField() {
+
+            const isPaperSize = fields.checkType.value === "paper_size";
+
+            fields.expectedValueField.style.display =
+                isPaperSize ? "none" : "";
+
+            fields.paperSizeField.style.display =
+                isPaperSize ? "" : "none";
+
+            fields.expectedValue.required = !isPaperSize;
+
+            fields.paperSize.required = isPaperSize;
+
+        }
+
+
+        // تحميل أحجام الورق من بيانات المعيار في Firebase
+        function loadPaperSizeOptions(rule) {
+
+            paperSizeOptions = Array.isArray(rule.options)
+                ? rule.options
+                : [];
+
+            fields.paperSize.innerHTML =
+                '<option value="">اختاري حجم الورق</option>';
+
+            paperSizeOptions.forEach(size => {
+
+                if (
+                    !size.name ||
+                    typeof size.width !== "number" ||
+                    typeof size.height !== "number"
+                ) {
+                    return;
+                }
+
+                const option = document.createElement("option");
+
+                option.value = size.name;
+
+                option.textContent =
+                    `${size.name} (${size.width} × ${size.height} mm)`;
+
+                fields.paperSize.appendChild(option);
+
+            });
+
+
+            // قراءة الحجم المحفوظ حاليًا
+            const expected = rule.expectedValue;
+
+            if (expected && typeof expected === "object") {
+
+                fields.paperSize.value = expected.name ?? "";
+
+            } else if (typeof expected === "string") {
+
+                fields.paperSize.value = expected;
+
+            }
+
+
+            // إظهار رسالة إذا لم توجد خيارات في قاعدة البيانات
+            if (fields.paperSize.options.length === 1) {
+
+                const option = document.createElement("option");
+
+                option.value = "";
+                option.textContent = "لا توجد أحجام ورق مسجلة في قاعدة البيانات";
+
+                option.disabled = true;
+
+                fields.paperSize.appendChild(option);
+
+            }
+
+        }
+
+
         // تعبئة الحقول ببيانات المعيار
         function fillForm(rule) {
 
@@ -697,7 +809,22 @@
 
             setSelectValue(fields.checkType, rule.checkType);
 
-            fields.expectedValue.value = rule.expectedValue ?? "";
+
+            if (rule.checkType === "paper_size") {
+
+                loadPaperSizeOptions(rule);
+
+                fields.expectedValue.value = "";
+
+            } else {
+
+                fields.expectedValue.value =
+                    typeof rule.expectedValue === "object"
+                        ? rule.expectedValue.name ?? ""
+                        : rule.expectedValue ?? "";
+
+            }
+
 
             fields.sourcePage.value = rule.sourcePage ?? "";
 
@@ -707,7 +834,17 @@
 
             fields.description.value = rule.description ?? "";
 
+            toggleExpectedValueField();
+
         }
+
+
+        // تغيير الحقل عند تغيير نوع الفحص
+        fields.checkType.addEventListener("change", () => {
+
+            toggleExpectedValueField();
+
+        });
 
 
         // تحميل المعيار من Firestore
@@ -743,8 +880,11 @@
 
 
                 const ruleData = ruleSnapshot.data();
+
                 console.log("معرّف المعيار:", ruleId);
+
                 console.log("بيانات المعيار:", ruleData);
+
                 console.log("نوع الفحص المحفوظ:", ruleData.checkType);
 
                 fillForm(ruleData);
@@ -805,6 +945,45 @@
 
             try {
 
+                // تجهيز القيمة المطلوبة
+                let expectedValue;
+
+
+                if (fields.checkType.value === "paper_size") {
+
+                    const selectedSize = paperSizeOptions.find(
+                        size => size.name === fields.paperSize.value
+                    );
+
+
+                    if (!selectedSize) {
+
+                        throw new Error(
+                            "يرجى اختيار حجم ورق صحيح من القائمة."
+                        );
+
+                    }
+
+
+                    expectedValue = {
+
+                        name: selectedSize.name,
+
+                        width: selectedSize.width,
+
+                        height: selectedSize.height,
+
+                        unit: "mm"
+
+                    };
+
+                } else {
+
+                    expectedValue = fields.expectedValue.value.trim();
+
+                }
+
+
                 const updatedData = {
 
                     name: fields.name.value.trim(),
@@ -815,7 +994,7 @@
 
                     checkType: fields.checkType.value,
 
-                    expectedValue: fields.expectedValue.value.trim(),
+                    expectedValue: expectedValue,
 
                     sourcePage: fields.sourcePage.value.trim(),
 
@@ -856,7 +1035,9 @@
                 console.error("خطأ حفظ التعديلات:", error);
 
                 showRuleMessage(
-                    "تعذر حفظ التعديلات. تحققي من صلاحيات Firestore ثم حاولي مرة أخرى."
+                    error.message === "يرجى اختيار حجم ورق صحيح من القائمة."
+                        ? error.message
+                        : "تعذر حفظ التعديلات. تحققي من صلاحيات Firestore ثم حاولي مرة أخرى."
                 );
 
                 saveButton.disabled = false;
@@ -867,30 +1048,29 @@
 
 
         // تسجيل الخروج
-        // تسجيل الخروج
-const logoutButton = document.getElementById("logout-button");
+        const logoutButton = document.getElementById("logout-button");
 
-if (logoutButton) {
+        if (logoutButton) {
 
-    logoutButton.addEventListener("click", async () => {
+            logoutButton.addEventListener("click", async () => {
 
-        try {
+                try {
 
-            await signOut(auth);
+                    await signOut(auth);
 
-            window.location.href = "index.html";
+                    window.location.href = "index.html";
 
-        } catch (error) {
+                } catch (error) {
 
-            console.error("خطأ تسجيل الخروج:", error);
+                    console.error("خطأ تسجيل الخروج:", error);
 
-            showRuleMessage("تعذر تسجيل الخروج. حاولي مرة أخرى.");
+                    showRuleMessage("تعذر تسجيل الخروج. حاولي مرة أخرى.");
+
+                }
+
+            });
 
         }
-
-    });
-
-}
 
 
         // التحقق من حساب المسؤول
