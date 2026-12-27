@@ -375,6 +375,19 @@
 
             return "غير محدد";
         }
+        // تحويل القيمة المطلوبة إلى نص قابل للعرض
+        function getExpectedValueLabel(value) {
+
+            if (value === null || value === undefined || value === "") {
+                return "غير محددة";
+            }
+
+            if (typeof value === "object") {
+                return value.name || "غير محددة";
+            }
+
+            return String(value);
+        }
 
 
         // تحديث الإحصائيات
@@ -533,7 +546,7 @@
 
                             <div class="rule-detail rule-detail-value">
                                 <span>القيمة المطلوبة</span>
-                                <strong>${escapeHTML(rule.expectedValue || "غير محددة")}</strong>
+                                <strong>${escapeHTML(getExpectedValueLabel(rule.expectedValue))}</strong>
                             </div>
 
                             <div class="rule-detail">
